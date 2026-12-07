@@ -51,7 +51,7 @@ Codex reads untrusted input: PR bodies, diffs, comments and CI output. Anything 
 | Developer | Claude, through T3 Code | Push the task branch, open and update the draft PR | Review, confirm, approve, merge or deploy |
 | Reviewer | Codex `factory_reviewer`, through its own login or GitHub App | Read code, PR and checks; post the evidence record as a PR comment (issues: write, everything else read) | Push, publish any check, approve (needs pull requests: write), merge or deploy |
 | Decision publisher | A GitHub App installed by the repository owner | Publish the `factory/decision` check from the owner-controlled Action (checks: write, contents, pull requests and issues: read) | Push code, comment, approve, read secrets beyond its own key |
-| Owner | The repository owner's own login, used by no agent | Post `/factory approve <sha>` or `/factory reject <sha>` on a PR in human review | Delegate the login to Claude, Codex or T3 Code in publish mode |
+| Owner | The repository owner's own login, used by no agent | Post `/factory approve <sha> <reason>` or `/factory reject <sha> <reason>` on a PR in human review | Delegate the login to Claude, Codex or T3 Code in publish mode; a missing or whitespace-only reason is ignored |
 
 **Approval identity is never the PR author.** In T3 Code, Claude and Codex may act through the same GitHub login as the repository owner. GitHub treats that as one identity, so an approval review from it cannot satisfy a required review on its own PR. The default route is therefore a **required status check** published by the GitHub App, not a GitHub approval review. Use an approval review only when a separate eligible machine user exists, is not the PR author, and is set in `identities.approval_review`.
 

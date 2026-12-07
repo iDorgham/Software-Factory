@@ -1,10 +1,12 @@
 # Software Factory web dashboard specification
 
-**Status:** Draft requirements. The owner selected the Software Factory repository and direct GitHub approval; see [design decisions](DASHBOARD-DECISIONS.md) for implementation safeguards and remaining design review.  
+**Status:** Draft requirements. The owner selected the Software Factory repository and direct GitHub approval; see [design decisions](DASHBOARD-DECISIONS.md) for the reviewed security baseline and the live test-repository gate that remains before integration.
 **Development method:** Spec-driven development (SDD).  
 **First pilot target:** Studio, selected by the owner; current access and operational readiness still need verification.
 
 The dashboard code belongs to the Software Factory repository. The initial tracked project is Studio; its plan and task data come from Studio's repository and connected Linear/GitHub records. The field-to-source mapping, joins, phases from the workflow diagrams, usage availability, and failure states are defined in [DASHBOARD-READ-MODEL.md](DASHBOARD-READ-MODEL.md).
+
+Studio is an internal workspace for planning, drafting, and approving weekly social media content for small hospitality clients. Its AI-assisted team drafts, a human reviews and approves, and the client makes the final content decision. No content may be sent or published without a recorded client approval tied to the exact content revision; changing that revision invalidates the approval. This content-release gate is separate from Software Factory's approval of Studio code changes. The local dashboard prototype does not publish social content.
 
 ## User outcome
 

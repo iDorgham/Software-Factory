@@ -172,6 +172,24 @@ test('owner commands bind to the current head SHA and owner identity', () => {
   assert.equal(decide(facts({ ownerCommand: reject })).state, 'owner-rejected');
 });
 
+test('owner commands without a non-empty reason are ignored', () => {
+  const reasonless = [
+    { user: { login: 'repo-owner' }, created_at: '2026-12-06T12:00:00Z', body: `/factory approve ${HEAD}` },
+    { user: { login: 'repo-owner' }, created_at: '2026-12-06T13:00:00Z', body: `/factory reject ${HEAD}    ` },
+  ];
+  assert.equal(findOwnerCommand(reasonless, 'repo-owner', HEAD), null);
+  const reviewRequired = facts({
+    task: { found: 1, frontMatter: { id: 'APP-001', risk: 'medium', change_type: 'bugfix' } },
+    ownerCommand: findOwnerCommand(reasonless, 'repo-owner', HEAD),
+  });
+  assert.equal(decide(reviewRequired).state, 'human-review');
+
+  const valid = { user: { login: 'repo-owner' }, created_at: '2026-12-06T11:00:00Z', body: `/factory approve ${HEAD} reason provided` };
+  const result = findOwnerCommand([valid, ...reasonless], 'repo-owner', HEAD);
+  assert.equal(result.action, 'approve');
+  assert.equal(result.reason, 'reason provided');
+});
+
 test('check run mapping never lets waiting or report-only pass a required check', () => {
   assert.equal(toCheckRun('confirmed', 'publish').conclusion, 'success');
   assert.equal(toCheckRun('waiting', 'publish').status, 'in_progress');

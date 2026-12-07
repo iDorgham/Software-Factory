@@ -75,7 +75,7 @@ Every PR in the pilot reaches the owner, because in report-only mode no result c
 | Only a comment by the login in `owner` counts | The decision check ignores the same text from any other login. |
 | The SHA must be the current head SHA | A command for an older SHA is ignored, so a later push always needs a fresh decision. |
 | The newest command for the current SHA wins | The owner can change their mind with a second comment. |
-| The reason is free text | It goes into the check summary as the record of why. |
+| A non-empty reason is required | It goes into the check summary as the record of why; missing or whitespace-only reasons do not count as owner decisions. |
 
 Steps for the owner:
 

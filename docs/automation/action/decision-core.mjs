@@ -12,7 +12,7 @@ export const EVIDENCE_MARKER = '<!-- factory-evidence:v1 -->';
 export const EVIDENCE_SCHEMA = 'factory-evidence/v1';
 export const TASK_ID_PATTERN = /^\[([A-Z][A-Z0-9]*-\d{3,})\]/;
 export const OWNER_COMMAND_PATTERN =
-  /^\/factory\s+(approve|reject)\s+([0-9a-f]{40})(?:\s+(.*))?$/im;
+  /^\/factory\s+(approve|reject)\s+([0-9a-f]{40})\s+(\S.*)$/im;
 
 // Values copied from the template that must be replaced before use.
 const PLACEHOLDERS = new Set([

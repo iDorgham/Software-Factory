@@ -9,7 +9,7 @@ This folder is the installable template for the `factory/decision` check describ
 | [decision-core.mjs](decision-core.mjs) | `.github/factory/decision-core.mjs` | Pure decision rules E1 to E9, states and check mapping |
 | [decision-core.test.mjs](decision-core.test.mjs) | Optional, `.github/factory/` | Offline tests: `node --test decision-core.test.mjs` |
 
-Status: written and unit-tested offline (19 tests on Node 22). The API calls, the `yq` parsing on the runner and the branch-rule integration have **not** been run against a real repository. Treat the first install as part of the pilot.
+Status: written and unit-tested offline (20 tests on Node 22). The API calls, the `yq` parsing on the runner and the branch-rule integration have **not** been run against a real repository. Treat the first install as part of the pilot.
 
 ## What it does
 
