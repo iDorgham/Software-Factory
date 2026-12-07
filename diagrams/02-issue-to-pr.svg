@@ -23,102 +23,102 @@
 <path d="m6 12 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2"/>
 </symbol>
 <marker id="forward" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
-<path d="M0 0 9 4.5 0 9Z" fill="#1f1f24"/>
+<path d="M0 0 9 4.5 0 9Z" fill="#252932"/>
 </marker>
 <marker id="retry" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
-<path d="M0 0 9 4.5 0 9Z" fill="#5e6ad2"/>
+<path d="M0 0 9 4.5 0 9Z" fill="#3157cb"/>
 </marker>
 <marker id="exception" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
-<path d="M0 0 9 4.5 0 9Z" fill="#107c10"/>
+<path d="M0 0 9 4.5 0 9Z" fill="#197243"/>
 </marker>
 <style>
-text{font-family:Segoe UI,Arial,sans-serif;fill:#1f1f24}.title,.heading{font-weight:700}.meta,.tag{font-family:Consolas,monospace;letter-spacing:1px;font-weight:700}.meta{fill:#777781}.caption{font-weight:600}.forward,.retry,.exception{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.forward{stroke:#1f1f24}.retry{stroke:#5e6ad2;stroke-dasharray:8 7}.exception{stroke:#107c10;stroke-dasharray:8 7}
+text{font-family:Segoe UI,Arial,sans-serif;fill:#182028}.title,.heading{font-weight:700}.meta,.tag{font-family:Consolas,monospace;letter-spacing:1px;font-weight:700}.meta{fill:#54606c}.caption{font-weight:600}.forward,.retry,.exception{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.forward{stroke:#252932}.retry{stroke:#3157cb;stroke-dasharray:8 7}.exception{stroke:#197243;stroke-dasharray:8 7}
 </style>
 </defs>
-<rect width="1600" height="922" fill="#f7f7f8"/>
+<rect width="1600" height="922" fill="white"/>
 <text x="55" y="54" class="meta" font-size="17">SOFTWARE FACTORY  /  02  /  EXECUTION</text>
 <g transform="translate(1305 30)">
-<rect width="240" height="46" rx="8" fill="#f4f3ff" stroke="#deddf3"/>
-<rect x="10" y="9" width="29" height="28" rx="5" fill="#1f1f24"/>
+<rect width="240" height="46" rx="8" fill="#f1f4f9" stroke="#c9d3e4"/>
+<rect x="10" y="9" width="29" height="28" rx="5" fill="#252932"/>
 <text x="15" y="29" font-size="14" style="fill:white;font-weight:700">T3</text>
 <text x="50" y="30" class="tag" font-size="16">T3 CODE WORKSPACE</text>
 </g>
 <text x="55" y="121" class="title" font-size="52">From a prepared issue to a PR</text>
 <text x="56" y="169" class="body" font-size="24">Each issue points to a task file and keeps the original acceptance criteria visible.</text>
-<path d="M55 198H1545" stroke="#cfcfd5" stroke-width="2"/>
-<path d="M55 198H335" stroke="#5e6ad2" stroke-width="3"/>
-<circle cx="55" cy="198" r="6" fill="#5e6ad2"/>
-<circle cx="335" cy="198" r="6" fill="white" stroke="#5e6ad2" stroke-width="3"/>
+<path d="M55 198H1545" stroke="#c2cad5" stroke-width="2"/>
+<path d="M55 198H335" stroke="#3157cb" stroke-width="3"/>
+<circle cx="55" cy="198" r="6" fill="#3157cb"/>
+<circle cx="335" cy="198" r="6" fill="white" stroke="#3157cb" stroke-width="3"/>
 <path d="M441 345H600" class="forward" marker-end="url(#forward)"/>
 <path d="M996 345H1155" class="forward" marker-end="url(#forward)"/>
 <path d="M1355 439V496" class="forward" marker-end="url(#forward)"/>
 <path d="M1157 590H1000" class="forward" marker-end="url(#forward)"/>
 <path d="M602 590H445" class="forward" marker-end="url(#forward)"/>
 <g>
-
-<rect x="55" y="260" width="380" height="170" rx="8" fill="white" stroke="#1f1f24" stroke-width="1.5"/>
-<rect x="71" y="275" width="34" height="33" rx="6" fill="#424242" fill-opacity=".10"/>
-<use href="#github" x="78" y="281" width="20" height="20" fill="#424242" style="color:#424242"/>
-<text x="115" y="297" class="tag" font-size="15" style="fill:#424242">01  /  GITHUB / POLICY</text>
+<rect x="62" y="268" width="380" height="170" rx="10" fill="#343841"/>
+<rect x="55" y="260" width="380" height="170" rx="10" fill="white" stroke="#252932" stroke-width="2.7"/>
+<rect x="71" y="275" width="34" height="33" rx="6" fill="#343841" fill-opacity=".10"/>
+<use href="#github" x="78" y="281" width="20" height="20" fill="#343841" style="color:#343841"/>
+<text x="115" y="297" class="tag" font-size="15" style="fill:#343841">01  /  GITHUB / POLICY</text>
 <text x="72" y="344" class="heading" font-size="26">Open the prepared issue</text>
 <text x="72" y="381" class="body" font-size="20">Link the spec, task ID and criteria.</text>
 <text x="72" y="408" class="body" font-size="20">Record the dependencies.</text>
 </g>
 <g>
-
-<rect x="610" y="260" width="380" height="170" rx="8" fill="white" stroke="#1f1f24" stroke-width="1.5"/>
-<rect x="626" y="275" width="34" height="33" rx="6" fill="#5e6ad2" fill-opacity=".10"/>
-<use href="#openai" x="633" y="281" width="20" height="20" fill="#5e6ad2" style="color:#5e6ad2"/>
-<text x="670" y="297" class="tag" font-size="15" style="fill:#5e6ad2">02  /  CODEX</text>
+<rect x="617" y="268" width="380" height="170" rx="10" fill="#3157cb"/>
+<rect x="610" y="260" width="380" height="170" rx="10" fill="white" stroke="#252932" stroke-width="2.7"/>
+<rect x="626" y="275" width="34" height="33" rx="6" fill="#3157cb" fill-opacity=".10"/>
+<use href="#openai" x="633" y="281" width="20" height="20" fill="#3157cb" style="color:#3157cb"/>
+<text x="670" y="297" class="tag" font-size="15" style="fill:#3157cb">02  /  CODEX</text>
 <text x="627" y="344" class="heading" font-size="26">Assign the next task</text>
 <text x="627" y="381" class="body" font-size="20">Confirm the dependencies are done.</text>
 <text x="627" y="408" class="body" font-size="20">Link the Claude thread to the issue.</text>
 </g>
 <g>
-
-<rect x="1165" y="260" width="380" height="170" rx="8" fill="white" stroke="#1f1f24" stroke-width="1.5"/>
-<rect x="1181" y="275" width="34" height="33" rx="6" fill="#55555f" fill-opacity=".10"/>
-<use href="#git" x="1188" y="281" width="20" height="20" fill="#55555f" style="color:#55555f"/>
-<text x="1225" y="297" class="tag" font-size="15" style="fill:#55555f">03  /  GIT / RELEASE</text>
+<rect x="1172" y="268" width="380" height="170" rx="10" fill="#535762"/>
+<rect x="1165" y="260" width="380" height="170" rx="10" fill="white" stroke="#252932" stroke-width="2.7"/>
+<rect x="1181" y="275" width="34" height="33" rx="6" fill="#535762" fill-opacity=".10"/>
+<use href="#git" x="1188" y="281" width="20" height="20" fill="#535762" style="color:#535762"/>
+<text x="1225" y="297" class="tag" font-size="15" style="fill:#535762">03  /  GIT / RELEASE</text>
 <text x="1182" y="344" class="heading" font-size="26">Create the worktree</text>
 <text x="1182" y="381" class="body" font-size="20">Start from the agreed base commit.</text>
 <text x="1182" y="408" class="body" font-size="20">Give the branch one writer.</text>
 </g>
 <g>
-
-<rect x="1165" y="505" width="380" height="170" rx="8" fill="white" stroke="#1f1f24" stroke-width="1.5"/>
-<rect x="1181" y="520" width="34" height="33" rx="6" fill="#c2410c" fill-opacity=".10"/>
-<use href="#claude" x="1188" y="526" width="20" height="20" fill="#c2410c" style="color:#c2410c"/>
-<text x="1225" y="542" class="tag" font-size="15" style="fill:#c2410c">04  /  CLAUDE</text>
+<rect x="1172" y="513" width="380" height="170" rx="10" fill="#a74d17"/>
+<rect x="1165" y="505" width="380" height="170" rx="10" fill="white" stroke="#252932" stroke-width="2.7"/>
+<rect x="1181" y="520" width="34" height="33" rx="6" fill="#a74d17" fill-opacity=".10"/>
+<use href="#claude" x="1188" y="526" width="20" height="20" fill="#a74d17" style="color:#a74d17"/>
+<text x="1225" y="542" class="tag" font-size="15" style="fill:#a74d17">04  /  CLAUDE</text>
 <text x="1182" y="589" class="heading" font-size="26">Implement and check</text>
 <text x="1182" y="626" class="body" font-size="20">Follow the task file and repo rules.</text>
 <text x="1182" y="653" class="body" font-size="20">Record commands and results.</text>
 </g>
 <g>
-
-<rect x="610" y="505" width="380" height="170" rx="8" fill="white" stroke="#1f1f24" stroke-width="1.5"/>
-<rect x="626" y="520" width="34" height="33" rx="6" fill="#424242" fill-opacity=".10"/>
-<use href="#github" x="633" y="526" width="20" height="20" fill="#424242" style="color:#424242"/>
-<text x="670" y="542" class="tag" font-size="15" style="fill:#424242">05  /  GITHUB / POLICY</text>
+<rect x="617" y="513" width="380" height="170" rx="10" fill="#343841"/>
+<rect x="610" y="505" width="380" height="170" rx="10" fill="white" stroke="#252932" stroke-width="2.7"/>
+<rect x="626" y="520" width="34" height="33" rx="6" fill="#343841" fill-opacity=".10"/>
+<use href="#github" x="633" y="526" width="20" height="20" fill="#343841" style="color:#343841"/>
+<text x="670" y="542" class="tag" font-size="15" style="fill:#343841">05  /  GITHUB / POLICY</text>
 <text x="627" y="589" class="heading" font-size="26">Open a draft PR</text>
 <text x="627" y="626" class="body" font-size="20">Push the feature branch.</text>
 <text x="627" y="653" class="body" font-size="20">Link the issue and check evidence.</text>
 </g>
 <g>
-
-<rect x="55" y="505" width="380" height="170" rx="8" fill="white" stroke="#1f1f24" stroke-width="1.5"/>
-<rect x="71" y="520" width="34" height="33" rx="6" fill="#5e6ad2" fill-opacity=".10"/>
-<use href="#openai" x="78" y="526" width="20" height="20" fill="#5e6ad2" style="color:#5e6ad2"/>
-<text x="115" y="542" class="tag" font-size="15" style="fill:#5e6ad2">06  /  CODEX</text>
+<rect x="62" y="513" width="380" height="170" rx="10" fill="#3157cb"/>
+<rect x="55" y="505" width="380" height="170" rx="10" fill="white" stroke="#252932" stroke-width="2.7"/>
+<rect x="71" y="520" width="34" height="33" rx="6" fill="#3157cb" fill-opacity=".10"/>
+<use href="#openai" x="78" y="526" width="20" height="20" fill="#3157cb" style="color:#3157cb"/>
+<text x="115" y="542" class="tag" font-size="15" style="fill:#3157cb">06  /  CODEX</text>
 <text x="72" y="589" class="heading" font-size="26">Review the draft</text>
 <text x="72" y="626" class="body" font-size="20">Check the latest diff and criteria.</text>
 <text x="72" y="653" class="body" font-size="20">Request fixes or advance to approval.</text>
 </g>
-<path d="M55 768H1545" stroke="#cfcfd5" stroke-width="2"/>
+<path d="M55 768H1545" stroke="#c2cad5" stroke-width="2"/>
 <text x="55" y="809" class="caption" font-size="21">If scope changes, return to planning. If the implementation falls short, update the same PR.</text>
-<path d="M55 857H142M102 857Q119 857 133 841H162" fill="none" stroke="#55555f" stroke-width="3"/>
-<circle cx="55" cy="857" r="5" fill="#55555f"/>
-<circle cx="162" cy="841" r="5" fill="white" stroke="#55555f" stroke-width="3"/>
+<path d="M55 857H142M102 857Q119 857 133 841H162" fill="none" stroke="#535762" stroke-width="3"/>
+<circle cx="55" cy="857" r="5" fill="#535762"/>
+<circle cx="162" cy="841" r="5" fill="white" stroke="#535762" stroke-width="3"/>
 <text x="184" y="862" class="meta" font-size="17">GIT RECORD   /   documents → task → branch → PR → release</text>
 <path d="M1050 856h32" class="forward"/>
 <text x="1092" y="862" class="body" font-size="16">Progress</text>

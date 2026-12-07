@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 922" role="img" aria-labelledby="title description">
 <title id="title">Pilot the whole release</title>
-<desc id="description">Run one change through every step before adding automation or projects. Measure idea-to-verified-release time and how often the repository owner must intervene.</desc>
+<desc id="description">Run one change through every step before adding automation or projects. Measure idea-to-verified-release time and how often Dorgham must intervene.</desc>
 <defs>
 <symbol id="claude" viewBox="0 0 24 24">
 <path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/>
@@ -23,102 +23,102 @@
 <path d="m6 12 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2"/>
 </symbol>
 <marker id="forward" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
-<path d="M0 0 9 4.5 0 9Z" fill="#1f1f24"/>
+<path d="M0 0 9 4.5 0 9Z" fill="#252932"/>
 </marker>
 <marker id="retry" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
-<path d="M0 0 9 4.5 0 9Z" fill="#5e6ad2"/>
+<path d="M0 0 9 4.5 0 9Z" fill="#3157cb"/>
 </marker>
 <marker id="exception" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
-<path d="M0 0 9 4.5 0 9Z" fill="#107c10"/>
+<path d="M0 0 9 4.5 0 9Z" fill="#197243"/>
 </marker>
 <style>
-text{font-family:Segoe UI,Arial,sans-serif;fill:#1f1f24}.title,.heading{font-weight:700}.meta,.tag{font-family:Consolas,monospace;letter-spacing:1px;font-weight:700}.meta{fill:#777781}.caption{font-weight:600}.forward,.retry,.exception{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.forward{stroke:#1f1f24}.retry{stroke:#5e6ad2;stroke-dasharray:8 7}.exception{stroke:#107c10;stroke-dasharray:8 7}
+text{font-family:Segoe UI,Arial,sans-serif;fill:#182028}.title,.heading{font-weight:700}.meta,.tag{font-family:Consolas,monospace;letter-spacing:1px;font-weight:700}.meta{fill:#54606c}.caption{font-weight:600}.forward,.retry,.exception{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.forward{stroke:#252932}.retry{stroke:#3157cb;stroke-dasharray:8 7}.exception{stroke:#197243;stroke-dasharray:8 7}
 </style>
 </defs>
-<rect width="1600" height="922" fill="#f7f7f8"/>
+<rect width="1600" height="922" fill="white"/>
 <text x="55" y="54" class="meta" font-size="17">SOFTWARE FACTORY  /  06  /  ROLLOUT</text>
 <g transform="translate(1305 30)">
-<rect width="240" height="46" rx="8" fill="#f4f3ff" stroke="#deddf3"/>
-<rect x="10" y="9" width="29" height="28" rx="5" fill="#1f1f24"/>
+<rect width="240" height="46" rx="8" fill="#f1f4f9" stroke="#c9d3e4"/>
+<rect x="10" y="9" width="29" height="28" rx="5" fill="#252932"/>
 <text x="15" y="29" font-size="14" style="fill:white;font-weight:700">T3</text>
 <text x="50" y="30" class="tag" font-size="16">T3 CODE WORKSPACE</text>
 </g>
 <text x="55" y="121" class="title" font-size="52">Pilot the whole release</text>
 <text x="56" y="169" class="body" font-size="24">Run one change through every step before adding automation or projects.</text>
-<path d="M55 198H1545" stroke="#cfcfd5" stroke-width="2"/>
-<path d="M55 198H335" stroke="#5e6ad2" stroke-width="3"/>
-<circle cx="55" cy="198" r="6" fill="#5e6ad2"/>
-<circle cx="335" cy="198" r="6" fill="white" stroke="#5e6ad2" stroke-width="3"/>
+<path d="M55 198H1545" stroke="#c2cad5" stroke-width="2"/>
+<path d="M55 198H335" stroke="#3157cb" stroke-width="3"/>
+<circle cx="55" cy="198" r="6" fill="#3157cb"/>
+<circle cx="335" cy="198" r="6" fill="white" stroke="#3157cb" stroke-width="3"/>
 <path d="M441 345H600" class="forward" marker-end="url(#forward)"/>
 <path d="M996 345H1155" class="forward" marker-end="url(#forward)"/>
 <path d="M1355 439V496" class="forward" marker-end="url(#forward)"/>
 <path d="M1157 590H1000" class="forward" marker-end="url(#forward)"/>
 <path d="M602 590H445" class="forward" marker-end="url(#forward)"/>
 <g>
-
-<rect x="55" y="260" width="380" height="170" rx="8" fill="white" stroke="#1f1f24" stroke-width="1.5"/>
-<rect x="71" y="275" width="34" height="33" rx="6" fill="#107c10" fill-opacity=".10"/>
-<use href="#person" x="78" y="281" width="20" height="20" fill="#107c10" style="color:#107c10"/>
-<text x="115" y="297" class="tag" font-size="15" style="fill:#107c10">01  /  OWNER</text>
+<rect x="62" y="268" width="380" height="170" rx="10" fill="#197243"/>
+<rect x="55" y="260" width="380" height="170" rx="10" fill="white" stroke="#252932" stroke-width="2.7"/>
+<rect x="71" y="275" width="34" height="33" rx="6" fill="#197243" fill-opacity=".10"/>
+<use href="#person" x="78" y="281" width="20" height="20" fill="#197243" style="color:#197243"/>
+<text x="115" y="297" class="tag" font-size="15" style="fill:#197243">01  /  DORGHAM</text>
 <text x="72" y="344" class="heading" font-size="26">Choose a pilot</text>
 <text x="72" y="381" class="body" font-size="20">Use a repo with a real release path.</text>
 <text x="72" y="408" class="body" font-size="20">Pick one narrow user outcome.</text>
 </g>
 <g>
-
-<rect x="610" y="260" width="380" height="170" rx="8" fill="white" stroke="#1f1f24" stroke-width="1.5"/>
-<rect x="626" y="275" width="34" height="33" rx="6" fill="#c2410c" fill-opacity=".10"/>
-<use href="#claude" x="633" y="281" width="20" height="20" fill="#c2410c" style="color:#c2410c"/>
-<text x="670" y="297" class="tag" font-size="15" style="fill:#c2410c">02  /  CLAUDE</text>
+<rect x="617" y="268" width="380" height="170" rx="10" fill="#a74d17"/>
+<rect x="610" y="260" width="380" height="170" rx="10" fill="white" stroke="#252932" stroke-width="2.7"/>
+<rect x="626" y="275" width="34" height="33" rx="6" fill="#a74d17" fill-opacity=".10"/>
+<use href="#claude" x="633" y="281" width="20" height="20" fill="#a74d17" style="color:#a74d17"/>
+<text x="670" y="297" class="tag" font-size="15" style="fill:#a74d17">02  /  CLAUDE</text>
 <text x="627" y="344" class="heading" font-size="26">Prepare the first task</text>
 <text x="627" y="381" class="body" font-size="20">Write the spec, plan and task file.</text>
 <text x="627" y="408" class="body" font-size="20">Develop the change in T3 Code.</text>
 </g>
 <g>
-
-<rect x="1165" y="260" width="380" height="170" rx="8" fill="white" stroke="#1f1f24" stroke-width="1.5"/>
-<rect x="1181" y="275" width="34" height="33" rx="6" fill="#5e6ad2" fill-opacity=".10"/>
-<use href="#openai" x="1188" y="281" width="20" height="20" fill="#5e6ad2" style="color:#5e6ad2"/>
-<text x="1225" y="297" class="tag" font-size="15" style="fill:#5e6ad2">03  /  CODEX</text>
+<rect x="1172" y="268" width="380" height="170" rx="10" fill="#3157cb"/>
+<rect x="1165" y="260" width="380" height="170" rx="10" fill="white" stroke="#252932" stroke-width="2.7"/>
+<rect x="1181" y="275" width="34" height="33" rx="6" fill="#3157cb" fill-opacity=".10"/>
+<use href="#openai" x="1188" y="281" width="20" height="20" fill="#3157cb" style="color:#3157cb"/>
+<text x="1225" y="297" class="tag" font-size="15" style="fill:#3157cb">03  /  CODEX</text>
 <text x="1182" y="344" class="heading" font-size="26">Review and coordinate</text>
 <text x="1182" y="381" class="body" font-size="20">Record where a human is needed.</text>
 <text x="1182" y="408" class="body" font-size="20">Carry the PR to the release gate.</text>
 </g>
 <g>
-
-<rect x="1165" y="505" width="380" height="170" rx="8" fill="white" stroke="#1f1f24" stroke-width="1.5"/>
-<rect x="1181" y="520" width="34" height="33" rx="6" fill="#007c70" fill-opacity=".10"/>
-<use href="#check" x="1188" y="526" width="20" height="20" fill="#007c70" style="color:#007c70"/>
-<text x="1225" y="542" class="tag" font-size="15" style="fill:#007c70">04  /  CHECKS / CI</text>
+<rect x="1172" y="513" width="380" height="170" rx="10" fill="#126d7a"/>
+<rect x="1165" y="505" width="380" height="170" rx="10" fill="white" stroke="#252932" stroke-width="2.7"/>
+<rect x="1181" y="520" width="34" height="33" rx="6" fill="#126d7a" fill-opacity=".10"/>
+<use href="#check" x="1188" y="526" width="20" height="20" fill="#126d7a" style="color:#126d7a"/>
+<text x="1225" y="542" class="tag" font-size="15" style="fill:#126d7a">04  /  CHECKS / CI</text>
 <text x="1182" y="589" class="heading" font-size="26">Verify the first release</text>
 <text x="1182" y="626" class="body" font-size="20">Try the key flow on the target.</text>
 <text x="1182" y="653" class="body" font-size="20">Measure elapsed time and rework.</text>
 </g>
 <g>
-
-<rect x="610" y="505" width="380" height="170" rx="8" fill="white" stroke="#1f1f24" stroke-width="1.5"/>
-<rect x="626" y="520" width="34" height="33" rx="6" fill="#424242" fill-opacity=".10"/>
-<use href="#github" x="633" y="526" width="20" height="20" fill="#424242" style="color:#424242"/>
-<text x="670" y="542" class="tag" font-size="15" style="fill:#424242">05  /  GITHUB / POLICY</text>
+<rect x="617" y="513" width="380" height="170" rx="10" fill="#343841"/>
+<rect x="610" y="505" width="380" height="170" rx="10" fill="white" stroke="#252932" stroke-width="2.7"/>
+<rect x="626" y="520" width="34" height="33" rx="6" fill="#343841" fill-opacity=".10"/>
+<use href="#github" x="633" y="526" width="20" height="20" fill="#343841" style="color:#343841"/>
+<text x="670" y="542" class="tag" font-size="15" style="fill:#343841">05  /  GITHUB / POLICY</text>
 <text x="627" y="589" class="heading" font-size="26">Enable routine approval</text>
 <text x="627" y="626" class="body" font-size="20">Pilot the policy on repeatable work.</text>
 <text x="627" y="653" class="body" font-size="20">Check the escalation route.</text>
 </g>
 <g>
-
-<rect x="55" y="505" width="380" height="170" rx="8" fill="white" stroke="#1f1f24" stroke-width="1.5"/>
-<rect x="71" y="520" width="34" height="33" rx="6" fill="#107c10" fill-opacity=".10"/>
-<use href="#person" x="78" y="526" width="20" height="20" fill="#107c10" style="color:#107c10"/>
-<text x="115" y="542" class="tag" font-size="15" style="fill:#107c10">06  /  OWNER</text>
+<rect x="62" y="513" width="380" height="170" rx="10" fill="#197243"/>
+<rect x="55" y="505" width="380" height="170" rx="10" fill="white" stroke="#252932" stroke-width="2.7"/>
+<rect x="71" y="520" width="34" height="33" rx="6" fill="#197243" fill-opacity=".10"/>
+<use href="#person" x="78" y="526" width="20" height="20" fill="#197243" style="color:#197243"/>
+<text x="115" y="542" class="tag" font-size="15" style="fill:#197243">06  /  DORGHAM</text>
 <text x="72" y="589" class="heading" font-size="26">Add another project</text>
 <text x="72" y="626" class="body" font-size="20">Confirm its provider and release rules.</text>
 <text x="72" y="653" class="body" font-size="20">Compare results with the first pilot.</text>
 </g>
-<path d="M55 768H1545" stroke="#cfcfd5" stroke-width="2"/>
-<text x="55" y="809" class="caption" font-size="21">Measure idea-to-verified-release time and how often the repository owner must intervene.</text>
-<path d="M55 857H142M102 857Q119 857 133 841H162" fill="none" stroke="#55555f" stroke-width="3"/>
-<circle cx="55" cy="857" r="5" fill="#55555f"/>
-<circle cx="162" cy="841" r="5" fill="white" stroke="#55555f" stroke-width="3"/>
+<path d="M55 768H1545" stroke="#c2cad5" stroke-width="2"/>
+<text x="55" y="809" class="caption" font-size="21">Measure idea-to-verified-release time and how often Dorgham must intervene.</text>
+<path d="M55 857H142M102 857Q119 857 133 841H162" fill="none" stroke="#535762" stroke-width="3"/>
+<circle cx="55" cy="857" r="5" fill="#535762"/>
+<circle cx="162" cy="841" r="5" fill="white" stroke="#535762" stroke-width="3"/>
 <text x="184" y="862" class="meta" font-size="17">GIT RECORD   /   documents → task → branch → PR → release</text>
 <path d="M1050 856h32" class="forward"/>
 <text x="1092" y="862" class="body" font-size="16">Progress</text>
