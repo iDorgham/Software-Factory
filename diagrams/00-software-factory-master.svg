@@ -26,34 +26,34 @@
 <path d="M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z"/>
 </symbol>
 <marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-<path d="M0 0 8 4 0 8Z" fill="#253143"/>
+<path d="M0 0 8 4 0 8Z" fill="#1f1f24"/>
 </marker>
 <marker id="loop" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-<path d="M0 0 8 4 0 8Z" fill="#3157cb"/>
+<path d="M0 0 8 4 0 8Z" fill="#5e6ad2"/>
 </marker>
 <marker id="human" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-<path d="M0 0 8 4 0 8Z" fill="#197243"/>
+<path d="M0 0 8 4 0 8Z" fill="#107c10"/>
 </marker>
 <marker id="pass" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-<path d="M0 0 8 4 0 8Z" fill="#197243"/>
+<path d="M0 0 8 4 0 8Z" fill="#107c10"/>
 </marker>
-<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#182028}.mono{font-family:Consolas,monospace;letter-spacing:1px;font-weight:700}.bold{font-weight:700}.blue{font-weight:700;fill:#3157cb}.green{font-weight:700;fill:#197243}.flow,.loop,.human,.pass{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.flow{stroke:#253143}.loop{stroke:#3157cb;stroke-dasharray:12 8}.human{stroke:#197243;stroke-dasharray:10 8}.pass{stroke:#197243}</style>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1f1f24}.mono{font-family:Consolas,monospace;letter-spacing:1px;font-weight:700}.bold{font-weight:700}.blue{font-weight:700;fill:#5e6ad2}.green{font-weight:700;fill:#107c10}.flow,.loop,.human,.pass{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.flow{stroke:#1f1f24}.loop{stroke:#5e6ad2;stroke-dasharray:12 8}.human{stroke:#107c10;stroke-dasharray:10 8}.pass{stroke:#107c10}</style>
 </defs>
-<rect width="1900" height="2490" fill="white"/>
+<rect width="1900" height="2490" fill="#f7f7f8"/>
 <text x="100" y="61" font-size="21" class="mono">SOFTWARE FACTORY   /   MASTER DIAGRAM</text>
 <text x="100" y="132" font-size="66" class="bold">From plan to verified shipping</text>
 <text x="100" y="184" font-size="28" class="">Claude plans and develops. Codex coordinates and reviews. All work is managed in T3 Code.</text>
-<rect x="1490" y="33" width="310" height="48" rx="8" fill="#edf2ff"/>
+<rect x="1490" y="33" width="310" height="48" rx="8" fill="#f4f3ff"/>
 <text x="1511" y="65" font-size="21" class="mono">T3 CODE WORKSPACE</text>
 <text x="100" y="246" font-size="22" class="mono">01   PLAN AND PREPARE</text>
-<path d="M440 238H1790" stroke="#cbd3dd" stroke-width="2"/>
-<rect x="60" y="855" width="1780" height="520" rx="25" fill="#eff4ff" stroke="#9cb3ed" stroke-width="2"/>
+<path d="M440 238H1790" stroke="#e7e7ea" stroke-width="2"/>
+<rect x="60" y="855" width="1780" height="520" rx="25" fill="#f0f0ff" stroke="#deddf3" stroke-width="2"/>
 <text x="100" y="914" font-size="26" class="mono">02   DEVELOPMENT LOOP</text>
 <text x="1030" y="914" font-size="19" class="mono">ONE FEATURE BRANCH  /  ONE DRAFT PR  /  FRESH CHECKS</text>
 <text x="100" y="1466" font-size="22" class="mono">03   APPROVE BY POLICY</text>
-<path d="M440 1458H1380" stroke="#cbd3dd" stroke-width="2"/>
+<path d="M440 1458H1380" stroke="#e7e7ea" stroke-width="2"/>
 <text x="100" y="1930" font-size="22" class="mono">04   SHIP AND VERIFY</text>
-<path d="M460 1922H1790" stroke="#cbd3dd" stroke-width="2"/>
+<path d="M460 1922H1790" stroke="#e7e7ea" stroke-width="2"/>
 <path d="M610 381H690" class="flow" marker-end="url(#flow)"/>
 <path d="M1215 381H1295" class="flow" marker-end="url(#flow)"/>
 <path d="M1555 495V548" class="flow" marker-end="url(#flow)"/>
@@ -71,7 +71,7 @@
 <path d="M1295 1653H1215" class="pass" marker-end="url(#pass)"/>
 <text x="1219" y="1635" font-size="17" class="green">Eligible</text>
 <path d="M1435 1540V1500H344V1535" class="human" marker-end="url(#human)"/>
-<text x="626" y="1489" font-size="22" class="green">Complicated, risky or inconclusive → ask Dorgham</text>
+<text x="626" y="1489" font-size="22" class="green">Complicated, risky or inconclusive → ask the repository owner</text>
 <path d="M374 1766V1960" class="human" marker-end="url(#human)"/>
 <text x="120" y="1848" font-size="20" class="green">If approved</text>
 <path d="M950 1766V1855H490V1960" class="pass" marker-end="url(#pass)"/>
@@ -79,171 +79,171 @@
 <path d="M610 2078H690" class="flow" marker-end="url(#flow)"/>
 <path d="M1215 2078H1295" class="flow" marker-end="url(#flow)"/>
 <g>
-<rect x="108" y="286" width="490" height="205" rx="12" fill="#a74d17"/>
-<rect x="100" y="278" width="490" height="205" rx="12" fill="white" stroke="#253143" stroke-width="3"/>
-<rect x="119" y="295" width="55" height="55" rx="10" fill="#a74d17" fill-opacity=".1"/>
-<use href="#claude" x="128" y="304" width="37" height="37" fill="#a74d17" style="color:#a74d17"/>
-<text x="191" y="330" font-size="20" class="mono" style="fill:#a74d17">01  /  CLAUDE</text>
+
+<rect x="100" y="278" width="490" height="205" rx="12" fill="white" stroke="#1f1f24" stroke-width="3"/>
+<rect x="119" y="295" width="55" height="55" rx="8" fill="#c2410c" fill-opacity=".1"/>
+<use href="#claude" x="128" y="304" width="37" height="37" fill="#c2410c" style="color:#c2410c"/>
+<text x="191" y="330" font-size="20" class="mono" style="fill:#c2410c">01  /  CLAUDE</text>
 <text x="120" y="384" font-size="29" class="bold">Prepare the plan</text>
 <text x="120" y="416" font-size="22" class="">Capture the outcome and scope.</text>
 <text x="120" y="441" font-size="22" class="">Write SPEC.md, PLAN.md and task files.</text>
 <text x="120" y="466" font-size="22" class="">Add DESIGN.md where decisions need it.</text>
 </g>
 <g>
-<rect x="713" y="286" width="490" height="205" rx="12" fill="#3157cb"/>
-<rect x="705" y="278" width="490" height="205" rx="12" fill="white" stroke="#253143" stroke-width="3"/>
-<rect x="724" y="295" width="55" height="55" rx="10" fill="#3157cb" fill-opacity=".1"/>
-<use href="#openai" x="733" y="304" width="37" height="37" fill="#3157cb" style="color:#3157cb"/>
-<text x="796" y="330" font-size="20" class="mono" style="fill:#3157cb">02  /  CODEX</text>
+
+<rect x="705" y="278" width="490" height="205" rx="12" fill="white" stroke="#1f1f24" stroke-width="3"/>
+<rect x="724" y="295" width="55" height="55" rx="8" fill="#5e6ad2" fill-opacity=".1"/>
+<use href="#openai" x="733" y="304" width="37" height="37" fill="#5e6ad2" style="color:#5e6ad2"/>
+<text x="796" y="330" font-size="20" class="mono" style="fill:#5e6ad2">02  /  CODEX</text>
 <text x="725" y="384" font-size="29" class="bold">Review planning readiness</text>
 <text x="725" y="416" font-size="22" class="">Check scope, dependencies and criteria.</text>
 <text x="725" y="441" font-size="22" class="">Send gaps to Claude for revision.</text>
 <text x="725" y="466" font-size="22" class="">Escalate material product choices.</text>
 </g>
 <g>
-<rect x="1318" y="286" width="490" height="205" rx="12" fill="#5155b1"/>
-<rect x="1310" y="278" width="490" height="205" rx="12" fill="white" stroke="#253143" stroke-width="3"/>
-<rect x="1329" y="295" width="55" height="55" rx="10" fill="#5155b1" fill-opacity=".1"/>
-<use href="#linear" x="1338" y="304" width="37" height="37" fill="#5155b1" style="color:#5155b1"/>
-<text x="1401" y="330" font-size="20" class="mono" style="fill:#5155b1">03  /  LINEAR</text>
+
+<rect x="1310" y="278" width="490" height="205" rx="12" fill="white" stroke="#1f1f24" stroke-width="3"/>
+<rect x="1329" y="295" width="55" height="55" rx="8" fill="#6b4eff" fill-opacity=".1"/>
+<use href="#linear" x="1338" y="304" width="37" height="37" fill="#6b4eff" style="color:#6b4eff"/>
+<text x="1401" y="330" font-size="20" class="mono" style="fill:#6b4eff">03  /  LINEAR</text>
 <text x="1330" y="384" font-size="29" class="bold">Publish the plan to Linear</text>
 <text x="1330" y="416" font-size="22" class="">Codex creates or updates a project doc.</text>
 <text x="1330" y="441" font-size="22" class="">Link the versioned plan and task files.</text>
 <text x="1330" y="466" font-size="22" class="">Keep the planning backlog in Linear.</text>
 </g>
 <g>
-<rect x="1318" y="571" width="490" height="205" rx="12" fill="#5155b1"/>
-<rect x="1310" y="563" width="490" height="205" rx="12" fill="white" stroke="#253143" stroke-width="3"/>
-<rect x="1329" y="580" width="55" height="55" rx="10" fill="#5155b1" fill-opacity=".1"/>
-<use href="#linear" x="1338" y="589" width="37" height="37" fill="#5155b1" style="color:#5155b1"/>
-<text x="1401" y="615" font-size="20" class="mono" style="fill:#5155b1">04  /  LINEAR</text>
+
+<rect x="1310" y="563" width="490" height="205" rx="12" fill="white" stroke="#1f1f24" stroke-width="3"/>
+<rect x="1329" y="580" width="55" height="55" rx="8" fill="#6b4eff" fill-opacity=".1"/>
+<use href="#linear" x="1338" y="589" width="37" height="37" fill="#6b4eff" style="color:#6b4eff"/>
+<text x="1401" y="615" font-size="20" class="mono" style="fill:#6b4eff">04  /  LINEAR</text>
 <text x="1330" y="669" font-size="29" class="bold">Mark a task Ready</text>
 <text x="1330" y="701" font-size="22" class="">Codex checks dependencies and proof.</text>
 <text x="1330" y="726" font-size="22" class="">Use the task ID and acceptance criteria.</text>
 <text x="1330" y="751" font-size="22" class="">Confirm the intended GitHub repository.</text>
 </g>
 <g>
-<rect x="713" y="571" width="490" height="205" rx="12" fill="#343841"/>
-<rect x="705" y="563" width="490" height="205" rx="12" fill="white" stroke="#253143" stroke-width="3"/>
-<rect x="724" y="580" width="55" height="55" rx="10" fill="#343841" fill-opacity=".1"/>
-<use href="#github" x="733" y="589" width="37" height="37" fill="#343841" style="color:#343841"/>
-<text x="796" y="615" font-size="20" class="mono" style="fill:#343841">05  /  GITHUB</text>
+
+<rect x="705" y="563" width="490" height="205" rx="12" fill="white" stroke="#1f1f24" stroke-width="3"/>
+<rect x="724" y="580" width="55" height="55" rx="8" fill="#424242" fill-opacity=".1"/>
+<use href="#github" x="733" y="589" width="37" height="37" fill="#424242" style="color:#424242"/>
+<text x="796" y="615" font-size="20" class="mono" style="fill:#424242">05  /  GITHUB</text>
 <text x="725" y="669" font-size="29" class="bold">Create a linked issue</text>
 <text x="725" y="701" font-size="22" class="">Create one issue for each ready task.</text>
 <text x="725" y="726" font-size="22" class="">Link Linear and the task file both ways.</text>
 <text x="725" y="751" font-size="22" class="">Reuse the existing issue on retry.</text>
 </g>
 <g>
-<rect x="108" y="571" width="490" height="205" rx="12" fill="#3157cb"/>
-<rect x="100" y="563" width="490" height="205" rx="12" fill="white" stroke="#253143" stroke-width="3"/>
-<rect x="119" y="580" width="55" height="55" rx="10" fill="#3157cb" fill-opacity=".1"/>
-<use href="#openai" x="128" y="589" width="37" height="37" fill="#3157cb" style="color:#3157cb"/>
-<text x="191" y="615" font-size="20" class="mono" style="fill:#3157cb">06  /  CODEX</text>
+
+<rect x="100" y="563" width="490" height="205" rx="12" fill="white" stroke="#1f1f24" stroke-width="3"/>
+<rect x="119" y="580" width="55" height="55" rx="8" fill="#5e6ad2" fill-opacity=".1"/>
+<use href="#openai" x="128" y="589" width="37" height="37" fill="#5e6ad2" style="color:#5e6ad2"/>
+<text x="191" y="615" font-size="20" class="mono" style="fill:#5e6ad2">06  /  CODEX</text>
 <text x="120" y="669" font-size="29" class="bold">Hand off in T3 Code</text>
 <text x="120" y="701" font-size="22" class="">Link the issue and assign Claude.</text>
 <text x="120" y="726" font-size="22" class="">Use one writer in an isolated worktree.</text>
 <text x="120" y="751" font-size="22" class="">Track status, blockers and next action.</text>
 </g>
 <g>
-<rect x="108" y="973" width="490" height="205" rx="12" fill="#a74d17"/>
-<rect x="100" y="965" width="490" height="205" rx="12" fill="white" stroke="#253143" stroke-width="3"/>
-<rect x="119" y="982" width="55" height="55" rx="10" fill="#a74d17" fill-opacity=".1"/>
-<use href="#claude" x="128" y="991" width="37" height="37" fill="#a74d17" style="color:#a74d17"/>
-<text x="191" y="1017" font-size="20" class="mono" style="fill:#a74d17">07  /  CLAUDE</text>
+
+<rect x="100" y="965" width="490" height="205" rx="12" fill="white" stroke="#1f1f24" stroke-width="3"/>
+<rect x="119" y="982" width="55" height="55" rx="8" fill="#c2410c" fill-opacity=".1"/>
+<use href="#claude" x="128" y="991" width="37" height="37" fill="#c2410c" style="color:#c2410c"/>
+<text x="191" y="1017" font-size="20" class="mono" style="fill:#c2410c">07  /  CLAUDE</text>
 <text x="120" y="1071" font-size="29" class="bold">Build or revise</text>
 <text x="120" y="1103" font-size="22" class="">Implement on the same feature branch.</text>
 <text x="120" y="1128" font-size="22" class="">Run checks. Commit and push if allowed.</text>
 <text x="120" y="1153" font-size="22" class="">Open or update the linked draft PR.</text>
 </g>
 <g>
-<rect x="713" y="973" width="490" height="205" rx="12" fill="#126d7a"/>
-<rect x="705" y="965" width="490" height="205" rx="12" fill="white" stroke="#253143" stroke-width="3"/>
-<rect x="724" y="982" width="55" height="55" rx="10" fill="#126d7a" fill-opacity=".1"/>
-<use href="#check" x="733" y="991" width="37" height="37" fill="#126d7a" style="color:#126d7a"/>
-<text x="796" y="1017" font-size="20" class="mono" style="fill:#126d7a">08  /  CI / VALIDATION</text>
+
+<rect x="705" y="965" width="490" height="205" rx="12" fill="white" stroke="#1f1f24" stroke-width="3"/>
+<rect x="724" y="982" width="55" height="55" rx="8" fill="#007c70" fill-opacity=".1"/>
+<use href="#check" x="733" y="991" width="37" height="37" fill="#007c70" style="color:#007c70"/>
+<text x="796" y="1017" font-size="20" class="mono" style="fill:#007c70">08  /  CI / VALIDATION</text>
 <text x="725" y="1071" font-size="29" class="bold">Run checks on this commit</text>
 <text x="725" y="1103" font-size="22" class="">Run required CI and behavior checks.</text>
 <text x="725" y="1128" font-size="22" class="">Capture preview proof where relevant.</text>
 <text x="725" y="1153" font-size="22" class="">Record results against the criteria.</text>
 </g>
 <g>
-<rect x="1318" y="973" width="490" height="205" rx="12" fill="#3157cb"/>
-<rect x="1310" y="965" width="490" height="205" rx="12" fill="white" stroke="#253143" stroke-width="3"/>
-<rect x="1329" y="982" width="55" height="55" rx="10" fill="#3157cb" fill-opacity=".1"/>
-<use href="#openai" x="1338" y="991" width="37" height="37" fill="#3157cb" style="color:#3157cb"/>
-<text x="1401" y="1017" font-size="20" class="mono" style="fill:#3157cb">09  /  CODEX</text>
+
+<rect x="1310" y="965" width="490" height="205" rx="12" fill="white" stroke="#1f1f24" stroke-width="3"/>
+<rect x="1329" y="982" width="55" height="55" rx="8" fill="#5e6ad2" fill-opacity=".1"/>
+<use href="#openai" x="1338" y="991" width="37" height="37" fill="#5e6ad2" style="color:#5e6ad2"/>
+<text x="1401" y="1017" font-size="20" class="mono" style="fill:#5e6ad2">09  /  CODEX</text>
 <text x="1330" y="1071" font-size="29" class="bold">Review the latest PR</text>
 <text x="1330" y="1103" font-size="22" class="">Compare the diff with the agreed task.</text>
 <text x="1330" y="1128" font-size="22" class="">Review the checks on the current commit.</text>
 <text x="1330" y="1153" font-size="22" class="">Clear the change or return findings.</text>
 </g>
 <g>
-<rect x="1318" y="1558" width="490" height="205" rx="12" fill="#343841"/>
-<rect x="1310" y="1550" width="490" height="205" rx="12" fill="white" stroke="#253143" stroke-width="3"/>
-<rect x="1329" y="1567" width="55" height="55" rx="10" fill="#343841" fill-opacity=".1"/>
-<use href="#github" x="1338" y="1576" width="37" height="37" fill="#343841" style="color:#343841"/>
-<text x="1401" y="1602" font-size="20" class="mono" style="fill:#343841">10  /  GITHUB</text>
+
+<rect x="1310" y="1550" width="490" height="205" rx="12" fill="white" stroke="#1f1f24" stroke-width="3"/>
+<rect x="1329" y="1567" width="55" height="55" rx="8" fill="#424242" fill-opacity=".1"/>
+<use href="#github" x="1338" y="1576" width="37" height="37" fill="#424242" style="color:#424242"/>
+<text x="1401" y="1602" font-size="20" class="mono" style="fill:#424242">10  /  GITHUB</text>
 <text x="1330" y="1656" font-size="29" class="bold">Evaluate approval rules</text>
 <text x="1330" y="1688" font-size="22" class="">Is it eligible under the policy file?</text>
 <text x="1330" y="1713" font-size="22" class="">Did Codex clear it? Are checks green?</text>
 <text x="1330" y="1738" font-size="22" class="">Approval applies to the current commit.</text>
 </g>
 <g>
-<rect x="713" y="1558" width="490" height="205" rx="12" fill="#126d7a"/>
-<rect x="705" y="1550" width="490" height="205" rx="12" fill="white" stroke="#253143" stroke-width="3"/>
-<rect x="724" y="1567" width="55" height="55" rx="10" fill="#126d7a" fill-opacity=".1"/>
-<use href="#check" x="733" y="1576" width="37" height="37" fill="#126d7a" style="color:#126d7a"/>
-<text x="796" y="1602" font-size="20" class="mono" style="fill:#126d7a">11A  /  GITHUB ACTION</text>
+
+<rect x="705" y="1550" width="490" height="205" rx="12" fill="white" stroke="#1f1f24" stroke-width="3"/>
+<rect x="724" y="1567" width="55" height="55" rx="8" fill="#007c70" fill-opacity=".1"/>
+<use href="#check" x="733" y="1576" width="37" height="37" fill="#007c70" style="color:#007c70"/>
+<text x="796" y="1602" font-size="20" class="mono" style="fill:#007c70">11A  /  GITHUB ACTION</text>
 <text x="725" y="1656" font-size="29" class="bold">Confirm automatically</text>
 <text x="725" y="1688" font-size="22" class="">Validate evidence, publish the check.</text>
 <text x="725" y="1713" font-size="22" class="">Proceed when merge and release</text>
 <text x="725" y="1738" font-size="22" class="">are enabled for the repository.</text>
 </g>
 <g>
-<rect x="108" y="1558" width="490" height="205" rx="12" fill="#197243"/>
-<rect x="100" y="1550" width="490" height="205" rx="12" fill="white" stroke="#253143" stroke-width="3"/>
-<rect x="119" y="1567" width="55" height="55" rx="10" fill="#197243" fill-opacity=".1"/>
-<use href="#person" x="128" y="1576" width="37" height="37" fill="#197243" style="color:#197243"/>
-<text x="191" y="1602" font-size="20" class="mono" style="fill:#197243">11B  /  DORGHAM</text>
+
+<rect x="100" y="1550" width="490" height="205" rx="12" fill="white" stroke="#1f1f24" stroke-width="3"/>
+<rect x="119" y="1567" width="55" height="55" rx="8" fill="#107c10" fill-opacity=".1"/>
+<use href="#person" x="128" y="1576" width="37" height="37" fill="#107c10" style="color:#107c10"/>
+<text x="191" y="1602" font-size="20" class="mono" style="fill:#107c10">11B  /  OWNER</text>
 <text x="120" y="1656" font-size="29" class="bold">Decide on exceptions</text>
 <text x="120" y="1688" font-size="22" class="">Review risky or inconclusive cases.</text>
 <text x="120" y="1713" font-size="22" class="">See the evidence and tradeoffs.</text>
 <text x="120" y="1738" font-size="22" class="">Approve or return the task to Claude.</text>
 </g>
 <g>
-<rect x="108" y="1983" width="490" height="205" rx="12" fill="#535762"/>
-<rect x="100" y="1975" width="490" height="205" rx="12" fill="white" stroke="#253143" stroke-width="3"/>
-<rect x="119" y="1992" width="55" height="55" rx="10" fill="#535762" fill-opacity=".1"/>
-<use href="#git" x="128" y="2001" width="37" height="37" fill="#535762" style="color:#535762"/>
-<text x="191" y="2027" font-size="20" class="mono" style="fill:#535762">12  /  RELEASE PIPELINE</text>
+
+<rect x="100" y="1975" width="490" height="205" rx="12" fill="white" stroke="#1f1f24" stroke-width="3"/>
+<rect x="119" y="1992" width="55" height="55" rx="8" fill="#55555f" fill-opacity=".1"/>
+<use href="#git" x="128" y="2001" width="37" height="37" fill="#55555f" style="color:#55555f"/>
+<text x="191" y="2027" font-size="20" class="mono" style="fill:#55555f">12  /  RELEASE PIPELINE</text>
 <text x="120" y="2081" font-size="29" class="bold">Merge and ship</text>
 <text x="120" y="2113" font-size="22" class="">Merge through GitHub branch rules.</text>
 <text x="120" y="2138" font-size="22" class="">Run the existing release pipeline.</text>
 <text x="120" y="2163" font-size="22" class="">Record the target and deployed version.</text>
 </g>
 <g>
-<rect x="713" y="1983" width="490" height="205" rx="12" fill="#126d7a"/>
-<rect x="705" y="1975" width="490" height="205" rx="12" fill="white" stroke="#253143" stroke-width="3"/>
-<rect x="724" y="1992" width="55" height="55" rx="10" fill="#126d7a" fill-opacity=".1"/>
-<use href="#check" x="733" y="2001" width="37" height="37" fill="#126d7a" style="color:#126d7a"/>
-<text x="796" y="2027" font-size="20" class="mono" style="fill:#126d7a">13  /  CI / VALIDATION</text>
+
+<rect x="705" y="1975" width="490" height="205" rx="12" fill="white" stroke="#1f1f24" stroke-width="3"/>
+<rect x="724" y="1992" width="55" height="55" rx="8" fill="#007c70" fill-opacity=".1"/>
+<use href="#check" x="733" y="2001" width="37" height="37" fill="#007c70" style="color:#007c70"/>
+<text x="796" y="2027" font-size="20" class="mono" style="fill:#007c70">13  /  CI / VALIDATION</text>
 <text x="725" y="2081" font-size="29" class="bold">Verify the shipped behavior</text>
 <text x="725" y="2113" font-size="22" class="">Check the changed flow on its target.</text>
 <text x="725" y="2138" font-size="22" class="">On failure, halt rollout and follow</text>
 <text x="725" y="2163" font-size="22" class="">the project’s recovery procedure.</text>
 </g>
 <g>
-<rect x="1318" y="1983" width="490" height="205" rx="12" fill="#3157cb"/>
-<rect x="1310" y="1975" width="490" height="205" rx="12" fill="white" stroke="#253143" stroke-width="3"/>
-<rect x="1329" y="1992" width="55" height="55" rx="10" fill="#3157cb" fill-opacity=".1"/>
-<use href="#openai" x="1338" y="2001" width="37" height="37" fill="#3157cb" style="color:#3157cb"/>
-<text x="1401" y="2027" font-size="20" class="mono" style="fill:#3157cb">14  /  CODEX</text>
+
+<rect x="1310" y="1975" width="490" height="205" rx="12" fill="white" stroke="#1f1f24" stroke-width="3"/>
+<rect x="1329" y="1992" width="55" height="55" rx="8" fill="#5e6ad2" fill-opacity=".1"/>
+<use href="#openai" x="1338" y="2001" width="37" height="37" fill="#5e6ad2" style="color:#5e6ad2"/>
+<text x="1401" y="2027" font-size="20" class="mono" style="fill:#5e6ad2">14  /  CODEX</text>
 <text x="1330" y="2081" font-size="29" class="bold">Record the release</text>
 <text x="1330" y="2113" font-size="22" class="">Link release and verification evidence.</text>
 <text x="1330" y="2138" font-size="22" class="">Mark the task shipped after proof.</text>
 <text x="1330" y="2163" font-size="22" class="">Track any follow-up separately.</text>
 </g>
-<rect x="100" y="2250" width="1700" height="137" rx="12" fill="#f4f6fa" stroke="#c2cad5"/>
+<rect x="100" y="2250" width="1700" height="137" rx="12" fill="#f4f6fa" stroke="#cfcfd5"/>
 <text x="125" y="2284" font-size="20" class="mono">TRACEABILITY  /  KEEP THE LINKS AS THE WORK MOVES</text>
 <text x="125" y="2322" font-size="23" class="bold">Plan → task ID → Linear → GitHub issue → branch → PR → commit and checks → approval → release → verification</text>
 <text x="125" y="2360" font-size="21" class="">Set approval, merge and deployment permissions per repo and target. Keep private notes in their authorized system.</text>
