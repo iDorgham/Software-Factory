@@ -1,0 +1,7 @@
+# Software Factory project instructions
+
+Read the [project guide](README.md) and the relevant document under [docs](docs/README.md) before changing the factory. Follow the workspace's parent instructions and the specific task from Dorgham.
+
+Claude prepares development plans and implementation. Codex coordinates, reviews, and follows delivery. Work takes place through the T3 Code MCP connection with the shared Linear MCP plugin available to both roles. The skill and agent files are in [the agent kit](docs/start/AGENT-KIT.md). Codex uses factory-onboard, factory-coordinate, factory-publish and factory-ship through the `factory_coordinator`, and factory-reconcile through the read-only `factory_reconciler`. Only the `factory_reviewer` role runs factory-review. It posts the evidence record as a PR comment and never publishes a check, approves, merges, or posts a `/factory` owner command. Only the repository owner posts `/factory approve` or `/factory reject`.
+
+Keep the shared skills, Claude entry points, diagrams, and linked docs in sync when moving or changing a file. The current project contains documentation, visuals, and agent instructions. Describe a proposed automation as proposed until its integration and permissions have been configured and observed. The decision check in `docs/automation/action/` is written and unit-tested, not installed. Run `node scripts/check-kit.mjs` after moving or renaming a file.
