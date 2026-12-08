@@ -120,7 +120,6 @@ table { border-collapse: collapse; }
   background: var(--paper); color: var(--ink); border-inline-end: 1px solid #c7d0dc;
   animation: startup-sidebar-in .36s cubic-bezier(.16, 1, .3, 1) both;
 }
-.app-shell[dir='rtl'] .sidebar { animation-name: startup-sidebar-in-rtl; }
 
 .primary-nav { position: relative; display: grid; gap: 6px; width: 100%; margin-top: 60px; }
 .nav-item {
@@ -174,9 +173,7 @@ table { border-collapse: collapse; }
   translate: 0 0; opacity: 1; transition: translate .32s cubic-bezier(.2, .8, .2, 1), opacity .22s ease;
 }
 .split-rail[data-open="false"] { translate: 110% 0; opacity: 0; pointer-events: none; }
-.app-shell[dir='rtl'] .split-rail[data-open="false"] { translate: -110% 0; }
 .split-rail[data-open="true"] { animation: rail-enter .34s cubic-bezier(.2, .8, .2, 1) both; }
-.app-shell[dir='rtl'] .split-rail[data-open="true"] { animation-name: rail-enter-rtl; }
 .split-resize-handle { position: absolute; top: 0; bottom: 0; inset-inline-start: 0; z-index: 3; width: 10px; padding: 0; border: 0; background: transparent; cursor: col-resize; touch-action: none; }
 .split-resize-handle::after { position: absolute; top: 50%; inset-inline-start: 3px; width: 3px; height: 40px; border-radius: var(--radius-full); background: var(--line-strong); content: ''; transform: translateY(-50%); transition: background .16s ease; }
 .split-resize-handle:hover::after, .split-resize-handle:focus-visible::after { height: 60px; background: var(--accent); }
@@ -279,9 +276,6 @@ table { border-collapse: collapse; }
 .review-dock { opacity: 1; translate: 0 0; transform-style: preserve-3d; backface-visibility: hidden; transform-origin: right center; }
 .review-dock[data-open="false"] { opacity: 0; pointer-events: none; animation: review-dock-flip-out .42s cubic-bezier(.2, .75, .25, 1) both; }
 .review-dock[data-open="true"] { animation: review-dock-flip-in .62s cubic-bezier(.2, .8, .2, 1) both; }
-.app-shell[dir='rtl'] .review-dock { transform-origin: left center; }
-.app-shell[dir='rtl'] .review-dock[data-open="false"] { animation-name: review-dock-flip-out-rtl; }
-.app-shell[dir='rtl'] .review-dock[data-open="true"] { animation-name: review-dock-flip-in-rtl; }
 .project-workspace.is-review-open > .work-layout { grid-column: 1; grid-row: 3; }
 /* The approvals queue is a focused, single-item view. Keep its row beside the
    review evidence instead of reserving a full-height track for a hidden phase map. */
@@ -346,24 +340,19 @@ table { border-collapse: collapse; }
 .app-shell[dir='rtl'] .phase-section,
 .app-shell[dir='rtl'] .work-layout { transform-origin: right center; animation-name: dashboard-section-flip-in-rtl; }
 @keyframes startup-sidebar-in { from { opacity: .35; translate: -14px 0; } to { opacity: 1; translate: 0 0; } }
-@keyframes startup-sidebar-in-rtl { from { opacity: .35; translate: 14px 0; } to { opacity: 1; translate: 0 0; } }
 @keyframes startup-toolbar-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes dashboard-section-flip-in { from { opacity: .55; transform: rotateY(12deg) translateY(5px) scale(.99); } to { opacity: 1; transform: rotateY(0) translateY(0) scale(1); } }
 @keyframes dashboard-section-flip-in-rtl { from { opacity: .55; transform: rotateY(-12deg) translateY(5px) scale(.99); } to { opacity: 1; transform: rotateY(0) translateY(0) scale(1); } }
 @keyframes provider-slide-in-right { from { opacity: 0; translate: 12px 0; filter: blur(3px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }
 @keyframes provider-slide-in-left { from { opacity: 0; translate: -12px 0; filter: blur(3px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }
 @keyframes review-dock-flip-in { from { opacity: .3; transform: rotateY(-72deg) translateX(24px) scale(.985); } to { opacity: 1; transform: rotateY(0) translateX(0) scale(1); } }
-@keyframes review-dock-flip-in-rtl { from { opacity: .3; transform: rotateY(72deg) translateX(-24px) scale(.985); } to { opacity: 1; transform: rotateY(0) translateX(0) scale(1); } }
 @keyframes review-dock-flip-out { from { opacity: 1; transform: rotateY(0) translateX(0) scale(1); } to { opacity: 0; transform: rotateY(-72deg) translateX(24px) scale(.985); } }
-@keyframes review-dock-flip-out-rtl { from { opacity: 1; transform: rotateY(0) translateX(0) scale(1); } to { opacity: 0; transform: rotateY(72deg) translateX(-24px) scale(.985); } }
 @keyframes language-page-flip-out-to-ar { from { opacity: 1; transform: rotateY(0) scale(1); } to { opacity: 0; transform: rotateY(78deg) scale(.985); } }
 @keyframes language-page-flip-in-to-ar { from { opacity: 0; transform: rotateY(78deg) scale(.985); } to { opacity: 1; transform: rotateY(0) scale(1); } }
 @keyframes language-page-flip-out-to-en { from { opacity: 1; transform: rotateY(0) scale(1); } to { opacity: 0; transform: rotateY(-78deg) scale(.985); } }
 @keyframes language-page-flip-in-to-en { from { opacity: 0; transform: rotateY(-78deg) scale(.985); } to { opacity: 1; transform: rotateY(0) scale(1); } }
 @keyframes rail-enter { from { opacity: 0; translate: 100% 0; } to { opacity: 1; translate: 0 0; } }
-@keyframes rail-enter-rtl { from { opacity: 0; translate: -100% 0; } to { opacity: 1; translate: 0 0; } }
 @keyframes drawer-enter { from { opacity: .7; translate: -14px 0; } to { opacity: 1; translate: 0 0; } }
-@keyframes drawer-enter-rtl { from { opacity: .7; translate: 14px 0; } to { opacity: 1; translate: 0 0; } }
 .project-ident { display: flex; flex-direction: column; gap: 6px; }
 .eyebrow { color: var(--quiet); font: 650 10px/1.2 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
 .project-ident h2 { margin: 0; color: var(--ink); font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; letter-spacing: -.5px; }
@@ -646,9 +635,12 @@ table { border-collapse: collapse; }
 .dialog-close:active { transform: scale(.96); }
 
 /* ---------- RTL ---------- */
-.app-shell[dir='rtl'] { direction: rtl; }
-.app-shell[dir='rtl'] > .app-header, .app-shell[dir='rtl'] > .sidebar, .app-shell[dir='rtl'] > .workspace, .app-shell[dir='rtl'] > .split-rail { direction: rtl; }
-.app-shell[dir='rtl'] .phase-arrow { transform: translateY(-50%) scaleX(-1); }
+/* SF-006 step 8: Arabic keeps the English physical layout (navigation left, review and split panes right). Only the content of each region reads right to left. */
+.app-shell[dir='rtl'] { direction: ltr; }
+.app-shell[dir='rtl'] :is(.primary-nav, .sidebar-groups, .prototype-banner, .dialog-backdrop),
+.app-shell[dir='rtl'] .project-workspace > :not(.review-dock),
+.app-shell[dir='rtl'] .review-dock > *,
+.app-shell[dir='rtl'] .split-rail > :not(.split-resize-handle) { direction: rtl; }
 .app-shell[dir='rtl'] .project-subhead p { text-align: start; }
 .app-shell[dir='rtl'] .prototype-banner { letter-spacing: 0; }
 
@@ -720,7 +712,6 @@ table { border-collapse: collapse; }
   .sidebar-backdrop { display: block; position: fixed; z-index: 19; inset: 56px 0 0; background: oklch(20% 0.02 282 / 0.32); }
   .app-shell:not(.is-left-collapsed) .sidebar { position: fixed; z-index: 20; inset-block: 56px 0; inset-inline-start: 0; inset-inline-end: auto; width: min(340px, calc(100vw - 52px)); height: auto; min-height: 0; align-items: stretch; flex-direction: column; overflow-y: auto; padding: 16px 14px max(18px, env(safe-area-inset-bottom)); border: 0; border-inline-end: 1px solid var(--line); box-shadow: var(--shadow-lg); }
   .app-shell:not(.is-left-collapsed) .sidebar { animation: drawer-enter .28s cubic-bezier(.2, .8, .2, 1) both; }
-  .app-shell[dir='rtl']:not(.is-left-collapsed) .sidebar { animation-name: drawer-enter-rtl; }
   .app-shell:not(.is-left-collapsed) .primary-nav { display: grid; grid-template-columns: 1fr; gap: 4px; width: 100%; }
   .app-shell:not(.is-left-collapsed) .nav-item { width: 100%; min-height: 44px; flex-direction: row; justify-content: flex-start; gap: 11px; padding: 0 12px; font-size: 13px; }
   .app-shell:not(.is-left-collapsed) .nav-item span:not(.phase-code) { display: inline; }
@@ -978,3 +969,24 @@ table { border-collapse: collapse; }
   .sidebar, .workspace-topline, .project-heading, .phase-section, .work-layout, .review-dock, .project-usage-provider { animation: none !important; }
   .nav-active-indicator, .project-workspace { transition: none !important; }
 }
+
+/* SF-006: sample freshness, sample source links, data-state notes and phase status text. */
+.data-state { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 10px; color: var(--muted); font-size: 11px; }
+.data-state p { margin: 0; }
+.data-state button { min-height: 28px; padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); color: var(--accent-strong); background: var(--paper); font-size: 11px; font-weight: 600; cursor: pointer; }
+.source-link { padding: 4px 0; border: 0; background: none; font: inherit; text-align: start; text-decoration: underline; cursor: pointer; }
+.data-note { display: block; margin-top: 4px; color: var(--amber-ink); font-size: 10px; font-weight: 600; }
+.data-note--unavailable { color: var(--muted); }
+.phase-card-trigger .phase-state { margin-top: 4px; }
+.phase-state--complete { color: var(--green); }
+.phase-card-footer { flex-wrap: wrap; }
+.phase-card-footer > * { white-space: nowrap; }
+/* The banner text is right to left; its position in the header stays as in English. */
+.app-shell[dir="rtl"] .prototype-banner { margin-right: auto; margin-left: 0; }
+/* Keep the sample-data notice whole on narrow phones. */
+@media (max-width: 420px) { .app-shell .prototype-banner { padding-inline: 6px; gap: 5px; white-space: normal; line-height: 1.35; } }
+/* Keep the PR button colour, and let the task cell fill taller rows in the table view. */
+.task-pr-link span { color: inherit; }
+@media (min-width: 721px) { .work-table td.task-cell { display: table-cell; } .work-table td.task-cell > span { display: block; margin-top: 4px; } }
+/* Subtle static dot texture from the diagram language. */
+.workspace { background-image: radial-gradient(rgb(94 106 210 / .13) 1px, transparent 1px); background-size: 18px 18px; }
