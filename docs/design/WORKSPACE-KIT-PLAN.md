@@ -1,6 +1,6 @@
 # Workspace kit adaptation plan
 
-**Status:** Proposed on 8 December 2026 against revision `98b8504`. Slices 1 to 5 are committed on `t3/adapt-workspace-kit-plan` and statically checked, but not yet reviewed, merged, or tried in a live thread. Slice 6 is deferred. This work adds no commands, agents, permissions or task IDs.
+**Status:** Slices 1 to 5 were merged in PR #6 (`239c8c7`). Slice 6 was partially tried on 8 December 2026: Claude completed a read-only trial (recorded in [WORKSPACE-KIT-TRIAL-2026-12-08.md](../report/WORKSPACE-KIT-TRIAL-2026-12-08.md)), while Codex runtime scenarios and full write-run evidence remain unverified. This work adds no commands, agents, permissions or task IDs.
 
 **Source:** an owner-supplied blueprint, "Commands, Agents, Skills, and SDD `/plan`", which is not committed here. It proposed an OpenCode command suite. This plan keeps its useful ideas and fits them to the existing [agent kit](../start/AGENT-KIT.md): T3 Code, Claude for planning and development, Codex for coordination, review and shipping.
 
@@ -219,7 +219,7 @@ Slice 1 reads CRLF skill files as LF instead of forcing line endings on every ch
 
 ## Limitations and deferred runtime validation
 
-- No recipe, interview rule or handoff has been run. Whether T3 Code lists a new skill is unverified.
+- Claude completed a read-only Slice 6 trial (with Scenario 1 unverified for write runs); Codex runtime scenarios remain unverified due to usage limits. See [WORKSPACE-KIT-TRIAL-2026-12-08.md](../report/WORKSPACE-KIT-TRIAL-2026-12-08.md).
 - Written instructions are not access control. Reviewer and developer limits need runtime sandboxes and scoped credentials, as the agent kit already says.
 - The checker covers links, anchors, skill sections, entry points and known stale phrases. It does not check behavior, ownership or permissions.
 - Linear and GitHub records were not read for this draft.
@@ -230,7 +230,7 @@ Slice 6 should record, for each client used: a complete brief (no questions); an
 
 1. **Linear mapping (blocks publishing).** The team and project for Software Factory's own work are not recorded. Lookup: list teams and projects with the Linear MCP connection, then the owner picks one pair.
 2. **Task prefix and path (blocks task files).** Recommended: continue `SF-` in `docs/pilot/tasks/` and take the next unused number when writing, or approve a separate folder.
-3. **Later slices.** Slices 1 to 5 are committed for review. Still open: when to run Slice 6 runtime trials after review and merge.
+3. **Later slices.** Slices 1 to 5 are merged. Slice 6 has a partial Claude read-only trial recorded in [WORKSPACE-KIT-TRIAL-2026-12-08.md](../report/WORKSPACE-KIT-TRIAL-2026-12-08.md); Codex runtime trials and write-run evidence for Scenario 1 remain open.
 
 ## Copyable prompts
 
