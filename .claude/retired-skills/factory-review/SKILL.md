@@ -1,6 +1,5 @@
----
-name: factory-review
-description: Review a Software Factory PR against its acceptance criteria and prepare or publish commit-specific confirmation when eligible.
----
+# Retired: factory-review
 
-Read and follow [the shared factory-review skill](../../../.agents/skills/factory-review/SKILL.md). Resolve references in that skill relative to its own directory. Keep the project's authorization and role boundaries in force.
+This Claude entry point was retired on 5 December 2026. It is kept only as a notice and is outside Claude skill discovery.
+
+factory-review is a Codex skill. Claude must not run it. Use the shared skill at [.agents/skills/factory-review](../../../.agents/skills/factory-review/SKILL.md) from the Codex role named in the [agent kit](../../../docs/start/AGENT-KIT.md).

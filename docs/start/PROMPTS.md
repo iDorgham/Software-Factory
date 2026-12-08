@@ -44,3 +44,35 @@ Post on the PR, with the full current head SHA from the `factory/decision` check
 > Use factory-reconcile for [Git task ID] in [repository and Linear project]. Find matching records, verify both links and give the coordinator the smallest repair to preview. Use read-only access.
 
 For a pilot, start with [the plan prompt](#claude--plan-a-change). Use the [agent kit](AGENT-KIT.md) to confirm the MCP project and role boundaries. If a skill is not exposed by the T3 Code session, ask the thread to read the matching skill file from this project.
+
+## Plain-language intents
+
+Seven words you can use in a normal request, such as "status: blockers". They are not installed commands and nothing parses them, so paste the recipe when a thread needs its limits. If a request could mean two intents, the thread should ask which one before any write. `/factory approve` and `/factory reject` are the owner's PR comments: no recipe posts, imitates or replaces them.
+
+### factory: help
+
+> Factory help: [overview, roles, workflow, skills or permissions]. Repository: [URL]. **Owner:** this thread, Claude or Codex. Answer from the repository's instructions, agent kit and skill files, and cite the files. Separate what is written from what has been observed to work. **Writes:** nothing. **Hand off:** name the role and skill that own any follow-up action.
+
+### status: where things stand
+
+> Status: [summary, blockers, checks, explain or options] for [task ID or project] in [repository]. Linear project: [link]. **Owner:** the Codex `factory_coordinator` with factory-coordinate; any other thread may answer read-only from the linked records. **Writes:** nothing. Link each source and name the revision. Say what is done, what is blocked and what you could not read or verify, with no percentages. **Hand off:** one next action and its owner.
+
+### plan: define the work
+
+> Plan: [new, refine, split or check]. Repository: [URL]. Outcome: [what someone should be able to do]. Authorized: [which planning files you may write, or none]. **Owner:** Claude with factory-plan, which asks only about material gaps. **Writes:** the authorized spec, plan, design and task files; "check" writes nothing. Do not change application code, existing task IDs, the policy file, Linear status, GitHub issues or PRs, or a merged task's risk or change type outside a planning PR the owner merges. **Hand off:** the Codex coordinator, with file links, the first ready task and open decisions.
+
+### build: implement a ready task
+
+> Build: [task, fix, polish or maintain]. Task: [ID and link]. Repository: [URL]. Branch: [assigned branch]. Authorized: [local edits, commit, push, draft PR]. **Owner:** Claude with factory-develop. **Writes:** that task's branch and scope, and only the authorized actions. If there is no ready task, send the request to planning first. The one exception is a specific local edit I authorize directly here, which covers that edit only, with no commit, push or PR. Never review or approve your own work. **Hand off:** Codex, with the results per criterion, head commit, PR link if one exists and any uncommitted changes.
+
+### check: local self-check
+
+> Check: [tests, kit, critique or security] on [branch, diff or files] in [repository]. **Owner:** this thread. A thread checking its own work is doing a self-check. **Writes:** nothing; edit no files and install nothing. Run only the repository's existing checks ("kit" means `node scripts/check-kit.mjs`) and report exact commands, results and what you skipped. This is not official review: post no evidence record, PR comment or `/factory` command. **Hand off:** fixes to build or plan; official review to the Codex `factory_reviewer` with factory-review.
+
+### git: repository actions
+
+> Git: [status, diff, log, branch, commit, push, merge or release] in [repository], target [branch or PR]. Authorized: [exact actions]. **Owner:** any thread for status, diff and log; Claude with factory-develop for branch, commit and push; the Codex `factory_coordinator` with factory-ship for merge and release. **Writes:** only the authorized action, and only from its owning role. Preserve work you did not make, and do not use stash, which every worktree of a repository shares. **Hand off:** if this thread does not own the action, name the owner and give the branch and head commit instead of running it.
+
+### sync: find drift
+
+> Sync: [records or docs] for [task ID or area] in [repository]. Linear project: [link]. **Owner:** this thread reports drift between files; missing, duplicated or conflicting Linear and GitHub records go to the Codex `factory_reconciler` with factory-reconcile. **Writes:** nothing. Say what disagrees, link both sides and mark anything you could not read. **Hand off:** record repairs to the coordinator to preview; a needed doc fix to planning as a task.

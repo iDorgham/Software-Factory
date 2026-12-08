@@ -24,7 +24,7 @@ At every stage boundary: a plan arrives from Claude, a task needs routing, a PR 
 
 ## Outputs
 
-The current stage, evidence links, next owner and exact next action. If blocked, the retained task and the missing input or decision.
+The current stage, evidence links, next owner and exact next action, using the [compact handoff block](../../../docs/design/WORKFLOW.md#compact-handoff-block) at stage boundaries. When answering status questions, follow [status without invented progress](../../../docs/design/WORKFLOW.md#status-without-invented-progress) (no percentages; mark unverified or unreadable items explicitly). If blocked, the retained task and the missing input or decision.
 
 ## Must not change
 

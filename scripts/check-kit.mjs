@@ -73,7 +73,8 @@ if (existsSync(skillRoot)) {
   for (const name of readdirSync(skillRoot)) {
     const f = join(skillRoot, name, 'SKILL.md');
     if (!existsSync(f)) { problems.push(`.agents/skills/${name}: no SKILL.md`); continue; }
-    const t = readFileSync(f, 'utf8');
+    // A CRLF checkout (core.autocrlf) is judged the same as an LF one.
+    const t = readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
     const fm = t.match(/^---\n([\s\S]*?)\n---/);
     if (!fm || !new RegExp(`^name: ${name}$`, 'm').test(fm[1]) || !/^description: \S/m.test(fm[1])) {
       problems.push(`.agents/skills/${name}: front matter needs name: ${name} and a description`);

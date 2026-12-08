@@ -15,10 +15,11 @@ Use the kit from the T3 Code project where the task runs. The T3 Code MCP connec
 | [factory-publish](../../.agents/skills/factory-publish/SKILL.md) | Codex coordinator | Preview or publish the Linear plan and linked GitHub issue |
 | [factory-review](../../.agents/skills/factory-review/SKILL.md) | Codex reviewer only | Review the exact PR revision and post its evidence record as a PR comment |
 | [factory-ship](../../.agents/skills/factory-ship/SKILL.md) | Codex coordinator | Track approved merge and release actions through target verification |
+| [factory-prompt-engineering](../../.agents/skills/factory-prompt-engineering/SKILL.md) | Claude | Write, revise, shorten, or evaluate prompts in the kit |
 
-The shared skill bodies live under `.agents/skills/`. Claude gets entry points under `.claude/skills/` for discovery, planning and development. The Codex skills have no Claude entry point.
+The shared skill bodies live under `.agents/skills/`. Claude gets entry points under `.claude/skills/` for discovery, planning, development and prompt engineering. The Codex skills have no Claude entry point.
 
-The four historical Codex entry points were moved to `.claude/retired-skills/`, outside Claude skill discovery. Replace their bodies with the retirement notices in the [6 December enhancement record](../report/ENHANCEMENTS-2026-12-06.md#retired-skill-entry-points).
+The four historical Codex entry points were moved to `.claude/retired-skills/`, outside Claude skill discovery. The factory-review file now holds its retirement notice from the [6 December enhancement record](../report/ENHANCEMENTS-2026-12-06.md#retired-skill-entry-points). The coordinate, publish and ship files still have their old bodies; replace them with the same notices.
 
 Every shared skill has the same sections: owner, when to use, inputs, steps, outputs, and must not change. Each agent definition points to its skill and repeats only its boundary.
 
@@ -48,5 +49,9 @@ These files do not grant credentials, configure MCP tools, or schedule any work.
 ## If T3 Code is unavailable
 
 Use the same checkout and task records in native Claude Code and Codex sessions. Run `factory-plan` and `factory-develop` from Claude Code. Run `factory-coordinate`, `factory-publish`, and `factory-ship` from the Codex coordinator; run `factory-review` only from the separate Codex reviewer with read-only credentials. Open the skill file by path when a client does not discover it. Pass the Git task ID, Linear and GitHub links, branch, PR URL, and head commit between sessions explicitly. Check GitHub and Linear directly for current state before each handoff; a chat transcript is not the system of record. Resume in T3 Code with those same links when available.
+
+## Intent recipes and planning aids
+
+The [plain-language intent recipes](PROMPTS.md#plain-language-intents) are copyable prompts, not installed commands. factory-plan asks only about [material gaps](../../.agents/skills/factory-plan/SKILL.md#gate-0-material-gaps) and has a [spec template](../../.agents/skills/factory-plan/SPEC-TEMPLATE.md). The [workspace kit plan](../design/WORKSPACE-KIT-PLAN.md) also adds [factory-prompt-engineering](../../.agents/skills/factory-prompt-engineering/SKILL.md), the [compact handoff block](../design/WORKFLOW.md#compact-handoff-block), and [status without invented progress](../design/WORKFLOW.md#status-without-invented-progress). None of these has been tried in a live thread.
 
 References: [Codex skill discovery](https://developers.openai.com/codex/skills), [Codex custom agents](https://developers.openai.com/codex/subagents), [Claude Code skills](https://code.claude.com/docs/en/skills), [Claude Code custom agents](https://code.claude.com/docs/en/sub-agents).
