@@ -1,6 +1,6 @@
 # Workspace kit adaptation plan
 
-**Status:** Proposed on 8 December 2026 against revision `98b8504`. Slices 1 to 5 are implemented locally and statically checked, but not committed, reviewed or tried in a live thread. Slice 6 is deferred. This work adds no commands, agents, permissions or task IDs.
+**Status:** Proposed on 8 December 2026 against revision `98b8504`. Slices 1 to 5 are committed on `t3/adapt-workspace-kit-plan` and statically checked, but not yet reviewed, merged, or tried in a live thread. Slice 6 is deferred. This work adds no commands, agents, permissions or task IDs.
 
 **Source:** an owner-supplied blueprint, "Commands, Agents, Skills, and SDD `/plan`", which is not committed here. It proposed an OpenCode command suite. This plan keeps its useful ideas and fits them to the existing [agent kit](../start/AGENT-KIT.md): T3 Code, Claude for planning and development, Codex for coordination, review and shipping.
 
@@ -211,7 +211,7 @@ Slices are labels, not task IDs. Each becomes its own task file, branch and PR. 
 | 3. Gate 0 and template | Claude, Codex reviews | 1 | `.agents/skills/factory-plan/SKILL.md`; new `.agents/skills/factory-plan/SPEC-TEMPLATE.md` | WK-03, WK-04 | Checker; dry-run one complete and one incomplete brief | medium, `docs` | Implemented locally; runtime not verified |
 | 4. Prompt skill | Claude, Codex reviews | 1 | New `.agents/skills/factory-prompt-engineering/SKILL.md` and `.claude/skills/factory-prompt-engineering/SKILL.md`; `docs/start/AGENT-KIT.md`; `CLAUDE.md`; check `AGENTS.md` and `README.md` | WK-05 | Checker; search for skill lists; one recorded before/after comparison | medium, `feature` | Implemented locally; runtime not verified |
 | 5. Handoff and status | Claude, Codex reviews | 2 | `docs/design/WORKFLOW.md`; `.agents/skills/factory-coordinate/SKILL.md` | WK-06 | Checker; sample answers for a missing record and a stale SHA | medium, `docs` | Implemented locally; runtime not verified |
-| 6. Runtime trial | Repository owner, Claude and Codex threads | 2 to 5 merged | A dated record under `docs/report/` | WK-07 | See below | low, `docs` | Deferred |
+| 6. Runtime trial | Repository owner, Claude and Codex threads | 2, 3 and 5 merged (plus 4 if included) | A dated record under `docs/report/` | WK-07 | See below | low, `docs` | Deferred |
 
 Slices 2, 3 and 4 have no dependency on one another after slice 1; this does not authorize parallel agents or background work. Slice 4 is optional: slice 6 trials only the approved, implemented additions and does not wait for slice 4 if it is deferred.
 
@@ -230,7 +230,7 @@ Slice 6 should record, for each client used: a complete brief (no questions); an
 
 1. **Linear mapping (blocks publishing).** The team and project for Software Factory's own work are not recorded. Lookup: list teams and projects with the Linear MCP connection, then the owner picks one pair.
 2. **Task prefix and path (blocks task files).** Recommended: continue `SF-` in `docs/pilot/tasks/` and take the next unused number when writing, or approve a separate folder.
-3. **Later slices.** 1 to 3 were requested directly. Still open: whether to do 5, and 4 once a real prompt needs it.
+3. **Later slices.** Slices 1 to 5 are committed for review. Still open: when to run Slice 6 runtime trials after review and merge.
 
 ## Copyable prompts
 

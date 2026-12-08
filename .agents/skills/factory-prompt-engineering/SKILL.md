@@ -20,12 +20,13 @@ Writing, revising, shortening, or evaluating a prompt in this kit: a shared skil
 2. Keep each rule in one place and link to it instead of duplicating it across files.
 3. Load only relevant files so context stays focused.
 4. When shortening a prompt, never remove user intent, acceptance criteria, authorization gates, evidence rules, stop conditions, privacy limits, or role ownership.
-5. Compare the old and new prompts on the same representative requests. Claim a token saving only from comparable measurements with equal or better results.
+5. When revising or shortening an existing prompt, compare the old and new prompts on the same representative requests; claim a token saving only from comparable measurements with equal or better results. When writing a new prompt, record the representative requests used as the baseline and do not invent a prior comparison. When evaluating an existing prompt without editing it, test it against the representative requests and record findings and recommendations.
 6. Ask for sources and a short rationale, not hidden reasoning.
 
 ## Outputs
 
-The revised prompt and a short record of what was compared on the representative requests.
+- For writing, revising, or shortening: the prompt and a short record of the comparison or baseline on the representative requests.
+- For evaluation-only requests: findings and recommendations on the representative requests, with no prompt edit.
 
 ## Must not change
 

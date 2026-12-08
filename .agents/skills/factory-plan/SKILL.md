@@ -28,7 +28,7 @@ A user outcome needs a spec, plan or task files, or a published task's scope mus
 
 This is not a fixed questionnaire. A gap is material when its answer would change the scope, an acceptance criterion, a risk level, the release target or what may be written.
 
-- Check the request, repository instructions, specs, decisions and policy before asking anything.
+- Check the request, discovery brief, repository instructions, specs, decisions and policy before asking anything.
 - Ask only about material gaps that those sources leave open, one question at a time. If the brief is complete, ask nothing.
 - Authorization already given stays in force for what it covered. Do not ask for it again. Permission to write planning files does not extend to implementation, commits, publishing, push, merge or deployment.
 - Suggest a default when the user asks or is stuck, and label it a proposal. It becomes a decision only when the user accepts it.

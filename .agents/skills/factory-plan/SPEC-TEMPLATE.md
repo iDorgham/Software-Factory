@@ -3,7 +3,7 @@
 Used by [factory-plan](SKILL.md). Copy the block below into the spec file and delete the sections that do not apply.
 
 - **Where it goes:** follow the repository's existing spec paths. In a new repository use `SPEC.md`, with `PLAN.md`, `DESIGN.md` when needed, and task files in the policy's `repository.tasks_path` (default `tasks/`). Do not add technical design to an existing `DESIGN.md` that serves another purpose, such as a visual design system.
-- **What stays out:** spec ID, risk, change type, task status and approval. Risk and change type live only in the front matter of each [task file](SKILL.md#task-file-format), which the decision check reads. Task status lives in Linear and GitHub. The `Status` line below describes this document, not the work.
+- **What stays out:** spec ID, risk, change type, task status and approval. Risk and change type live only in the front matter of each [task file](SKILL.md#task-file-format), which the decision check reads. Task status lives in Linear, while GitHub carries issue, PR, check, and merge state. The `Status` line below describes this document, not the work.
 
 ```markdown
 # <Feature title>

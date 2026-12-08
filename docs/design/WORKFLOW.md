@@ -33,9 +33,10 @@ Send this short block in the thread or in the record the sending role may alread
 
 ```text
 Task: <ID, or "none assigned">
+Stage: <current stage>
 Repository / base / branch:
 Head: <full SHA>
-Links: task file, Linear item, GitHub issue, PR (only those that exist)
+Links: task file, Linear item, GitHub issue, PR, evidence comment, decision check, release/verification artifacts (only those that exist)
 Authorized: <exact actions, and who authorized them>
 Verified: <command or step -> result, at which SHA>
 Not verified:
@@ -47,7 +48,7 @@ Next owner and action:
 
 Answer status questions from existing records and keep these two models separate:
 
-- **Pilot readiness:** use the rows of the [Pilot Ready gate](../pilot/ACCEPTANCE-MATRIX.md#pilot-ready-gate) and its matrix (`documented`, `configured`, `observed`). A row passes only on evidence from the current run.
+- **Pilot readiness:** use the rows of the [Pilot Ready gate](../pilot/ACCEPTANCE-MATRIX.md#pilot-ready-gate) and its matrix (`documented`, `configured`, `observed`, or `not needed for report-only` where the gate allows). A required row passes only on evidence from the current run.
 - **Task progress:** use the [derived stage](DASHBOARD-READ-MODEL.md#derived-progress-stage) in the dashboard read model, showing the raw Linear and GitHub state beside any label. Use `Unknown` when records do not support one.
 
 Do not invent progress percentages or progress bars. Name what is done, what is blocked, what could not be read, and one next action with its owner.
