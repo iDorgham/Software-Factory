@@ -63,7 +63,7 @@ Seven words you can use in a normal request, such as "status: blockers". They ar
 
 ### build: implement a ready task
 
-> Build: [task, fix, polish or maintain]. Task: [ID and link]. Repository: [URL]. Branch: [assigned branch]. Authorized: [local edits, commit, push, draft PR]. **Owner:** Claude with factory-develop. **Writes:** that task's branch and scope, and only the authorized actions. If there is no ready task, send the request to planning first. The one exception is a specific local edit I authorize directly here, which covers that edit only, with no commit, push or PR. Never review or approve your own work. **Hand off:** Codex, with the results per criterion, head commit, PR link if one exists and any uncommitted changes.
+> Build: [task, fix, polish or maintain]. Task: [ID and link]. Repository: [URL]. Branch: [assigned branch]. Authorized: [local edits, commit, push, draft PR]. **Owner:** Claude with factory-develop. **Writes:** that task's branch and scope, and only the authorized actions. If there is no ready task, hand the request back to Codex before any edit. The one exception is a specific local edit I authorize directly here within that task's scope, which covers that edit only, with no commit, push or PR. Never review or approve your own work. **Hand off:** Codex, with the results per criterion, head commit, PR link if one exists and any uncommitted changes.
 
 ### check: local self-check
 
@@ -71,7 +71,7 @@ Seven words you can use in a normal request, such as "status: blockers". They ar
 
 ### git: repository actions
 
-> Git: [status, diff, log, branch, commit, push, merge or release] in [repository], target [branch or PR]. Authorized: [exact actions]. **Owner:** any thread for status, diff and log; Claude with factory-develop for branch, commit and push; the Codex `factory_coordinator` with factory-ship for merge and release. **Writes:** only the authorized action, and only from its owning role. Preserve work you did not make, and do not use stash, which every worktree of a repository shares. **Hand off:** if this thread does not own the action, name the owner and give the branch and head commit instead of running it.
+> Git: [status, diff, log, branch, commit, push, merge or release] in [repository], target [branch or PR]. Authorized: [exact actions]. **Owner:** any thread for status, diff and log; Claude with factory-develop for branch, commit and push; the Codex `factory_coordinator` with factory-ship for merge and release. **Writes:** only the authorized action, and only from its owning role. Never force-push, reset or rewrite history unless Authorized names it. Preserve work you did not make, and do not use stash, which every worktree of a repository shares. **Hand off:** if this thread does not own the action, name the owner and give the branch and head commit instead of running it.
 
 ### sync: find drift
 
