@@ -136,7 +136,7 @@ function sanitizeExportContent(relNorm, content) {
       .replaceAll('`kit-check` (matches the PR check name observed on this repo\'s PR checks).', '`TODO_REQUIRED_CHECK_NAME` (use the exact PR check-run name from your repo).')
       .replaceAll('`kit-check` (matches the PR check name observed on PR #9).', '`TODO_REQUIRED_CHECK_NAME` (use the exact PR check-run name from your repo).')
       .replaceAll('`kit-check`', '`TODO_REQUIRED_CHECK_NAME`')
-      .replaceAll('kit-check', 'TODO_REQUIRED_CHECK_NAME')
+      .replace(/\bkit-check\b(?!\.ya?ml)/g, 'TODO_REQUIRED_CHECK_NAME')
       .replaceAll('`Kit check`', '`TODO_REQUIRED_CI_WORKFLOW_NAME`')
       .replaceAll('Kit check', 'TODO_REQUIRED_CI_WORKFLOW_NAME')
       .replaceAll(' (this repo)', '')
