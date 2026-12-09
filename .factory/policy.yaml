@@ -7,8 +7,8 @@ schema: 1
 revision: 1
 mode: report-only                # Keep report-only until a real end-to-end run is observed.
 
-# TODO (owner): GitHub login of the human who decides exceptions (NOT an agent login).
-owner: ""                        # REQUIRED: set to the real owner GitHub login (e.g. "iDorgham")
+# Human owner (final decision maker). Solo mode: same person can operate manually in report-only.
+owner: "iDorgham"                        # Yasser Dorgham (GitHub: https://github.com/iDorgham)
 
 repository:
   name: iDorgham/Software-Factory
@@ -18,21 +18,21 @@ repository:
 
 publishing:
   route: ready-task              # ready-task | linear-native-sync. Use only one route.
-  # TODO: set the real Linear team key and project URL.
-  linear_team: "TEAM-KEY"
-  linear_project: "PROJECT-URL"
+  linear_team: "developers-DEV"
+  linear_project: "https://linear.app/mediabubble/project/software-factory-977570ff23e7/"
 
 identities:
-  # TODO: real, SEPARATE identities (do not share one login across Claude/Codex/owner).
-  developer: "GITHUB-LOGIN"             # pushes Claude branches / opens PR
-  reviewer: "GITHUB-LOGIN-OR-APP"       # posts evidence record; must differ from developer
-  decision_publisher: "APP-SLUG"        # GitHub App that publishes the decision check
+  # Solo/report-only mode: one account is OK for manual operation.
+  # Before publish mode, developer/reviewer/owner must be separate identities (fail-closed).
+  developer: "iDorgham"                 # pushes Claude branches / opens PRs (solo)
+  reviewer: "iDorgham"                  # posts evidence record (solo report-only; separate before publish mode)
+  decision_publisher: "APP-SLUG"        # TODO: GitHub App slug that publishes the decision check
   decision_check_name: factory/decision
   approval_review: false         # true only if a separate eligible reviewer user exists.
 
 required_checks:                 # Must pass on the reviewed head SHA from the named app.
-  # TODO: replace with your real required CI check name(s) exactly as GitHub shows them.
-  - name: "ci / test"            # TODO_REPLACE: exact check-run name as shown on PR checks
+  # Confirm exact check-run name from PR Checks UI (observed on PR #9 as "kit-check").
+  - name: "kit-check"            # exact check-run name as shown on PR checks
     app: github-actions
 
 review:

@@ -11,9 +11,9 @@ on:
   issue_comment:
     types: [created, edited]
   workflow_run:
-    # TODO: list the workflow name(s) that publish your REQUIRED checks (exact names).
-    # Example: ["CI"] or ["Kit check"]. Must match required_checks in .factory/policy.yaml.
-    workflows: ["TODO_REQUIRED_CI_WORKFLOW_NAME"]
+    # Workflow name(s) that publish your REQUIRED checks (exact workflow `name:` values).
+    # "Kit check" matches .github/workflows/kit-check.yml and policy required_checks (kit-check).
+    workflows: ["Kit check"]
     types: [completed]
   push:
     branches: [main]
