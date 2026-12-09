@@ -10,7 +10,7 @@
 // Copies the AI kit + wiring/templates/scripts/docs needed to run Software Factory.
 // Excludes: .git, node_modules, backups, .t3, .manus, and local env/secret files.
 
-import { cpSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 
 const root = process.cwd();
@@ -47,6 +47,7 @@ if (resolve(target) === resolve(root)) {
 
 // Core kit paths needed in a new project.
 // Includes files referenced by the copied docs so scripts/check-kit.mjs passes in the export.
+// Source-project audit/report records are excluded; pilot templates are kept.
 const includePaths = [
   'README.md',
   'AGENTS.md',
@@ -58,15 +59,15 @@ const includePaths = [
   '.github/factory',
   '.github/workflows/factory-decision.yml',
   '.github/workflows/kit-check.yml',
-  'apps/dashboard/README.md',
+  'apps/dashboard',
   'assets',
   'diagrams',
   'docs/README.md',
   'docs/start',
   'docs/automation',
   'docs/design',
-  'docs/pilot',
-  'docs/report',
+  'docs/pilot/ACCEPTANCE-MATRIX.md',
+  'docs/pilot/tasks',
   'docs/tasks',
   'docs/WIRING-GUIDE.md',
   'docs/FACTORY-COMPLETE-GUIDE.md',
@@ -103,6 +104,25 @@ function listFiles(src, relBase = '') {
   return out;
 }
 
+function sanitizeExportContent(relNorm, content) {
+  if (relNorm === '.factory/policy.yaml') {
+    return content
+      .replace(/^owner:\s*.*/m, 'owner: ""                        # REQUIRED: set to the real owner GitHub login')
+      .replace(/^  name:\s*.*$/m, '  name: OWNER/REPO')
+      .replace(/^  base_branch:\s*.*$/m, '  base_branch: main')
+      .replace(/^  task_prefix:\s*.*$/m, '  task_prefix: TASK')
+      .replace(/^  linear_team:\s*.*$/m, '  linear_team: "TEAM-KEY"')
+      .replace(/^  linear_project:\s*.*$/m, '  linear_project: "PROJECT-URL"')
+      .replace(/^  developer:\s*.*$/m, '  developer: "GITHUB-LOGIN"             # pushes Claude branches / opens PR')
+      .replace(/^  reviewer:\s*.*$/m, '  reviewer: "GITHUB-LOGIN-OR-APP"       # posts evidence record; must differ from developer')
+      .replace(/^  decision_publisher:\s*.*$/m, '  decision_publisher: "APP-SLUG"        # GitHub App that publishes the decision check');
+  }
+  if (relNorm === '.github/workflows/factory-decision.yml') {
+    return content.replace(/workflows:\s*\[[^\]]*\]/, 'workflows: ["TODO_REQUIRED_CI_WORKFLOW_NAME"]');
+  }
+  return content;
+}
+
 const planned = [];
 for (const p of includePaths) {
   const src = join(root, p);
@@ -122,6 +142,7 @@ let conflicts = 0;
 for (const rel of unique) {
   const src = join(root, rel);
   const dest = join(target, rel);
+  const relNorm = rel.replace(/\\/g, '/');
   const exists = existsSync(dest);
   if (exists && !force) {
     conflicts++;
@@ -134,7 +155,11 @@ for (const rel of unique) {
     continue;
   }
   mkdirSync(dirname(dest), { recursive: true });
-  cpSync(src, dest, { force: true });
+  if (relNorm === '.factory/policy.yaml' || relNorm === '.github/workflows/factory-decision.yml') {
+    writeFileSync(dest, sanitizeExportContent(relNorm, readFileSync(src, 'utf8')));
+  } else {
+    cpSync(src, dest, { force: true });
+  }
   console.log(`COPY: ${rel}`);
   copied++;
 }

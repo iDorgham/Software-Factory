@@ -206,12 +206,12 @@ export function decide(f) {
   else pass('E4', `${counted.length} files, ${lines} lines`);
 
   // E5: the Action cannot judge version sizes, so any manifest change fails closed.
-  const manifests = f.files.filter((x) => matchesAny(x.filename, p.eligible.dependency_manifests));
+  const manifests = f.files.filter((x) => [x.filename, x.previous_filename].some((path) => path && matchesAny(path, p.eligible.dependency_manifests)));
   if (manifests.length) fail('E5', `dependency manifest changed: ${manifests.map((x) => x.filename).join(', ')}`);
   else pass('E5');
 
   // E6: deleted tests are machine-checked. Named triggers come from the trusted evidence (E9).
-  const deletedTests = f.files.filter((x) => x.status === 'removed' && matchesAny(x.filename, p.escalate.deleted_test_globs));
+  const deletedTests = f.files.filter((x) => (x.status === 'removed' && matchesAny(x.filename, p.escalate.deleted_test_globs)) || (x.status === 'renamed' && matchesAny(x.previous_filename, p.escalate.deleted_test_globs) && !matchesAny(x.filename, p.escalate.deleted_test_globs)));
   if (deletedTests.length) fail('E6', `tests deleted: ${deletedTests.map((x) => x.filename).join(', ')}`);
 
   // E7: ready, same repository, developer identity.
@@ -256,7 +256,8 @@ export function decide(f) {
     else evidenceVerdict = d.verdict;
 
     if (evidenceVerdict) {
-      if (Array.isArray(d.triggers_fired) && d.triggers_fired.length) fail('E6', `trigger: ${d.triggers_fired.join(', ')}`);
+      if (!Array.isArray(d.triggers_fired)) fail('E6', 'triggers_fired must be a list');
+      else if (d.triggers_fired.length) fail('E6', `trigger: ${d.triggers_fired.join(', ')}`);
       else if (!rules.E6) pass('E6');
     }
   }
@@ -296,9 +297,9 @@ export function decide(f) {
     return { state: 'human-review', rules, reasons };
   }
   const d = current.data;
-  const unproven = d.criteria.filter((c) => c.result !== 'pass' || c.judgment === true || !c.evidence);
+  const unproven = (Array.isArray(d.criteria) ? d.criteria : []).filter((c) => !c || c.result !== 'pass' || c.judgment !== false || !c.evidence);
   if (evidenceVerdict !== 'confirmed' || unproven.length || d.blocking_findings !== 0) {
-    reasons.push(`Reviewer verdict ${evidenceVerdict}; criteria without passing evidence: ${unproven.map((c) => c.id).join(', ') || 'none'}; blocking findings: ${d.blocking_findings}`);
+    reasons.push(`Reviewer verdict ${evidenceVerdict}; criteria without passing evidence: ${unproven.map((c) => c?.id || '?').join(', ') || 'none'}; blocking findings: ${d.blocking_findings}`);
     return { state: 'human-review', rules, reasons };
   }
   reasons.push('Eligible change with current evidence and passing checks');
