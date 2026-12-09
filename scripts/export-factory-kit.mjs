@@ -116,14 +116,16 @@ function sanitizeExportContent(relNorm, content) {
       .replace(/^  developer:\s*.*$/m, '  developer: "GITHUB-LOGIN"             # pushes Claude branches / opens PR')
       .replace(/^  reviewer:\s*.*$/m, '  reviewer: "GITHUB-LOGIN-OR-APP"       # posts evidence record; must differ from developer')
       .replace(/^  decision_publisher:\s*.*$/m, '  decision_publisher: "APP-SLUG"        # GitHub App that publishes the decision check')
-      .replace(/^([ \t]*- name:\s*).*/m, '$1"ci / test"            # TODO_REPLACE: exact check-run name as shown on PR checks');
+      // Keep a fail-closed placeholder (validatePolicy rejects known placeholders).
+      .replace(/^([ \t]*- name:\s*).*/m, '$1"TODO_REQUIRED_CHECK_NAME"   # REQUIRED: exact required check-run name from PR checks')
+      .replace(/^([ \t]*#.*check.*name.*)$/gim, '$1');
   }
   if (relNorm === '.github/workflows/factory-decision.yml') {
     return content.replace(/workflows:\s*\[[^\]]*\]/, 'workflows: ["TODO_REQUIRED_CI_WORKFLOW_NAME"]');
   }
   if (relNorm === 'docs/TODO-SETUP-GUIDE.md') {
     return content
-      .replace(/^> \*\*Status note \(this repo\):\*\*.*$/m, '> **Status note:** Fill `.factory/policy.yaml` and `.github/workflows/factory-decision.yml` with your real repo/team/check values, then install the GitHub App and add the Actions variable/secret before publish mode.')
+      .replace(/^> \*\*Status note.*$/m, '> **Status note:** Fill `.factory/policy.yaml` and `.github/workflows/factory-decision.yml` with your real repo/team/check values, then install the GitHub App and add the Actions variable/secret before publish mode.')
       .replaceAll('iDorgham/Software-Factory', 'OWNER/REPO')
       .replaceAll('https://github.com/iDorgham/Software-Factory', 'https://github.com/OWNER/REPO')
       .replaceAll('https://github.com/iDorgham', 'https://github.com/<owner-login>')
@@ -131,9 +133,10 @@ function sanitizeExportContent(relNorm, content) {
       .replaceAll('https://linear.app/mediabubble/project/software-factory-977570ff23e7/', 'https://linear.app/<workspace>/project/<project>')
       .replaceAll('developers-DEV', 'TEAM-KEY')
       .replace(/PR #\d+/g, 'your PR')
-      .replaceAll('`kit-check` (matches the PR check name observed on this repo\'s PR checks).', '`ci / test` (example; use the exact PR check-run name from your repo).')
-      .replaceAll('`kit-check` (matches the PR check name observed on PR #9).', '`ci / test` (example; use the exact PR check-run name from your repo).')
-      .replaceAll('`kit-check`', '`ci / test` (example)')
+      .replaceAll('`kit-check` (matches the PR check name observed on this repo\'s PR checks).', '`TODO_REQUIRED_CHECK_NAME` (use the exact PR check-run name from your repo).')
+      .replaceAll('`kit-check` (matches the PR check name observed on PR #9).', '`TODO_REQUIRED_CHECK_NAME` (use the exact PR check-run name from your repo).')
+      .replaceAll('`kit-check`', '`TODO_REQUIRED_CHECK_NAME`')
+      .replaceAll('kit-check', 'TODO_REQUIRED_CHECK_NAME')
       .replaceAll('`Kit check`', '`TODO_REQUIRED_CI_WORKFLOW_NAME`')
       .replaceAll('Kit check', 'TODO_REQUIRED_CI_WORKFLOW_NAME')
       .replaceAll(' (this repo)', '')
