@@ -90,10 +90,11 @@ These are GitHub Actions secrets/variables, not values to commit into YAML. The 
 1. Create a GitHub App for the decision publisher.
 2. Install it on `iDorgham/Software-Factory` with these repository permissions (minimum for this workflow): **Checks: Read and write**, **Contents: Read-only**, **Pull requests: Read-only**, **Issues: Read-only**.
 3. Copy the App **Client ID** and generate a private key (`.pem`).
-4. Add repo Actions **variable** `FACTORY_DECISION_APP_CLIENT_ID` (the App Client ID).
-5. Add repo Actions **secret** `FACTORY_DECISION_APP_PRIVATE_KEY` (the private key PEM contents).
-6. After the app is installed, set `identities.decision_publisher` in `.factory/policy.yaml` to the real app slug.
-7. Confirm the workflow can mint a token and publish the `factory/decision` check on a PR.
+4. (Recommended, matches workflow) Create GitHub environment `factory-decision` and limit it to the `main` branch; store the App variable/secret there.
+5. Add repo/environment Actions **variable** `FACTORY_DECISION_APP_CLIENT_ID` (the App Client ID).
+6. Add repo/environment Actions **secret** `FACTORY_DECISION_APP_PRIVATE_KEY` (the private key PEM contents).
+7. After the app is installed, set `identities.decision_publisher` in `.factory/policy.yaml` to the real app slug.
+8. Confirm the workflow can mint a token and publish the `factory/decision` check on a PR.
 
 ---
 
@@ -118,6 +119,7 @@ These are GitHub Actions secrets/variables, not values to commit into YAML. The 
 - [x] Set `required_checks[0].name` in `.factory/policy.yaml` (`kit-check` in this repo)
 - [x] Set workflow name in `.github/workflows/factory-decision.yml` (`Kit check` in this repo)
 - [ ] Create/install GitHub App (Checks: Read & write; Contents: Read-only; Pull requests: Read-only; Issues: Read-only)
+- [ ] Create `factory-decision` GitHub environment limited to `main` (recommended; matches workflow)
 - [ ] Add `FACTORY_DECISION_APP_CLIENT_ID` Actions variable
 - [ ] Add `FACTORY_DECISION_APP_PRIVATE_KEY` Actions secret
 - [ ] Verify decision check-run appears on a PR
