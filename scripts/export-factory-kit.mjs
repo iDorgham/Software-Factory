@@ -110,7 +110,7 @@ function sanitizeExportContent(relNorm, content) {
       .replace(/^owner:\s*.*/m, 'owner: ""                        # REQUIRED: set to the real owner GitHub login')
       .replace(/^  name:\s*.*$/m, '  name: OWNER/REPO')
       .replace(/^  base_branch:\s*.*$/m, '  base_branch: main')
-      .replace(/^  task_prefix:\s*.*$/m, '  task_prefix: TASK')
+      .replace(/^  task_prefix:\s*.*$/m, '  task_prefix: PREFIX')
       .replace(/^  linear_team:\s*.*$/m, '  linear_team: "TEAM-KEY"')
       .replace(/^  linear_project:\s*.*$/m, '  linear_project: "PROJECT-URL"')
       .replace(/^  developer:\s*.*$/m, '  developer: "GITHUB-LOGIN"             # pushes Claude branches / opens PR')
@@ -119,6 +119,17 @@ function sanitizeExportContent(relNorm, content) {
   }
   if (relNorm === '.github/workflows/factory-decision.yml') {
     return content.replace(/workflows:\s*\[[^\]]*\]/, 'workflows: ["TODO_REQUIRED_CI_WORKFLOW_NAME"]');
+  }
+  if (relNorm === 'docs/TODO-SETUP-GUIDE.md') {
+    return content
+      .replaceAll('iDorgham/Software-Factory', 'OWNER/REPO')
+      .replaceAll('https://github.com/iDorgham/Software-Factory', 'https://github.com/OWNER/REPO')
+      .replaceAll('https://github.com/iDorgham', 'https://github.com/<owner-login>')
+      .replaceAll('iDorgham', '<owner-login>')
+      .replaceAll('https://linear.app/mediabubble/project/software-factory-977570ff23e7/', 'https://linear.app/<workspace>/project/<project>')
+      .replaceAll('developers-DEV', 'TEAM-KEY')
+      .replaceAll('`kit-check`', '`ci / test` (example)')
+      .replaceAll('Kit check', 'TODO_REQUIRED_CI_WORKFLOW_NAME');
   }
   return content;
 }
@@ -155,7 +166,7 @@ for (const rel of unique) {
     continue;
   }
   mkdirSync(dirname(dest), { recursive: true });
-  if (relNorm === '.factory/policy.yaml' || relNorm === '.github/workflows/factory-decision.yml') {
+  if (relNorm === '.factory/policy.yaml' || relNorm === '.github/workflows/factory-decision.yml' || relNorm === 'docs/TODO-SETUP-GUIDE.md') {
     writeFileSync(dest, sanitizeExportContent(relNorm, readFileSync(src, 'utf8')));
   } else {
     cpSync(src, dest, { force: true });
