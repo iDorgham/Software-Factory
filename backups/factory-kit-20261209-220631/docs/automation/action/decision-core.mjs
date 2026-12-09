@@ -206,12 +206,12 @@ export function decide(f) {
   else pass('E4', `${counted.length} files, ${lines} lines`);
 
   // E5: the Action cannot judge version sizes, so any manifest change fails closed.
-  const manifests = f.files.filter((x) => matchesAny(x.filename, p.eligible.dependency_manifests));
+  const manifests = f.files.filter((x) => [x.filename, x.previous_filename].some((path) => path && matchesAny(path, p.eligible.dependency_manifests)));
   if (manifests.length) fail('E5', `dependency manifest changed: ${manifests.map((x) => x.filename).join(', ')}`);
   else pass('E5');
 
   // E6: deleted tests are machine-checked. Named triggers come from the trusted evidence (E9).
-  const deletedTests = f.files.filter((x) => x.status === 'removed' && matchesAny(x.filename, p.escalate.deleted_test_globs));
+  const deletedTests = f.files.filter((x) => (x.status === 'removed' && matchesAny(x.filename, p.escalate.deleted_test_globs)) || (x.status === 'renamed' && matchesAny(x.previous_filename, p.escalate.deleted_test_globs) && !matchesAny(x.filename, p.escalate.deleted_test_globs)));
   if (deletedTests.length) fail('E6', `tests deleted: ${deletedTests.map((x) => x.filename).join(', ')}`);
 
   // E7: ready, same repository, developer identity.

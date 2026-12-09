@@ -46,7 +46,9 @@ if (resolve(target) === resolve(root)) {
 }
 
 // Core kit paths needed in a new project.
+// Includes files referenced by the copied docs so scripts/check-kit.mjs passes in the export.
 const includePaths = [
+  'README.md',
   'AGENTS.md',
   'CLAUDE.md',
   '.agents',
@@ -56,18 +58,20 @@ const includePaths = [
   '.github/factory',
   '.github/workflows/factory-decision.yml',
   '.github/workflows/kit-check.yml',
+  'apps/dashboard/README.md',
+  'assets',
+  'diagrams',
+  'docs/README.md',
   'docs/start',
   'docs/automation',
-  'docs/design/WORKFLOW.md',
-  'docs/design/PLAN.md',
-  'docs/design/SPEC.md',
-  'docs/pilot/ACCEPTANCE-MATRIX.md',
-  'docs/pilot/tasks',
+  'docs/design',
+  'docs/pilot',
+  'docs/report',
   'docs/tasks',
   'docs/WIRING-GUIDE.md',
   'docs/FACTORY-COMPLETE-GUIDE.md',
   'docs/NEW-PROJECT-GUIDE.md',
-  'docs/README.md',
+  'docs/TODO-SETUP-GUIDE.md',
   'scripts/check-kit.mjs',
   'scripts/export-factory-kit.mjs',
 ];

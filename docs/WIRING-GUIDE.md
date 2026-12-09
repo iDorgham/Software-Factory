@@ -57,7 +57,7 @@ In the SAME T3 Code project (same repo + base branch `main`):
 
 1. **Commit the wiring files** on a branch and open a PR (or merge to `main` if you prefer). Make sure `.factory/policy.yaml` has real values (no TODOs).
 2. **Confirm CI check name**: open the PR and copy the exact check-run name; make it match `required_checks.name` and the workflow trigger name.
-3. **Install/verify the decision App**: trigger `factory-decision` (PR event or manual dispatch). Capture the Actions run URL and the `factory/decision` check-run on the PR head SHA.
+3. **Install/verify the decision App**: after the wiring is merged to `main`, trigger `factory-decision` (PR event or manual dispatch). Capture the Actions run URL and the `factory/decision` check-run on the PR head SHA.
 4. **Linear dry-run (preview, no writes yet)**: in Codex coordinator say
    - “Use factory-coordinate to review this plan and PREVIEW publishing one ready task (SF-xxx) to Linear/GitHub. No writes.”
    Capture the preview (destinations + payload).

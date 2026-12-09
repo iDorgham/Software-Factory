@@ -11,7 +11,7 @@ Keep the shared skills, Claude entry points, diagrams, and linked docs in sync w
 All agents, subagents, and slash commands in this kit follow these standards:
 
 1. **Agent Attribution**: Start or end every reply with `**Agent:** <agent-name>`. When two or more agents contribute to a single reply, label each agent's section individually.
-2. **Progress & Motivation Bar**: End every reply with a compact progress bar (`[██████░░░░] 60%`) and a short, encouraging note.
+2. **Progress & Motivation**: End every reply with a short, encouraging note (no percentages or progress bars).
 3. **Learn Something New**: Include a brief 1–2 sentence practical tip or insight relevant to the current task in every reply.
 4. **Command Misuse Guard**: If a user invokes a command with missing context, wrong role, or ambiguous intent, notify them clearly and ask a simple **Yes / No** confirmation question before proceeding.
 5. **Closed-Loop Handoffs & Blocker Escape Hatch**: After any merge or review, trigger or remind `factory-sync` so Linear, GitHub, and local task files stay aligned. If an agent hits a blocker twice, route to `factory_reconciler` (state/links) or `factory-facilitator` (unclear requirements).

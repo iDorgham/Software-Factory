@@ -64,9 +64,9 @@ They include misuse guards (for example: Claude cannot run official review; ship
 Specialized Claude roles: planner, developer, discovery, facilitator, docs, security, triage, verify.
 
 ### Codex agents (`.codex/agents/`)
-- `factory_coordinator.toml` — routes stages, publishing, shipping follow-through.
-- `factory_reconciler.toml` — read-only diagnosis of broken/missing/duplicate handoff records.
-- `factory_reviewer.toml` — read-only reviewer; posts evidence comment only (no merge/approve/check publish).
+- `factory-coordinator.toml` — routes stages, publishing, shipping follow-through.
+- `factory-reconciler.toml` — read-only diagnosis of broken/missing/duplicate handoff records.
+- `factory-reviewer.toml` — read-only reviewer; posts evidence comment only (no merge/approve/check publish).
 
 ### Automation / policy / templates
 - Policy template: [automation/factory.policy.yaml](automation/factory.policy.yaml)
