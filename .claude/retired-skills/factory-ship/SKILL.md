@@ -1,6 +1,5 @@
----
-name: factory-ship
-description: Track an authorized Software Factory merge and release to verified behavior on its target.
----
+# Retired: factory-ship
 
-Read and follow [the shared factory-ship skill](../../../.agents/skills/factory-ship/SKILL.md). Resolve references in that skill relative to its own directory. Keep the project's authorization and role boundaries in force.
+This Claude entry point was retired on 5 December 2026. It is kept only as a notice and is outside Claude skill discovery.
+
+factory-ship is a Codex skill. Claude must not run it. Use the shared skill at [.agents/skills/factory-ship](../../../.agents/skills/factory-ship/SKILL.md) from the Codex role named in the [agent kit](../../../docs/start/AGENT-KIT.md).

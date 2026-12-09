@@ -1,0 +1,143 @@
+#!/usr/bin/env node
+// Export/copy the Software Factory kit into a new project folder.
+// Safe by default: dry-run unless --apply is passed.
+//
+// Usage:
+//   node scripts/export-factory-kit.mjs --target "D:\projects\my-new-project" --dry-run
+//   node scripts/export-factory-kit.mjs --target "D:\projects\my-new-project" --apply
+//   node scripts/export-factory-kit.mjs --target "D:\projects\my-new-project" --apply --force
+//
+// Copies the AI kit + wiring/templates/scripts/docs needed to run Software Factory.
+// Excludes: .git, node_modules, backups, .t3, .manus, and local env/secret files.
+
+import { cpSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
+
+const root = process.cwd();
+const args = process.argv.slice(2);
+const getArg = (name) => {
+  const i = args.indexOf(name);
+  return i >= 0 ? args[i + 1] : undefined;
+};
+const has = (name) => args.includes(name);
+
+const targetArg = getArg('--target') || args.find((a, i) => !a.startsWith('-') && args[i - 1] !== '--target');
+const apply = has('--apply');
+const force = has('--force');
+const dryRun = has('--dry-run') || !apply;
+
+if (!targetArg || has('--help') || has('-h')) {
+  console.log(`Usage (one line):
+  node scripts/export-factory-kit.mjs "D:\\projects\\my-new-app" --apply
+
+Options:
+  --target <path>  Destination project folder (or pass path as first argument)
+  --dry-run        Show what would be copied (default when --apply is not set)
+  --apply          Actually copy files
+  --force          Overwrite existing destination files
+`);
+  process.exit(targetArg ? 0 : 1);
+}
+
+const target = resolve(targetArg);
+if (resolve(target) === resolve(root)) {
+  console.error('Target must be different from the kit source folder.');
+  process.exit(1);
+}
+
+// Core kit paths needed in a new project.
+const includePaths = [
+  'AGENTS.md',
+  'CLAUDE.md',
+  '.agents',
+  '.claude',
+  '.codex',
+  '.factory',
+  '.github/factory',
+  '.github/workflows/factory-decision.yml',
+  '.github/workflows/kit-check.yml',
+  'docs/start',
+  'docs/automation',
+  'docs/design/WORKFLOW.md',
+  'docs/design/PLAN.md',
+  'docs/design/SPEC.md',
+  'docs/pilot/ACCEPTANCE-MATRIX.md',
+  'docs/pilot/tasks',
+  'docs/tasks',
+  'docs/WIRING-GUIDE.md',
+  'docs/FACTORY-COMPLETE-GUIDE.md',
+  'docs/NEW-PROJECT-GUIDE.md',
+  'docs/README.md',
+  'scripts/check-kit.mjs',
+  'scripts/export-factory-kit.mjs',
+];
+
+const excludeDirNames = new Set(['.git', 'node_modules', 'backups', '.t3', '.manus', '.next', 'dist', 'build']);
+const excludeFileNames = new Set(['.env', '.env.local', '.env.production', '.env.development']);
+
+function shouldSkip(relPath) {
+  const parts = relPath.split(/[\\/]+/);
+  if (parts.some((p) => excludeDirNames.has(p))) return true;
+  const base = parts[parts.length - 1];
+  if (excludeFileNames.has(base)) return true;
+  if (base.endsWith('.pem') || base.endsWith('.key')) return true;
+  return false;
+}
+
+function listFiles(src, relBase = '') {
+  const st = statSync(src);
+  if (st.isFile()) return [relBase];
+  const out = [];
+  for (const name of readdirSync(src)) {
+    const childSrc = join(src, name);
+    const childRel = relBase ? join(relBase, name) : name;
+    if (shouldSkip(childRel)) continue;
+    const childSt = statSync(childSrc);
+    if (childSt.isDirectory()) out.push(...listFiles(childSrc, childRel));
+    else out.push(childRel);
+  }
+  return out;
+}
+
+const planned = [];
+for (const p of includePaths) {
+  const src = join(root, p);
+  if (!existsSync(src)) {
+    console.warn(`SKIP (missing): ${p}`);
+    continue;
+  }
+  const files = listFiles(src, p);
+  for (const rel of files) planned.push(rel);
+}
+
+const unique = [...new Set(planned)].sort();
+let copied = 0;
+let skipped = 0;
+let conflicts = 0;
+
+for (const rel of unique) {
+  const src = join(root, rel);
+  const dest = join(target, rel);
+  const exists = existsSync(dest);
+  if (exists && !force) {
+    conflicts++;
+    console.log(`${dryRun ? 'CONFLICT' : 'SKIP'}: ${rel} (already exists; use --force to overwrite)`);
+    continue;
+  }
+  if (dryRun) {
+    console.log(`PLAN: ${rel}`);
+    copied++;
+    continue;
+  }
+  mkdirSync(dirname(dest), { recursive: true });
+  cpSync(src, dest, { force: true });
+  console.log(`COPY: ${rel}`);
+  copied++;
+}
+
+console.log('');
+console.log(`Mode: ${dryRun ? 'dry-run' : 'apply'}`);
+console.log(`Files ${dryRun ? 'planned' : 'copied'}: ${copied}`);
+console.log(`Conflicts/skipped: ${conflicts}`);
+console.log(`Target: ${target}`);
+if (dryRun) console.log('Run again with --apply to copy files.');

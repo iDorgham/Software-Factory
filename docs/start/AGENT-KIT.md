@@ -16,6 +16,10 @@ Use the kit from the T3 Code project where the task runs. The T3 Code MCP connec
 | [factory-review](../../.agents/skills/factory-review/SKILL.md) | Codex reviewer only | Review the exact PR revision and post its evidence record as a PR comment |
 | [factory-ship](../../.agents/skills/factory-ship/SKILL.md) | Codex coordinator | Track approved merge and release actions through target verification |
 | [factory-prompt-engineering](../../.agents/skills/factory-prompt-engineering/SKILL.md) | Claude | Write, revise, shorten, or evaluate prompts in the kit |
+| [factory-meeting](../../.agents/skills/factory-meeting/SKILL.md) | Claude facilitator | Run plain-language brainstorming meetings with local question batching |
+| [factory-security](../../.agents/skills/factory-security/SKILL.md) | Read-only auditor | Audit secrets/API keys, branch protection, and Actions permissions |
+| [factory-premerge](../../.agents/skills/factory-premerge/SKILL.md) | Read-only gate | Pre-merge decision: needs human checkup or ready for manual merge; fresh UI screenshots required when UI changed |
+| [factory-docs](../../.agents/skills/factory-docs/SKILL.md) | Claude docs | Check and draft README/docs updates after features or merges |
 
 The shared skill bodies live under `.agents/skills/`. Claude gets entry points under `.claude/skills/` for discovery, planning, development and prompt engineering. The Codex skills have no Claude entry point.
 
@@ -55,3 +59,4 @@ Use the same checkout and task records in native Claude Code and Codex sessions.
 The [plain-language intent recipes](PROMPTS.md#plain-language-intents) are copyable prompts, not installed commands. factory-plan asks only about [material gaps](../../.agents/skills/factory-plan/SKILL.md#gate-0-material-gaps) and has a [spec template](../../.agents/skills/factory-plan/SPEC-TEMPLATE.md). The [workspace kit plan](../design/WORKSPACE-KIT-PLAN.md) also adds [factory-prompt-engineering](../../.agents/skills/factory-prompt-engineering/SKILL.md), the [compact handoff block](../design/WORKFLOW.md#compact-handoff-block), and [status without invented progress](../design/WORKFLOW.md#status-without-invented-progress). Claude completed a read-only trial of these in [the 8 December trial report](../report/WORKSPACE-KIT-TRIAL-2026-12-08.md) (Scenario 1 write-run behavior and Codex runtime scenarios remain unverified).
 
 References: [Codex skill discovery](https://developers.openai.com/codex/skills), [Codex custom agents](https://developers.openai.com/codex/subagents), [Claude Code skills](https://code.claude.com/docs/en/skills), [Claude Code custom agents](https://code.claude.com/docs/en/sub-agents).
+

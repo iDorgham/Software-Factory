@@ -8,7 +8,7 @@ import { join, dirname, relative, resolve } from 'node:path';
 
 const root = process.cwd();
 const problems = [];
-const skipDirs = new Set(['.git', 'node_modules', '.manus']);
+const skipDirs = new Set(['.git', 'node_modules', '.manus', 'backups']);
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
