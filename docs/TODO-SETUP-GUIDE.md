@@ -2,7 +2,7 @@
 
 This file lists the setup items for the factory kit, what they mean, where to get/create them, and what to set.
 
-> **Status note (this repo / PR #9):** `.factory/policy.yaml` and `.github/workflows/factory-decision.yml` are already configured with this repo's real values (owner, Linear team/project, identities for solo report-only mode, `kit-check`, and `Kit check` workflow trigger). Remaining setup is external: create/install the GitHub App + add secrets/vars, confirm Linear access, and capture end-to-end evidence before publish mode.
+> **Status note (this repo):** `.factory/policy.yaml` and `.github/workflows/factory-decision.yml` are already configured with this repo's real values (owner, Linear team/project, identities for solo report-only mode, `kit-check`, and `Kit check` workflow trigger). Remaining setup is external: create/install the GitHub App + add Actions variable/secret, confirm Linear access, and capture end-to-end evidence before publish mode.
 
 ## Quick map
 
@@ -16,10 +16,8 @@ This file lists the setup items for the factory kit, what they mean, where to ge
 | 6 | `.factory/policy.yaml` | **TODO (external)** | `decision_publisher` = GitHub App slug that publishes `factory/decision` |
 | 7 | `.factory/policy.yaml` | Configured | `required_checks[0].name` = exact PR check-run name |
 | 8 | `.github/workflows/factory-decision.yml` | Configured | `workflows` = exact workflow name(s) that publish required checks |
-| 9 | GitHub repo secret | **TODO (external)** | `FACTORY_DECISION_APP_ID` |
-| 10 | GitHub repo secret | **TODO (external)** | `FACTORY_DECISION_PRIVATE_KEY` |
-| 11 | GitHub repo variable (optional) | Optional | `FACTORY_DECISION_CHECK_NAME` if different from `factory/decision` |
-| 12 | GitHub repo variable (optional) | Optional | `FACTORY_DECISION_DRY_RUN=1` for dry run (no check posted) |
+| 9 | GitHub Actions variable | **TODO (external)** | `FACTORY_DECISION_APP_CLIENT_ID` (GitHub App Client ID) |
+| 10 | GitHub Actions secret | **TODO (external)** | `FACTORY_DECISION_APP_PRIVATE_KEY` (GitHub App private key PEM) |
 
 ---
 
@@ -61,7 +59,7 @@ File to edit: [.factory/policy.yaml](../.factory/policy.yaml)
 - **Where to find:** GitHub App settings page after app creation.
 
 ### 1.7 `required_checks[0].name` (configured)
-- **Current:** `kit-check` (matches the PR check name observed on PR #9).
+- **Current:** `kit-check` (matches the PR check name observed on this repo's PR checks).
 
 ### 1.8 `repository.name` / `base_branch` / `task_prefix` (configured)
 - **`repository.name`:** `iDorgham/Software-Factory`
@@ -79,27 +77,23 @@ File: [.github/workflows/factory-decision.yml](../.github/workflows/factory-deci
 - **Why:** matches `.github/workflows/kit-check.yml` top-level workflow name and the required check configured in policy.
 
 ### 2.2 Setup actions (not YAML placeholders)
-The workflow still needs repo-level setup values:
-- `FACTORY_DECISION_APP_ID` secret
-- `FACTORY_DECISION_PRIVATE_KEY` secret
-- optional `FACTORY_DECISION_CHECK_NAME` variable
-- optional `FACTORY_DECISION_DRY_RUN` variable
+The workflow still needs repo-level setup values (names must match the workflow exactly):
+- `FACTORY_DECISION_APP_CLIENT_ID` **Actions variable** (GitHub App Client ID)
+- `FACTORY_DECISION_APP_PRIVATE_KEY` **Actions secret** (GitHub App private key PEM)
 
-These are GitHub Actions secrets/variables, not values to commit into YAML.
+These are GitHub Actions secrets/variables, not values to commit into YAML. The current workflow does not read `FACTORY_DECISION_CHECK_NAME` or `FACTORY_DECISION_DRY_RUN`.
 
 ---
 
 ## 3) GitHub App / Actions setup (external TODOs)
 
 1. Create a GitHub App for the decision publisher.
-2. Install it on `iDorgham/Software-Factory` with the permissions needed to read PRs/checks and publish check runs.
-3. Copy the App ID and generate a private key.
-4. Add repo Actions secret `FACTORY_DECISION_APP_ID`.
-5. Add repo Actions secret `FACTORY_DECISION_PRIVATE_KEY`.
-6. (Optional) Add repo Actions variable `FACTORY_DECISION_CHECK_NAME` if you do not use `factory/decision`.
-7. (Optional) Add repo Actions variable `FACTORY_DECISION_DRY_RUN=1` for a dry run.
-
-After the app is installed, set `identities.decision_publisher` in `.factory/policy.yaml` to the real app slug.
+2. Install it on `iDorgham/Software-Factory` with these repository permissions (minimum for this workflow): **Checks: Read and write**, **Contents: Read-only**, **Pull requests: Read-only**, **Issues: Read-only**.
+3. Copy the App **Client ID** and generate a private key (`.pem`).
+4. Add repo Actions **variable** `FACTORY_DECISION_APP_CLIENT_ID` (the App Client ID).
+5. Add repo Actions **secret** `FACTORY_DECISION_APP_PRIVATE_KEY` (the private key PEM contents).
+6. After the app is installed, set `identities.decision_publisher` in `.factory/policy.yaml` to the real app slug.
+7. Confirm the workflow can mint a token and publish the `factory/decision` check on a PR.
 
 ---
 
@@ -107,7 +101,7 @@ After the app is installed, set `identities.decision_publisher` in `.factory/pol
 
 1. Confirm `.factory/policy.yaml` values (already filled for this repo; update `decision_publisher` after app creation)
 2. Confirm `.github/workflows/factory-decision.yml` workflow trigger name (already `Kit check` in this repo)
-3. Install GitHub App + add secrets/vars
+3. Install GitHub App + add Actions variable/secret
 4. Open/refresh a PR and confirm `kit-check` appears
 5. Run decision workflow (PR event / manual dispatch) and capture check-run URL
 6. Do Linear dry-run preview (no writes), then authorized publish
@@ -123,9 +117,7 @@ After the app is installed, set `identities.decision_publisher` in `.factory/pol
 - [ ] Set `identities.decision_publisher` in `.factory/policy.yaml` (after app creation)
 - [x] Set `required_checks[0].name` in `.factory/policy.yaml` (`kit-check` in this repo)
 - [x] Set workflow name in `.github/workflows/factory-decision.yml` (`Kit check` in this repo)
-- [ ] Create/install GitHub App
-- [ ] Add `FACTORY_DECISION_APP_ID` secret
-- [ ] Add `FACTORY_DECISION_PRIVATE_KEY` secret
-- [ ] (Optional) Add `FACTORY_DECISION_CHECK_NAME` variable
-- [ ] (Optional) Add `FACTORY_DECISION_DRY_RUN` variable
+- [ ] Create/install GitHub App (Checks: Read & write; Contents: Read-only; Pull requests: Read-only; Issues: Read-only)
+- [ ] Add `FACTORY_DECISION_APP_CLIENT_ID` Actions variable
+- [ ] Add `FACTORY_DECISION_APP_PRIVATE_KEY` Actions secret
 - [ ] Verify decision check-run appears on a PR

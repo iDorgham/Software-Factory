@@ -115,21 +115,42 @@ function sanitizeExportContent(relNorm, content) {
       .replace(/^  linear_project:\s*.*$/m, '  linear_project: "PROJECT-URL"')
       .replace(/^  developer:\s*.*$/m, '  developer: "GITHUB-LOGIN"             # pushes Claude branches / opens PR')
       .replace(/^  reviewer:\s*.*$/m, '  reviewer: "GITHUB-LOGIN-OR-APP"       # posts evidence record; must differ from developer')
-      .replace(/^  decision_publisher:\s*.*$/m, '  decision_publisher: "APP-SLUG"        # GitHub App that publishes the decision check');
+      .replace(/^  decision_publisher:\s*.*$/m, '  decision_publisher: "APP-SLUG"        # GitHub App that publishes the decision check')
+      .replace(/^([ \t]*- name:\s*).*/m, '$1"ci / test"            # TODO_REPLACE: exact check-run name as shown on PR checks');
   }
   if (relNorm === '.github/workflows/factory-decision.yml') {
     return content.replace(/workflows:\s*\[[^\]]*\]/, 'workflows: ["TODO_REQUIRED_CI_WORKFLOW_NAME"]');
   }
   if (relNorm === 'docs/TODO-SETUP-GUIDE.md') {
     return content
+      .replace(/^> \*\*Status note \(this repo\):\*\*.*$/m, '> **Status note:** Fill `.factory/policy.yaml` and `.github/workflows/factory-decision.yml` with your real repo/team/check values, then install the GitHub App and add the Actions variable/secret before publish mode.')
       .replaceAll('iDorgham/Software-Factory', 'OWNER/REPO')
       .replaceAll('https://github.com/iDorgham/Software-Factory', 'https://github.com/OWNER/REPO')
       .replaceAll('https://github.com/iDorgham', 'https://github.com/<owner-login>')
       .replaceAll('iDorgham', '<owner-login>')
       .replaceAll('https://linear.app/mediabubble/project/software-factory-977570ff23e7/', 'https://linear.app/<workspace>/project/<project>')
       .replaceAll('developers-DEV', 'TEAM-KEY')
+      .replaceAll('`kit-check` (matches the PR check name observed on this repo\'s PR checks).', '`ci / test` (example; use the exact PR check-run name from your repo).')
+      .replaceAll('`kit-check` (matches the PR check name observed on PR #9).', '`ci / test` (example; use the exact PR check-run name from your repo).')
       .replaceAll('`kit-check`', '`ci / test` (example)')
-      .replaceAll('Kit check', 'TODO_REQUIRED_CI_WORKFLOW_NAME');
+      .replaceAll('`Kit check`', '`TODO_REQUIRED_CI_WORKFLOW_NAME`')
+      .replaceAll('Kit check', 'TODO_REQUIRED_CI_WORKFLOW_NAME')
+      .replaceAll(' (this repo)', '')
+      .replaceAll('(solo/report-only for this repo)', '(solo/report-only)')
+      .replaceAll('| Configured | `owner` = human owner GitHub login (final decision maker) |', '| TODO | `owner` = human owner GitHub login (final decision maker) |')
+      .replaceAll('| Configured | `linear_team` = Linear team key/name |', '| TODO | `linear_team` = Linear team key/name |')
+      .replaceAll('| Configured | `linear_project` = Linear project URL |', '| TODO | `linear_project` = Linear project URL |')
+      .replaceAll('| Configured (solo/report-only) | `developer` identity; must be separate before publish mode |', '| TODO | `developer` identity; must be separate before publish mode |')
+      .replaceAll('| Configured (solo/report-only) | `reviewer` identity; must be separate before publish mode |', '| TODO | `reviewer` identity; must be separate before publish mode |')
+      .replaceAll('| Configured | `required_checks[0].name` = exact PR check-run name |', '| TODO | `required_checks[0].name` = exact PR check-run name |')
+      .replaceAll('| Configured | `workflows` = exact workflow name(s) that publish required checks |', '| TODO | `workflows` = exact workflow name(s) that publish required checks |')
+      .replaceAll('- [x] Set `owner` in `.factory/policy.yaml`', '- [ ] Set `owner` in `.factory/policy.yaml`')
+      .replaceAll('- [x] Set `linear_team` in `.factory/policy.yaml`', '- [ ] Set `linear_team` in `.factory/policy.yaml`')
+      .replaceAll('- [x] Set `linear_project` in `.factory/policy.yaml`', '- [ ] Set `linear_project` in `.factory/policy.yaml`')
+      .replaceAll('- [x] Set `identities.developer` in `.factory/policy.yaml`', '- [ ] Set `identities.developer` in `.factory/policy.yaml`')
+      .replaceAll('- [x] Set `identities.reviewer` in `.factory/policy.yaml`', '- [ ] Set `identities.reviewer` in `.factory/policy.yaml`')
+      .replaceAll('- [x] Set `required_checks[0].name` in `.factory/policy.yaml`', '- [ ] Set `required_checks[0].name` in `.factory/policy.yaml`')
+      .replaceAll('- [x] Set workflow name in `.github/workflows/factory-decision.yml`', '- [ ] Set workflow name in `.github/workflows/factory-decision.yml`');
   }
   return content;
 }
