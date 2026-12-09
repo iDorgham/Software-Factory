@@ -130,6 +130,7 @@ function sanitizeExportContent(relNorm, content) {
       .replaceAll('iDorgham', '<owner-login>')
       .replaceAll('https://linear.app/mediabubble/project/software-factory-977570ff23e7/', 'https://linear.app/<workspace>/project/<project>')
       .replaceAll('developers-DEV', 'TEAM-KEY')
+      .replace(/PR #\d+/g, 'your PR')
       .replaceAll('`kit-check` (matches the PR check name observed on this repo\'s PR checks).', '`ci / test` (example; use the exact PR check-run name from your repo).')
       .replaceAll('`kit-check` (matches the PR check name observed on PR #9).', '`ci / test` (example; use the exact PR check-run name from your repo).')
       .replaceAll('`kit-check`', '`ci / test` (example)')
