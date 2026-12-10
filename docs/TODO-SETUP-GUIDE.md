@@ -15,7 +15,7 @@ This file lists the setup items for the factory kit, what they mean, where to ge
 | 5 | `.factory/policy.yaml` | Configured (solo/report-only) | `reviewer` identity; must be separate before publish mode |
 | 6 | `.factory/policy.yaml` | **TODO (external)** | `decision_publisher` = GitHub App slug that publishes `factory/decision` |
 | 7 | `.factory/policy.yaml` | Configured | `required_checks[0].name` = exact PR check-run name |
-| 8 | `.github/workflows/factory-decision.yml` | Configured | `workflows` = exact workflow name(s) that publish required checks |
+| 8 | `.github/workflows/factory-decision.yml` | TODO | `workflows` = exact workflow name(s) that publish required checks; the installed file has manual dispatch only (no `workflow_run` trigger) until SF-011 |
 | 9 | GitHub Actions variable | **TODO (external)** | `FACTORY_DECISION_APP_CLIENT_ID` (GitHub App Client ID) |
 | 10 | GitHub Actions secret | **TODO (external)** | `FACTORY_DECISION_APP_PRIVATE_KEY` (GitHub App private key PEM) |
 
@@ -72,7 +72,7 @@ File to edit: [.factory/policy.yaml](../.factory/policy.yaml)
 
 File: [.github/workflows/factory-decision.yml](../.github/workflows/factory-decision.yml)
 
-### 2.1 `workflows` trigger (configured)
+### 2.1 `workflows` trigger (pending SF-011)
 - **Current:** none. The installed `factory-decision.yml` supports only `workflow_dispatch` (manual, input `pr`) and has no `workflow_run` trigger.
 - **Why:** automatic triggers stay off until SF-011 provides the decision App credentials. When they are added, the trigger must name the kit job's check exactly as `Kit check` (`.github/workflows/kit-check.yml`).
 
@@ -104,7 +104,7 @@ These are GitHub Actions secrets/variables, not values to commit into YAML. The 
 2. Confirm `.github/workflows/factory-decision.yml` has the trigger you intend (today: manual dispatch only, no `Kit check` trigger)
 3. Install GitHub App + add Actions variable/secret
 4. Open/refresh a PR and confirm `Kit check` appears
-5. Run decision workflow (PR event / manual dispatch) and capture check-run URL
+5. Run decision workflow (manual dispatch only until SF-011 adds the automatic trigger) and capture check-run URL
 6. Do Linear dry-run preview (no writes), then authorized publish
 7. Capture evidence bundle from `docs/WIRING-GUIDE.md`
 
