@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   kit-check:
+    name: Kit check
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -29,3 +30,26 @@ jobs:
 
       - name: Run decision-core tests
         run: node --test docs/automation/action/decision-core.test.mjs
+
+  dashboard-build:
+    name: Dashboard build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Install dashboard dependencies
+        working-directory: apps/dashboard
+        run: npm ci
+
+      - name: Build dashboard
+        working-directory: apps/dashboard
+        run: npm run build

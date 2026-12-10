@@ -137,8 +137,14 @@ function sanitizeExportContent(relNorm, content) {
       .replaceAll('`kit-check` (matches the PR check name observed on PR #9).', '`TODO_REQUIRED_CHECK_NAME` (use the exact PR check-run name from your repo).')
       .replaceAll('`kit-check`', '`TODO_REQUIRED_CHECK_NAME`')
       .replace(/\bkit-check\b(?!\.ya?ml)/g, 'TODO_REQUIRED_CHECK_NAME')
-      .replaceAll('`Kit check`', '`TODO_REQUIRED_CI_WORKFLOW_NAME`')
-      .replaceAll('Kit check', 'TODO_REQUIRED_CI_WORKFLOW_NAME')
+      // "Kit check" is both the kit workflow's top-level name: and the kit job's check-run name.
+      // Trigger wording refers to the workflow name, so it gets its own placeholder; everything
+      // else (policy required_checks, PR checks, §1.7) refers to the check-run name.
+      .replaceAll('(currently `Kit check`)', '(currently `TODO_REQUIRED_CI_WORKFLOW_NAME`)')
+      .replaceAll('trigger for `Kit check`', 'trigger for `TODO_REQUIRED_CI_WORKFLOW_NAME`')
+      .replaceAll('no `Kit check` trigger', 'no `TODO_REQUIRED_CI_WORKFLOW_NAME` trigger')
+      .replaceAll('`Kit check`', '`TODO_REQUIRED_CHECK_NAME`')
+      .replaceAll('Kit check', 'TODO_REQUIRED_CHECK_NAME')
       .replaceAll(' (this repo)', '')
       .replaceAll('(solo/report-only for this repo)', '(solo/report-only)')
       .replaceAll('| Configured | `owner` = human owner GitHub login (final decision maker) |', '| TODO | `owner` = human owner GitHub login (final decision maker) |')
