@@ -42,7 +42,7 @@ Both dev/preview bind to `127.0.0.1` (local machine only).
 1. **Select a work item** (mouse or keyboard Tab + Enter) to open its details in the review dock.
 2. **Open Approvals** to see items waiting for an owner decision.
 3. **Approve / Reject** opens a preview message only — nothing is sent to GitHub.
-4. **Reload sample data** reloads fixtures and updates the "Sample view loaded at" time (selection/filters stay).
+4. **Reload sample data** updates the "Sample view loaded at" time (selection/filters stay); it does not re-read fixtures.
 5. **Switch language** (English / Egyptian Arabic) to verify RTL/LTR behavior.
 6. **Open split workspace** (when available in UI) to inspect tabs/panels; close it before using header buttons on narrow screens.
 
@@ -61,7 +61,7 @@ Both dev/preview bind to `127.0.0.1` (local machine only).
 |---|---|
 | Expand/collapse left panel | Shows nav/icons; icons keep accessible names/tooltips. |
 | Language toggle | Switches English ↔ Egyptian Arabic and layout direction. |
-| Reload sample data | Re-reads fixtures; updates sample load time. |
+| Reload sample data | Updates sample load time (fixtures are not re-read). |
 | Approve / Reject (preview) | Shows preview dialog; records nothing; Esc closes and returns focus. |
 | Split workspace / tabs | Preview workspace tabs (prototype behavior). |
 

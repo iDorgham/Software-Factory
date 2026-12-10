@@ -41,7 +41,7 @@ A spec-driven, evidence-first workflow kit: versioned plans/tasks, canonical tas
 | PRD-03 | Implementation happens on one branch/PR; failures return to the same PR with fresh evidence. |
 | PRD-04 | Policy-eligible changes require current evidence and owner-controlled confirmation boundaries. |
 | PRD-05 | Shipping requires a release/verification record tied to the task and target. |
-| PRD-06 | Dashboard (prototype) shows phases/tasks/decisions/connections/usage states without inventing live data. |
+| PRD-06 | Dashboard (prototype) shows phases/tasks/decisions/connections/usage states and overall/per-app progress without inventing live data. |
 | PRD-07 | The kit exposes clear commands/skills/agents with role boundaries and misuse guards. |
 | PRD-08 | Docs provide a comprehensive guide, naming templates, and a fast sample project for onboarding. |
 
@@ -75,7 +75,7 @@ Detailed acceptance criteria live in [docs/design/SPEC.md](docs/design/SPEC.md) 
 - Codex-owned: `factory-onboard`, `factory-coordinate`, `factory-publish`, `factory-reconcile`, `factory-review`, `factory-ship`.
 
 ### Claude skill entry points (`.claude/skills`)
-- `factory-develop`, `factory-discover`, `factory-docs`, `factory-meeting`, `factory-plan`, `factory-prompt-engineering`, `factory-security`.
+- `factory-develop`, `factory-discover`, `factory-docs`, `factory-meeting`, `factory-plan`, `factory-prompt-engineering`, `factory-security`, `factory-setup`.
 - Retired entry points (kept as notices): `coordinate`, `publish`, `ship`, `review` in `.claude/retired-skills/`.
 
 ### Slash commands / command intents (`.claude/commands`)
@@ -88,6 +88,7 @@ Detailed acceptance criteria live in [docs/design/SPEC.md](docs/design/SPEC.md) 
 - `/factory-status` — status/blockers/checks/options.
 - `/factory-sync` — drift report; repairs routed.
 - `/factory-help` — repo-grounded help.
+- `/factory-setup` — guided setup; fills TODOs and automates safe GitHub/T3/policy steps when possible.
 
 Skill-name intents (no slash command file): `factory-meeting`, `factory-plan`, `factory-discover`, `factory-docs`, `factory-security`, `factory-onboard`, `factory-coordinate`, `factory-publish`, `factory-reconcile`.
 
@@ -97,14 +98,6 @@ Skill-name intents (no slash command file): `factory-meeting`, `factory-plan`, `
 - Approve/reject are preview-only.
 - English + Egyptian Arabic (RTL) support.
 
-## Recent improvements (this kit)
-
-- Comprehensive sectioned guide added in `docs/guide/` (overview, roles/workflow, commands/skills, dashboard, setup, sample project, automation/evidence, naming conventions).
-- Fast sample project added: "Release Notes Page" (`docs/guide/06-sample-project.md`).
-- File/folder naming templates documented (`docs/guide/08-file-naming-and-folders.md`).
-- Legacy loose guides consolidated into guide pointers to reduce duplication while preserving links.
-- README/command cheat sheet updated for accurate command/skill/agent inventory and boundaries.
-- Kit integrity check (`node scripts/check-kit.mjs`) used to validate links/anchors/pointers.
 
 ## Constraints and safety
 

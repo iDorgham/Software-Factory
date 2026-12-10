@@ -15,7 +15,7 @@ A plain-language guide to factory commands and skill entry points. For the full 
 | `/factory-status` | Report stage/blockers/checks/options | Codex `factory_coordinator` (read-only ok) | Checking where a task/PR stands |
 | `/factory-sync` | Report drift between files/records | Current thread / reconciler for repairs | After merges or when records drift |
 | `/factory-help` | Explain roles/workflow/permissions from repo docs | Any thread | Learning how the factory works |
-| /factory-setup | Guided setup: fill TODOs, configure GitHub/Linear/T3/policy/decision, automate safe gh steps | Setup facilitator (Claude/Codex) | Onboarding a repo or finishing TODO setup |
+| `/factory-setup` | Guided setup: fill TODOs, configure GitHub/Linear/T3/policy/decision, automate safe `gh` steps | Setup facilitator (local prep); Codex owns onboarding/publishing writes | Finishing TODO setup; for repo onboarding handoff use Codex `factory-onboard` |
 
 ## Skills / agent intents (use by skill name)
 

@@ -36,7 +36,7 @@ A new commit invalidates previous evidence.
 
 - Workflow/template: [`docs/automation/action/`](../automation/action/)
 - Installed workflow copy: [`.github/workflows/factory-decision.yml`](../../.github/workflows/factory-decision.yml)
-- Installed script: [`.github/factory/decision.mjs`](../../.github/factory/decision.mjs)
+- Installed scripts: [`.github/factory/decision.mjs`](../../.github/factory/decision.mjs) and [`.github/factory/decision-core.mjs`](../../.github/factory/decision-core.mjs)
 
 The decision check is designed to fail closed. Missing policy, identity mismatch, missing checks, or stale SHA means no confirmation.
 

@@ -42,6 +42,7 @@ These are skills/agent roles present in the repo. Invoke them by skill/agent nam
 | Skill | Owner | Purpose |
 |---|---|---|
 | `factory-meeting` | Claude facilitator | Plain-language brainstorming; batch questions; produce a handoff summary for planning. |
+| `factory-develop` | Claude developer | Implement/fix/polish a ready task on its branch (used by `/factory-dev` and `/factory-build`). |
 | `factory-plan` | Claude planner | Produce spec/design/plan/task files with IDs, risk, change_type, acceptance checks. |
 | `factory-discover` | Claude discovery | Inspect existing codebase before planning when behavior/conventions are unknown. |
 | `factory-docs` | Claude docs | Check/update docs after feature/merge when needed. |
@@ -105,8 +106,8 @@ Use factory-review for PR <PR-URL> at head <SHA>. Post the evidence record comme
 ## Step-by-step command workflow
 
 1. /factory-setup — scan TODOs, fill confirmed policy/workflow values, automate safe gh steps.
-2. actory-plan — produce spec/plan/tasks (IDs, risk, change_type, acceptance checks).
-3. actory-coordinate + actory-publish — preview, then authorized publish.
+2. /actory-plan — produce spec/plan/tasks (IDs, risk, change_type, acceptance checks).
+3. /actory-coordinate + /actory-publish — preview, then authorized publish.
 4. /factory-dev — implement one ready task on one branch.
 5. /factory-check — local self-check (not official review).
 6. /factory-review — Codex reviewer posts evidence record for current head SHA.

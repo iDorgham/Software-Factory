@@ -1,3 +1,5 @@
+# Required TODO Setup Guide (Software Factory)
+
 > Part of the comprehensive guide: [docs/guide/README.md](../guide/README.md) · [Automation, policy, and evidence](../guide/07-automation-policy-and-evidence.md)
 
 ## Preferred path (use /factory-setup first)
@@ -12,7 +14,6 @@ Run /factory-setup in your T3 Code session. It will:
 Use the manual sections below as **fallback** when a tool is unavailable or not authorized.
 
 
-# Required TODO Setup Guide (Software Factory)
 
 This file lists the setup items for the factory kit, what they mean, where to get/create them, and what to set.
 

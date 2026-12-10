@@ -30,6 +30,7 @@ docs/
 | Automation/policy/wiring/TODO/evidence | `docs/automation/` | `UPPER-KEBAB.md` (or existing template name) | `WIRING-GUIDE.md`, `TODO-SETUP-GUIDE.md` |
 | Pilot task | `docs/pilot/tasks/` | `SF-NNN-kebab-case.md` | `SF-022-release-notes.md` |
 | Pilot record/matrix | `docs/pilot/` | `UPPER-KEBAB.md` | `PILOT-INVENTORY.md` |
+| Task index (dashboard/SDD index) | `docs/tasks/` | `UPPER-KEBAB.md` / README | `README.md` (task files stay in `docs/pilot/tasks/`) |
 | Historical report/audit/review | `docs/report/` | descriptive kebab-case, include date when useful | `software-factory-audit-2026-12-06.md` |
 | Old/superseded doc (kept for history) | `docs/archive/` | keep original name or clear kebab-case | `FACTORY-COMPLETE-GUIDE.md` |
 
@@ -103,6 +104,7 @@ Backlog | Ready | In progress | In review | Waiting for owner | Shipped | Verifi
 - Is it setup/prompt/agent reference? -> `docs/start/`
 - Is it spec/design/plan? -> `docs/design/`
 - Is it policy/wiring/automation/TODO? -> `docs/automation/`
+- Is it a task index? -> `docs/tasks/` (task files stay in `docs/pilot/tasks/`)
 - Is it pilot task/record? -> `docs/pilot/` or `docs/pilot/tasks/`
 - Is it historical audit/report? -> `docs/report/`
 - Is it obsolete but worth keeping? -> `docs/archive/`

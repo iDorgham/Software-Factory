@@ -62,17 +62,14 @@ const includePaths = [
   'apps/dashboard',
   'assets',
   'diagrams',
-  'docs/README.md',
+  'docs/guide',
   'docs/start',
   'docs/automation',
   'docs/design',
   'docs/pilot/ACCEPTANCE-MATRIX.md',
   'docs/pilot/tasks',
   'docs/tasks',
-  'docs/WIRING-GUIDE.md',
-  'docs/FACTORY-COMPLETE-GUIDE.md',
-  'docs/NEW-PROJECT-GUIDE.md',
-  'docs/TODO-SETUP-GUIDE.md',
+  'docs/archive',
   'scripts/check-kit.mjs',
   'scripts/export-factory-kit.mjs',
 ];
@@ -123,7 +120,7 @@ function sanitizeExportContent(relNorm, content) {
   if (relNorm === '.github/workflows/factory-decision.yml') {
     return content.replace(/workflows:\s*\[[^\]]*\]/, 'workflows: ["TODO_REQUIRED_CI_WORKFLOW_NAME"]');
   }
-  if (relNorm === 'docs/TODO-SETUP-GUIDE.md') {
+  if (relNorm === 'docs/automation/TODO-SETUP-GUIDE.md') {
     return content
       .replace(/^> \*\*Status note.*$/m, '> **Status note:** Fill `.factory/policy.yaml` and `.github/workflows/factory-decision.yml` with your real repo/team/check values, then install the GitHub App and add the Actions variable/secret before publish mode.')
       .replaceAll('iDorgham/Software-Factory', 'OWNER/REPO')
@@ -197,7 +194,7 @@ for (const rel of unique) {
     continue;
   }
   mkdirSync(dirname(dest), { recursive: true });
-  if (relNorm === '.factory/policy.yaml' || relNorm === '.github/workflows/factory-decision.yml' || relNorm === 'docs/TODO-SETUP-GUIDE.md') {
+  if (relNorm === '.factory/policy.yaml' || relNorm === '.github/workflows/factory-decision.yml' || relNorm === 'docs/automation/TODO-SETUP-GUIDE.md') {
     writeFileSync(dest, sanitizeExportContent(relNorm, readFileSync(src, 'utf8')));
   } else {
     cpSync(src, dest, { force: true });

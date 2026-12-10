@@ -47,8 +47,8 @@ The task ID (for example `SF-001`) is the stable key that connects task files an
 |---|---|---|
 | **Waiting** | Evidence missing, pending, or stale | Run/fix checks or refresh evidence |
 | **Changes requested** | A check/criterion failed | Revise the same PR |
-| **Owner review** | Risky/ambiguous/policy exception | Owner decides |
-| **Eligible for confirmation** | Policy and evidence pass | Authorized confirmation path (only when configured) |
+| **Human review** | Risky/ambiguous/policy exception | Owner decides |
+| **Confirmed** | Policy and evidence pass | Authorized confirmation path (only when configured) |
 
 ## Handoffs and sync
 
@@ -62,4 +62,4 @@ The task ID (for example `SF-001`) is the stable key that connects task files an
 | Mode | Works for | Rule |
 |---|---|---|
 | **One account (solo)** | Learning/pilot/manual control | Use `report-only`; you can do manual review/merge; do not expect safe automatic confirmation. |
-| **Separated identities** | Real automation boundaries | `owner`, `developer`, `reviewer`, and `decision_publisher` must be distinct as policy requires; keep report-only first. |
+| **Separated identities** | Real automation boundaries | `owner`, `developer`, and `reviewer` must be distinct as policy requires; keep report-only first. |

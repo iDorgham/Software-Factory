@@ -4,7 +4,7 @@
 
 Software Factory is a workflow kit for moving a software change from a clear request to verified delivery:
 
-**Plan -> Build -> Review -> Ship -> Sync**
+**Specify -> Plan -> Build -> Review -> Ship -> Verify**
 
 It coordinates work across T3 Code, Claude, Codex, Linear, GitHub, and the repository's existing CI/release process. The kit in this repository contains the instructions, skills, agents, commands, templates, scripts, and a local dashboard prototype.
 

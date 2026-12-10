@@ -269,18 +269,20 @@ table { border-collapse: collapse; }
 .workspace-view-controls button.is-active { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 
 .project-workspace { grid-column: 1; min-width: 0; display: grid; gap: 18px; perspective: 1200px; transition: grid-template-columns .62s cubic-bezier(.2, .8, .2, 1), column-gap .62s cubic-bezier(.2, .8, .2, 1); }
-.project-workspace.is-review-open { position: relative; grid-template-columns: minmax(0, 1fr) minmax(260px, 300px); grid-template-rows: max-content max-content max-content; align-items: start; column-gap: 22px; row-gap: 20px; }
+.project-workspace.is-review-open { position: relative; grid-template-columns: minmax(0, 1fr) minmax(260px, 300px); grid-template-rows: max-content max-content max-content max-content; align-items: start; column-gap: 22px; row-gap: 20px; }
 .project-workspace.is-review-open > .project-heading { grid-column: 1; grid-row: 1; }
 .project-workspace.is-review-open > .phase-section { grid-column: 1; grid-row: 2; }
 .project-workspace.is-review-open > .review-dock { position: absolute; grid-column: 2; grid-row: 1; inset-block-start: 0; inset-inline-end: 0; width: 100%; }
 .review-dock { opacity: 1; translate: 0 0; transform-style: preserve-3d; backface-visibility: hidden; transform-origin: right center; }
 .review-dock[data-open="false"] { opacity: 0; pointer-events: none; animation: review-dock-flip-out .42s cubic-bezier(.2, .75, .25, 1) both; }
 .review-dock[data-open="true"] { animation: review-dock-flip-in .62s cubic-bezier(.2, .8, .2, 1) both; }
-.project-workspace.is-review-open > .work-layout { grid-column: 1; grid-row: 3; }
+.project-workspace.is-review-open > .progress-panel { grid-column: 1; grid-row: 3; }
+.project-workspace.is-review-open > .work-layout { grid-column: 1; grid-row: 4; }
 /* The approvals queue is a focused, single-item view. Keep its row beside the
    review evidence instead of reserving a full-height track for a hidden phase map. */
-.project-workspace.is-review-open.is-approvals-view { grid-template-rows: max-content max-content; }
-.project-workspace.is-review-open.is-approvals-view > .work-layout { grid-column: 1; grid-row: 2; align-self: start; }
+.project-workspace.is-review-open.is-approvals-view { grid-template-rows: max-content max-content max-content; }
+.project-workspace.is-review-open.is-approvals-view > .progress-panel { grid-column: 1; grid-row: 2; }
+.project-workspace.is-review-open.is-approvals-view > .work-layout { grid-column: 1; grid-row: 3; align-self: start; }
 .review-backdrop { display: none; }
 
 .project-heading {
@@ -662,7 +664,8 @@ table { border-collapse: collapse; }
   .project-workspace.is-review-open { grid-template-columns: minmax(0, 1fr); grid-template-rows: max-content max-content max-content; }
   .project-workspace.is-review-open.is-approvals-view { grid-template-columns: minmax(0, 1fr); grid-template-rows: max-content max-content; }
   .project-workspace.is-review-open > .review-dock { position: fixed; grid-column: 1; grid-row: 1; inset-block: 76px 16px; inset-inline-end: 16px; width: min(380px, calc(100vw - 32px)); margin: 0; }
-  .project-workspace.is-review-open > .work-layout { grid-row: 3; }
+  .project-workspace.is-review-open > .progress-panel { grid-row: 3; }
+  .project-workspace.is-review-open > .work-layout { grid-row: 4; }
   .review-backdrop { display: block; position: fixed; inset: 60px 0 0; z-index: 21; background: oklch(20% 0.02 282 / 0.28); opacity: 1; transition: opacity .24s ease; }
   .review-backdrop[data-open="false"] { opacity: 0; pointer-events: none; }
   .review-dock { position: fixed; z-index: 22; inset-block: 76px 16px; inset-inline-end: 16px; width: min(380px, calc(100vw - 32px)); height: auto; max-height: none; margin: 0; }

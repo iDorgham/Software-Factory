@@ -55,7 +55,7 @@ Update the real values for the new project:
 
 - `repository.name` / `base_branch` / `task_prefix` / `tasks_path`
 - `publishing.linear_team` / `publishing.linear_project`
-- `identities.owner` / `developer` / `reviewer` / `decision_publisher`
+- `owner` (top-level) / `identities.developer` / `identities.reviewer` / `identities.decision_publisher`
 - `required_checks[0].name` and `app`
 
 Keep for the first run:

@@ -29,7 +29,6 @@ Give the planner verification gaps.
 ### 3) Plan (Claude)
 
 ```text
-/factory-dev? (no)  Use factory-plan.
 Use factory-plan for [project/repo].
 Outcome: [what someone should be able to do].
 Read repo instructions/specs/decisions.
@@ -146,7 +145,7 @@ These are plain request patterns (not installed slash commands). Prefer the slas
 /factory-status (or "status: blockers for <task>...") — report done/blocked/next action with evidence links.
 
 ### plan: define the work
-Use actory-plan — produce/update spec, plan, design, and ready task files (no app code changes).
+Use /actory-plan — produce/update spec, plan, design, and ready task files (no app code changes).
 
 ### build: implement a ready task
 /factory-dev or /factory-build — implement one ready task on its assigned branch.

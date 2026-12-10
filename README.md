@@ -58,7 +58,7 @@ Software Factory coordinates work across **T3 Code**, Claude, Codex, Linear, Git
 
 ### The development loop
 
-When a check fails or review finds a blocker, Claude updates the **same branch and pull request**. A new commit requires fresh evidence.
+When a check fails or review finds a blocker, Claude updates the **same branch and pull request**. A new commit or policy-version change requires fresh evidence.
 
 ![Build, check, review, and revision loop](diagrams/04-review-loops.svg)
 
@@ -96,6 +96,7 @@ When a check fails or review finds a blocker, Claude updates the **same branch a
 | `factory-docs` | Claude | Detects doc drift and drafts updates. |
 | `factory-security` | Claude | Security/secret/permission audit. |
 | `factory-prompt-engineering` | Claude | Improves prompts/skills without weakening boundaries. |
+| `factory-setup` | Claude/Codex | Guided setup; fills TODOs and automates safe setup steps. |
 | `factory-onboard` | Codex | Prepares repo for pilot (Pilot Ready gate). |
 | `factory-coordinate` | Codex | Readiness checks and handoff coordination. |
 | `factory-publish` | Codex | Preview/publish ready task to Linear + GitHub (deduped). |
@@ -201,8 +202,8 @@ scripts/check-kit.mjs     Kit integrity check (links/anchors/skills/pointers)
 Use these commands/prompts in T3 Code (same repo + base branch):
 
 1. /factory-setup — scan TODOs, fill confirmed policy/workflow values, automate safe gh steps.
-2. actory-plan (skill prompt) — create spec/plan/tasks with IDs, risk, acceptance checks.
-3. actory-coordinate + actory-publish (Codex) — preview, then authorized publish.
+2. /actory-plan (skill prompt) — create spec/plan/tasks with IDs, risk, acceptance checks.
+3. /actory-coordinate + /actory-publish (Codex) — preview, then authorized publish.
 4. /factory-dev — implement one ready task on one branch; return checks + PR/head SHA.
 5. /factory-check — local self-check (not official review).
 6. /factory-review — Codex reviewer posts evidence record for current head SHA.

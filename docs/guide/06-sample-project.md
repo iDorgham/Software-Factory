@@ -8,6 +8,8 @@ Build a tiny "Release Notes" page that reads a JSON file and shows the latest re
 
 **Why this sample:** it is small, has clear acceptance criteria, needs one branch/PR, and produces visible evidence (file + test + screenshot/manual check).
 
+> Note: this is a manual practice sample. The path `sample/release-notes/` is outside this repo's default policy-eligible paths, so do not expect an automated policy-confirmation path for it unless you adjust policy.
+
 ## What you will build
 
 ```text
@@ -42,7 +44,7 @@ sample/release-notes/
 Prompt:
 
 ```text
-Use factory-plan for SAMPLE-001 "Add a release notes page". 
+Use factory-plan for SAMPLE-001 "Add a release notes page".
 Goal: add a tiny static release notes page under sample/release-notes/ with notes.json, index.html, render.mjs, and render.test.mjs.
 Keep it one small task. Risk low. change_type feature.
 Acceptance: JSON has version/date/items; page shows them; node --test passes; no secrets/external APIs.
@@ -56,7 +58,7 @@ Prompt:
 
 ```text
 Use factory-develop for SAMPLE-001 on branch sample/release-notes-page.
-Only this task scope. Create sample/release-notes/ files. 
+Only this task scope. Create sample/release-notes/ files.
 Run: node --test sample/release-notes/render.test.mjs
 Return evidence (commands/results) and head SHA.
 ```

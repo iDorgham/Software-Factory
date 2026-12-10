@@ -46,5 +46,6 @@ description: Guide a user through Software Factory setup (GitHub, Linear, T3 Cod
 
 - Do not create/paste secrets into repo files or chat logs.
 - Do not enable publish/auto-merge/deploy without explicit owner confirmation and proof.
+- Do not add a required actory/decision branch rule while in report-only setup.
 - Do not use destructive git commands unless explicitly authorized.
 - Do not claim Linear/GitHub automation is working without evidence (URLs/IDs/SHAs/check runs).
