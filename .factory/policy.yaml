@@ -22,10 +22,9 @@ publishing:
   linear_project: "https://linear.app/mediabubble/project/software-factory-977570ff23e7/"
 
 identities:
-  # Solo/report-only mode: one account is OK for manual operation.
-  # Before publish mode, developer/reviewer/owner must be separate identities (fail-closed).
-  developer: "iDorgham"                 # pushes Claude branches / opens PRs (solo)
-  reviewer: "iDorgham"                  # posts evidence record (solo report-only; separate before publish mode)
+  # Developer, reviewer and owner are separate identities (required before publish mode).
+  developer: "factory-developer-idorgham[bot]"   # pushes Claude branches / opens PRs
+  reviewer: "factory-reviewer-idorgham[bot]"     # posts the evidence record
   decision_publisher: "APP-SLUG"        # TODO: GitHub App slug that publishes the decision check
   decision_check_name: factory/decision
   approval_review: false         # true only if a separate eligible reviewer user exists.
