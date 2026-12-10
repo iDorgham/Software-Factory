@@ -31,8 +31,8 @@ identities:
   approval_review: false         # true only if a separate eligible reviewer user exists.
 
 required_checks:                 # Must pass on the reviewed head SHA from the named app.
-  # Confirm exact check-run name from PR Checks UI (observed on PR #9 as "kit-check").
-  - name: "kit-check"            # exact check-run name as shown on PR checks
+  # Exact check-run name: the kit job's `name:` in .github/workflows/kit-check.yml.
+  - name: "Kit check"            # exact check-run name as shown on PR checks
     app: github-actions
 
 review:
