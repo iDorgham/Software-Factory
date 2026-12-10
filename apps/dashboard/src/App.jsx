@@ -462,9 +462,9 @@ export default function App() {
               </div>
             </div>
             <div className="progress-grid">
-              <ProgressBar label="All project" meta={${overallProgress.done}/ tasks complete} percent={overallProgress.percent} tone="overall" />
+              <ProgressBar label="All project" meta={`${overallProgress.done}/${overallProgress.total} tasks complete`} percent={overallProgress.percent} tone="overall" />
               {appProgress.length > 1 && appProgress.map((app) => (
-                <ProgressBar key={app.name} label={app.name} meta={${app.done}/ tasks complete} percent={app.percent} tone="app" />
+                <ProgressBar key={app.name} label={app.name} meta={`${app.done}/${app.total} tasks complete`} percent={app.percent} tone="app" />
               ))}
             </div>
           </section>
