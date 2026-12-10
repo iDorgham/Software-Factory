@@ -2,7 +2,7 @@
 
 This file decides when a pull request waits for you. A ticked case waits. An unticked case is fully automatic. Change a tick, merge the change, and the factory follows it.
 
-**Status:** Proposed. Nothing reads this file until [SF-012](../pilot/tasks/SF-012-green-merge-decision.md) is built.
+**Status:** Proposed. Nothing reads this file until [SF-012](../pilot/tasks/SF-012-green-merge-decision.md) is built. Each case ID has a machine rule in SF-012, step 3; the descriptions here are for people.
 
 Editing this file is itself case HR-02, so an agent cannot untick a case for itself. If the file is missing or unreadable, everything waits for you.
 
@@ -13,11 +13,12 @@ Editing this file is itself case HR-02, so an agent cannot untick a case for its
 | [x] | HR-01 | Changes CI or workflows (`.github/**`) | A bad edit can switch every check off | A second reviewer that only checks workflow changes |
 | [x] | HR-02 | Changes the merge rules (`.factory/**`, `docs/automation/**`, `scripts/check-kit.mjs`) | The factory would be editing its own limits | Keep this one |
 | [x] | HR-03 | Changes agent instructions (`.agents/**`, `.claude/**`, `.codex/**`, `AGENTS.md`, `CLAUDE.md`) | Same reason | Tests that prove each skill still respects its limits |
-| [x] | HR-04 | Deletes or skips a test | The easiest way to fake green | A reviewer rule that demands a replacement test |
+| [x] | HR-04 | Deletes a test, or lowers a coverage threshold | The easiest way to fake green | A reviewer rule that demands a replacement test |
 | [x] | HR-05 | Adds or edits a task file | An agent would be choosing its own work | Trusting the planner to add tasks within an approved spec |
-| [x] | HR-06 | The task says you must try it (`manual_test` in the task file) | Looks and feel cannot be checked by CI yet | Browser tests, [SF-021](../pilot/tasks/SF-021-browser-tests.md) |
+| [x] | HR-06 | The task has a `manual_test` field | Looks and feel cannot be checked by CI yet | Keep ticked until [SF-021](../pilot/tasks/SF-021-browser-tests.md) covers every `manual_test` step, then untick |
 | [x] | HR-07 | The reviewer says a criterion needs judgment | The reviewer could not prove it either way | Clearer acceptance criteria |
-| [x] | HR-08 | A comment from someone other than you, cubic or the reviewer | The repository is public | An allow list of more people |
+| [x] | HR-08 | A comment from an account not in `trusted_commenters` | The repository is public | Add the account to the trusted list |
+| [x] | HR-09 | The change touches client or production data | Data access is the owner's call under POLICY.md | Keep this one |
 
 ## Automatic now
 
@@ -47,9 +48,9 @@ These cannot be ticked off, because the factory has no way to continue. Reaching
 
 ## How you answer
 
-The notification and the dashboard give you the PR link and what to check. When you are satisfied, comment on the PR:
+The notification and the dashboard give you the PR link and what to check. When you are satisfied, comment on the PR with the full 40-character head SHA:
 
 ```text
-/factory approve <head SHA> <reason>
-/factory reject <head SHA> <reason>
+/factory approve <40-character head SHA> <reason>
+/factory reject <40-character head SHA> <reason>
 ```

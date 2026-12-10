@@ -1,5 +1,7 @@
 # Plan: automated delivery loop
 
+**Status:** Proposed. Nothing here is built or observed yet, except SF-009.
+
 Implements [LOOP-SPEC.md](LOOP-SPEC.md). One task is one pull request. Updated 10 December 2026, after PR #9 merged.
 
 ## Order

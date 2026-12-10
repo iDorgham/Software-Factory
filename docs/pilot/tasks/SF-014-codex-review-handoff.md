@@ -13,13 +13,18 @@ release_target: none authorized yet
 
 **Needs first:** the reviewer credential decision in [LOOP-SPEC.md](../../design/LOOP-SPEC.md#open-decisions).
 
-1. Delegate review to Codex through T3 Code with only the PR number, head commit, task file and policy. Do not pass the developer's reasoning.
-2. Post the returned evidence record as the reviewer identity, rechecking the head commit first.
-3. Add to the review: every resolved thread has a fix or a stated reason.
+**Known risk:** on one machine, the developer agent may be able to read the reviewer key, and a developer that holds it could post evidence as the reviewer. Until the key is moved to a GitHub Actions secret that only the reviewer job uses, this task does not close that risk. The owner accepts it or chooses the Actions option.
+
+1. Delegate review to Codex through T3 Code with only the PR number, head commit, task file, policy, and the PR's review threads and check results. Do not pass the developer's reasoning.
+2. Validate the returned record before posting: schema, repository, PR number, task ID, policy version, and `head_sha` must match a fresh read of the PR. A mismatch posts nothing.
+3. Post the record as the reviewer identity, rechecking the head commit immediately before.
+4. A resolved thread counts as addressed only if it has a fix commit or a stated reason. A resolved thread with neither returns `changes_requested`.
 
 **Criteria:**
 - AC-01: The evidence comment is authored by the reviewer App and names the current head (AL-07).
-- AC-02: A thread resolved with no fix and no reason produces `changes_requested`.
-- AC-03: If Codex is unavailable, nothing is posted and the PR stays waiting.
+- AC-02: A seeded thread resolved with no fix and no reason produces `changes_requested`, and the comment says so.
+- AC-03: With Codex unavailable, nothing is posted and the PR stays waiting.
+- AC-04: A returned record for another head SHA or another PR is rejected and nothing is posted.
+- AC-05: The developer agent cannot post as the reviewer, or the owner records the accepted risk above.
 
-**Verification:** Test PR; read the comment author and SHA.
+**Verification:** Test PR per criterion. Read the comment author and SHA with `gh api repos/iDorgham/Software-Factory/issues/<n>/comments`.

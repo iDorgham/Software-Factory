@@ -20,10 +20,10 @@
 | [SF-016](SF-016-run-loop.md) | The run loop | SF-014, SF-015, SF-020 |
 | [SF-017](SF-017-prove-and-enable.md) | Prove the loop, then enable auto-merge | SF-016 |
 | [SF-018](SF-018-factory-state.md) | One reader for factory state | SF-009 |
-| [SF-019](SF-019-live-dashboard.md) | Live dashboard | SF-018 |
-| [SF-020](SF-020-notify-owner.md) | Notify the owner | SF-012, SF-019 |
+| [SF-019](SF-019-live-dashboard.md) | Live dashboard | SF-004, SF-018 |
+| [SF-020](SF-020-notify-owner.md) | Notify the owner | SF-011, SF-012, SF-019 |
 | [SF-021](SF-021-browser-tests.md) | Browser tests that replace manual testing | SF-010, SF-019 |
 
-SF-009 to SF-021 implement the [automated delivery loop spec](../../design/LOOP-SPEC.md) in the order given by its [plan](../../design/LOOP-PLAN.md).
+SF-009 to SF-021 implement the [automated delivery loop spec](../../design/LOOP-SPEC.md) in the order given by its [plan](../../design/LOOP-PLAN.md). Acceptance criteria for SF-009 to SF-021 are in each task file; they are not rows in the [acceptance and evidence matrix](../ACCEPTANCE-MATRIX.md), which covers SF-001 to SF-008.
 
-Each file starts with the front matter from the [task file format](../../../.agents/skills/factory-plan/SKILL.md#task-file-format). Acceptance tests and evidence for every task are in the [acceptance and evidence matrix](../ACCEPTANCE-MATRIX.md). Dashboard tasks are proposed planning work; SF-004 must resolve the design decisions before implementation, and SF-007 remains conditional on owner approval of decision submission.
+Each file starts with the front matter from the [task file format](../../../.agents/skills/factory-plan/SKILL.md#task-file-format). Dashboard tasks are proposed planning work; SF-004 must resolve the design decisions before implementation, and SF-007 remains conditional on owner approval of decision submission.

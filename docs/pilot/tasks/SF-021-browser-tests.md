@@ -9,14 +9,16 @@ release_target: none authorized yet
 
 **Outcome:** CI clicks through the dashboard, so fewer changes need you to try them.
 
-**Scope:** Browser tests for the dashboard's main paths, run in CI with a screenshot attached to the run.
+**Scope:** Browser tests for the four flows below, run in CI against committed fixtures, with a screenshot attached to the run.
 
-1. Cover: the page loads, a waiting item appears, a step change appears, Arabic layout switches.
-2. Run them in CI against sample state, with no live GitHub access.
-3. Upload screenshots as a CI artifact so the reviewer can look at them.
+1. Commit fixtures under `apps/dashboard/fixtures/`: a state file with one waiting item, one running task and one stale source. The dashboard reads the fixture when `FACTORY_FIXTURE=1` is set. CI sets that variable and never contacts GitHub or Linear.
+2. Cover four flows: the page loads, a waiting item appears, a step change appears, and the Arabic layout switches to right-to-left.
+3. Each flow fails CI when its behavior breaks.
+4. Upload screenshots as a CI artifact so the reviewer can look at them.
 
 **Criteria:**
-- AC-01: Breaking the Needs you list turns CI red.
-- AC-02: Every run keeps a screenshot.
+- AC-01: Breaking any one of the four flows turns CI red. The owner checks each with a throwaway PR.
+- AC-02: Every run keeps a screenshot of each flow.
+- AC-03: CI runs without any provider credentials.
 
-**Verification:** Throwaway PR that hides the list. Afterwards, the owner may untick HR-06 for covered screens.
+**Verification:** Throwaway PRs that break each flow in turn. Afterwards, the owner may untick HR-06 only when every manual_test step is covered by a flow.

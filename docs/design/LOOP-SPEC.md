@@ -27,16 +27,16 @@ Not in scope: deployment, release automation, approving from inside the dashboar
 
 ## Current behavior and verification
 
-Observed on `main` at `8cc2689`, after [PR #9](https://github.com/iDorgham/Software-Factory/pull/9) merged on 10 December 2026.
+Historical as of `8cc2689`, the state after [PR #9](https://github.com/iDorgham/Software-Factory/pull/9). Current state after [PR #10](https://github.com/iDorgham/Software-Factory/pull/10), merged as `bba2273`:
 
-- `Kit check` runs and passes. The 24 decision tests pass. The dashboard builds.
-- The `factory-decision` workflow fails on every run: its App client ID is empty.
-- The installed `.github/factory/decision-core.mjs` is missing two fail-closed fixes present in the tested copy under `docs/`.
-- `backups/` (170 files) is on `main`. Five names exist as both a command and a skill.
-- `main` has no branch protection and auto-merge is off.
+- `Kit check` runs and passes. The 24 decision tests pass.
+- The `factory-decision` workflow runs only on manual dispatch. Its automatic triggers return with SF-011.
+- The installed `.github/factory/decision-core.mjs` matches the tested copy, and `check-kit` fails if they differ.
+- `backups/` is removed. The five colliding commands are removed.
+- `main` has no branch protection and auto-merge is off. This is SF-010.
 - No skill fixes CI, handles review comments, selects the next task or runs a loop.
-- Developer, reviewer and owner are the same GitHub login, so rule E9 cannot pass.
-- The dashboard shows hard-coded sample data and connects to nothing.
+- Developer, reviewer and owner are the same GitHub login, so rule E9 cannot pass. This is SF-011.
+- The dashboard shows hard-coded sample data and connects to nothing. This is SF-019.
 
 ## Acceptance criteria
 
@@ -176,7 +176,7 @@ One reader works out the state; everything else displays it, so the loop and the
 
 ### Accepted risk
 
-With merge-when-green, an auth, payment, dependency or migration change merges if CI and both reviewers pass it. CI today covers links, the decision script and a dashboard build, so the two reviews carry most of the weight. Add tests before pointing the loop at a product that handles real users or money.
+With merge-when-green, an auth, payment, dependency or migration change merges if CI and both reviewers pass it. CI today covers links, the decision script and the kit's own tests; it does not build the dashboard yet, which SF-010 adds. So the two reviews carry most of the weight. Add tests before pointing the loop at a product that handles real users or money.
 
 ## Open decisions
 

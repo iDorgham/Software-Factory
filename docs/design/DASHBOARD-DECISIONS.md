@@ -1,6 +1,6 @@
 # Dashboard design decisions
 
-> The [automated delivery loop spec](LOOP-SPEC.md#dashboard) (10 December 2026, proposed) changes two defaults for the local dashboard: it reads real data and refreshes by itself. Approval writes still follow this record.
+> **Proposed, not accepted.** The [automated delivery loop spec](LOOP-SPEC.md#dashboard) (10 December 2026) proposes replacing two defaults below for the local dashboard: real data instead of synthetic, and automatic refresh instead of manual. Until the owner accepts that in SF-004, the table below stands, and so does the synthetic-data prototype. Approval writes follow this record in either case.
 
 **Status:** The owner has chosen the code repository and direct GitHub approval. The security flow below is the reviewed design baseline; live test-repository verification is still required before integration. No application implementation or live credential use is authorized by this record.
 **Method:** SDD. Requirements and decisions are recorded before implementation; validate the architecture and security flow in design review.

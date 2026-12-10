@@ -23,4 +23,8 @@ release_target: none authorized yet
 - AC-02: The reviewer App can comment but a push with its token is refused.
 - AC-03: A manual run of the decision workflow publishes a check from `factory-decision`.
 
-**Verification:** `gh pr view <n> --json author`; attempt the push; read the check run's app.
+**Verification:**
+- Approval: on the test PR, `gh pr view <n> --json reviews --jq '.reviews[].author.login'` shows the owner, and the PR author is the developer App.
+- Reviewer comment: `gh api repos/iDorgham/Software-Factory/issues/<n>/comments --jq '.[].user.login'` shows the reviewer App, not the owner or developer.
+- Rejected push: a `git push` to `main` made with the reviewer App's token exits non-zero.
+- Restored trigger: after a test PR opens, `gh run list --workflow factory-decision.yml --limit 1 --json event` prints `"pull_request"`.
