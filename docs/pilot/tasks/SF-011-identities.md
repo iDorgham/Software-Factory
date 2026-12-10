@@ -24,6 +24,14 @@ The repository owner accepted `Pull requests: write` for `factory-reviewer` on t
 
 This permission also enables PR approvals and management, including merge where repository rules allow. The reviewer keeps `Contents: read`; its instructions prohibit approvals, merge, and decision commands. The repository remains in `report-only` mode. The owner retains decision authority, and `factory-decision` validates and publishes the decision check. This is a deliberate permission exception to the report-only guide's least-privilege default.
 
+## Tracking
+
+- Linear: [DEV-20 · Separate identities](https://linear.app/mediabubble/issue/DEV-20/sf-011-separate-identities)
+- GitHub execution issue: [#17](https://github.com/iDorgham/Software-Factory/issues/17)
+- Implementation draft: [PR #16](https://github.com/iDorgham/Software-Factory/pull/16)
+- Related existing draft: [PR #14](https://github.com/iDorgham/Software-Factory/pull/14)
+- AC-01 test evidence: [PR #15](https://github.com/iDorgham/Software-Factory/pull/15)
+
 **Criteria:**
 - AC-01: A test PR opened by the developer App shows that App as author, and you can approve it.
 - AC-02: The reviewer App can comment but a push with its token is refused.
