@@ -23,7 +23,7 @@ description: Audit repository security, exposed API keys/secrets, branch protect
 ## Outputs
 - Security & settings audit report (pass/warn/fail per check).
 - Exact remediation steps for any exposed secret, missing branch protection, or overly broad permission.
-- **Agent Attribution**, **Learn Something New** tip, and **Progress & Motivation Bar**.
+- **Agent Attribution**.
 
 ## Must not change
 - Never commit, push, approve, merge, or modify repository settings directly without explicit owner authorization.

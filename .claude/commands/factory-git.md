@@ -15,7 +15,5 @@ Git: [status, diff, log, branch, commit, push, merge or release] in [repository]
   1. `**Agent:** <agent-name>`
   2. **Repo Health & Security Suggestions** (docs updates, branch protection, exposed API keys/secrets)
   3. **Post-Merge Next Task & Prompt** (when merging and when authorized, in a single copyable code block)
-  4. **Learn Something New** (1–2 sentence practical tip)
-  5. **Progress & Motivation** (short encouraging note; do not use percentages or progress bars)
 
 User request: $ARGUMENTS

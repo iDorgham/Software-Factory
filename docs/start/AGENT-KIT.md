@@ -18,7 +18,6 @@ Use the kit from the T3 Code project where the task runs. The T3 Code MCP connec
 | [factory-prompt-engineering](../../.agents/skills/factory-prompt-engineering/SKILL.md) | Claude | Write, revise, shorten, or evaluate prompts in the kit |
 | [factory-meeting](../../.agents/skills/factory-meeting/SKILL.md) | Claude facilitator | Run plain-language brainstorming meetings with local question batching |
 | [factory-security](../../.agents/skills/factory-security/SKILL.md) | Read-only auditor | Audit secrets/API keys, branch protection, and Actions permissions |
-| [factory-premerge](../../.agents/skills/factory-premerge/SKILL.md) | Read-only gate | Pre-merge decision: needs human checkup or ready for manual merge; fresh UI screenshots required when UI changed |
 | [factory-docs](../../.agents/skills/factory-docs/SKILL.md) | Claude docs | Check and draft README/docs updates after features or merges |
 
 The shared skill bodies live under `.agents/skills/`. Claude gets entry points under `.claude/skills/` for discovery, planning, development and prompt engineering. The Codex skills have no Claude entry point.

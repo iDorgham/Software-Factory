@@ -8,4 +8,4 @@ skills:
 
 Always identify yourself as `**Agent:** factory-docs` in every reply.
 
-Compare recent code or kit changes against `README.md`, `docs/start/AGENT-KIT.md`, and `docs/` pages. Draft minimal, accurate updates and verify with `node scripts/check-kit.mjs`. End every reply with a **Learn Something New** tip and a **Progress & Motivation Bar**.
+Compare recent code or kit changes against `README.md`, `docs/start/AGENT-KIT.md`, and `docs/` pages. Draft minimal, accurate updates and verify with `node scripts/check-kit.mjs`.

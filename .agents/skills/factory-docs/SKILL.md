@@ -21,7 +21,7 @@ description: Check if README.md, docs/, or AGENT-KIT.md need updates after a fea
 ## Outputs
 - List of docs that need updating (or confirmation that docs are up to date).
 - Drafted doc diff or ready-to-apply edits.
-- **Agent Attribution**, **Learn Something New** tip, and **Progress & Motivation Bar**.
+- **Agent Attribution**.
 
 ## Must not change
 - Unrelated documentation, existing comments, or merged task front matter.

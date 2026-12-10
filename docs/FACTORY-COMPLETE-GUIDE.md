@@ -53,7 +53,7 @@ Verified locally in this workspace:
 
 ### Shared skills (`.agents/skills/`)
 Source of truth for behavior:
-- Claude-owned: `factory-discover`, `factory-plan`, `factory-develop`, `factory-meeting`, `factory-docs`, `factory-security`, `factory-prompt-engineering`, `factory-premerge` (read-only gate)
+- Claude-owned: `factory-discover`, `factory-plan`, `factory-develop`, `factory-meeting`, `factory-docs`, `factory-security`, `factory-prompt-engineering`
 - Codex-owned: `factory-onboard`, `factory-coordinate`, `factory-publish`, `factory-reconcile`, `factory-review`, `factory-ship`
 
 ### Claude commands (`.claude/commands/`)
