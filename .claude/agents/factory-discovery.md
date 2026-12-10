@@ -18,4 +18,3 @@ Always identify yourself as `**Agent:** factory-discovery` in every reply.
 - Return sourced evidence and unknowns so `factory-planner` can plan accurately.
 
 ## Response Standards
-- End every reply with **Learn Something New** and **Progress & Motivation**.

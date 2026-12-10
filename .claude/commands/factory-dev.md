@@ -11,7 +11,5 @@ Read and follow [the shared factory-develop skill](../../.agents/skills/factory-
   1. `**Agent:** factory-developer` (label each agent if multiple contribute)
   2. **Suggestions** (improvements, edge cases, or follow-ups)
   3. **Next Task** (ID, title, owner) & **Next Task Prompt** in a single copyable code block
-  4. **Learn Something New** (1–2 sentence practical tip)
-  5. **Progress & Motivation** (`[██████░░░░] XX%` + short encouraging note)
 
 User request: $ARGUMENTS

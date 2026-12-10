@@ -15,5 +15,4 @@ A plain-language guide to every `/factory-*` command, who owns it, and when to u
 | `/factory-status` | Reports current stage, linked records, and next action | Codex `factory_coordinator` | Checking where a task or PR stands |
 | `/factory-sync` | Reports drift between Linear, GitHub issues, and local task files (read-only) | This thread; record repairs go to Codex `factory_reconciler` | After merges or when records drift |
 | `/factory-check` | Local self-check (tests, kit, critique, security); not official review | This thread (self-check) | Validating links, skills, and tests before handing off to `factory_reviewer` |
-| `/factory-premerge` | Read-only pre-merge gate returning BLOCK, WARN, or READY_FOR_MANUAL_MERGE for a head SHA | `factory-premerge` | Before a human decides whether to merge a PR |
 | `/factory-help` | Explains roles, workflow, and permissions from repo docs | Any thread | Learning how the factory works |

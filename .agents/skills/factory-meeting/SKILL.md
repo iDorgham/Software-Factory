@@ -27,7 +27,7 @@ description: Run a plain-language brainstorming or planning meeting, collecting 
 ## Outputs
 - Single-batch plain-language questionnaire (if answers are needed).
 - 3-Line Executive Summary + agreed scope ready for `factory-plan`.
-- **Agent Attribution**, **Learn Something New** tip, and **Progress & Motivation Bar**.
+- **Agent Attribution**.
 
 ## Must not change
 - Product code, branches, Linear issues, or GitHub PRs.

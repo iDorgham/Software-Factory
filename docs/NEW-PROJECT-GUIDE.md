@@ -140,7 +140,7 @@ Keep for first run:
 3. Claude creates/updates spec + plan + task files (with IDs, risk, change_type, acceptance criteria).
 4. Pick **one small ready task** (first task only).
 5. Implement with `/factory-dev` or `factory-develop`.
-6. Run local checks (`/factory-check` / `node scripts/check-kit.mjs` / project tests).`n7. Run pre-merge gate (`/factory-premerge`) to see if it needs your checkup. If UI changed, attach fresh screenshots (auto-capture when available; timestamp/SHA manifest required).
+6. Run local checks (`/factory-check` / `node scripts/check-kit.mjs` / project tests).
 8. Open PR, review manually (or use Codex reviewer when wired), then merge manually.
 
 ### Team/automation flow (many accounts / separated identities)

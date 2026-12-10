@@ -6,20 +6,7 @@
 name: factory-decision
 
 on:
-  pull_request_target:
-    types: [opened, reopened, synchronize, ready_for_review, edited]
-  issue_comment:
-    types: [created, edited]
-  workflow_run:
-    # Workflow name(s) that publish your REQUIRED checks (exact workflow `name:` values).
-    # "Kit check" matches .github/workflows/kit-check.yml and policy required_checks (kit-check).
-    workflows: ["Kit check"]
-    types: [completed]
-  push:
-    branches: [main]
-    paths: [".factory/policy.yaml"]
-  schedule:
-    - cron: "17 6 * * *"   # daily re-check for overdue owner decisions (flags only)
+  # Automatic triggers stay off until SF-011 provides the decision App credentials.
   workflow_dispatch:
     inputs:
       pr:

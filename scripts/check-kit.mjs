@@ -8,7 +8,7 @@ import { join, dirname, relative, resolve } from 'node:path';
 
 const root = process.cwd();
 const problems = [];
-const skipDirs = new Set(['.git', 'node_modules', '.manus', 'backups']);
+const skipDirs = new Set(['.git', 'node_modules', '.manus']);
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
@@ -81,6 +81,12 @@ if (existsSync(skillRoot)) {
     }
     for (const s of sections) if (!t.includes(s)) problems.push(`.agents/skills/${name}: missing section "${s}"`);
   }
+}
+
+// The installed decision script must match the tested copy; the workflow runs .github/factory.
+const gateCopies = [join(root, 'docs', 'automation', 'action', 'decision-core.mjs'), join(root, '.github', 'factory', 'decision-core.mjs')];
+if (gateCopies.every(existsSync) && readFileSync(gateCopies[0], 'utf8') !== readFileSync(gateCopies[1], 'utf8')) {
+  problems.push('.github/factory/decision-core.mjs differs from docs/automation/action/decision-core.mjs; copy the tested file');
 }
 
 // Claude entry points must point at an existing shared skill.
