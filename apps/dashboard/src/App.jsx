@@ -26,13 +26,13 @@ const tasks = [
   },
   {
     id: 'SF-102', title: 'Implement task and run checks', titleAr: 'تنفيذ المهمة وتشغيل الفحوصات', phase: '02', phaseName: 'Development loop', phaseNameAr: 'حلقة التطوير',
-    agent: 'Codex', status: 'progress', evidence: 'Build running · Tests pending', evidenceAr: 'البناء شغال · الاختبارات منتظرة', nextStep: 'Finish checks, then update the pull request', nextStepAr: 'كمّل الفحوصات وبعدها حدّث طلب التغيير', source: 'GitHub (sample)', sourceAr: 'GitHub (عينة)', updated: '10:37', pr: '#41', sha: '5c1e0d4', sourceKind: 'github', taskLink: 'LIN-117', dependsOn: 'SF-101',
+    agent: 'Codex', status: 'progress', evidence: 'Build running · Tests pending', evidenceAr: 'البناء شغال · الاختبارات منتظرة', nextStep: 'Finish checks, then update the pull request', nextStepAr: 'كمّل الفحوصات وبعدها حدّث طلب التغيير', source: 'GitHub (sample)', sourceAr: 'GitHub (عينة)', updated: '10:37', pr: '#41', sha: '5c1e0d4', sourceKind: 'github', taskLink: 'LIN-117', dependsOn: 'SF-101', app: 'API',
     note: { kind: 'stale', en: 'an earlier test result is for sample revision 7b20a91, not 5c1e0d4, so it is not counted.', ar: 'فيه نتيجة اختبار قديمة للنسخة التجريبية 7b20a91 مش 5c1e0d4، فمش محسوبة.' },
   },
   {
     id: 'SF-103', title: 'Review pull request', titleAr: 'مراجعة طلب التغيير', phase: '03', phaseName: 'Approve by policy', phaseNameAr: 'الموافقة حسب السياسة',
     agent: 'Codex', status: 'decision', evidence: '2 passed · 1 waiting', evidenceAr: '٢ ناجحة · ١ منتظر', nextStep: 'Owner reviews the current PR revision', nextStepAr: 'المالك يراجع النسخة الحالية ويقرر', source: 'GitHub (sample)', sourceAr: 'GitHub (عينة)', updated: '10:42',
-    pr: '#42', sha: 'a93f82c', sourceKind: 'github', taskLink: 'LIN-118', dependsOn: 'SF-102',
+    pr: '#42', sha: 'a93f82c', sourceKind: 'github', taskLink: 'LIN-118', dependsOn: 'SF-102', app: 'Dashboard',
     escalation: { en: 'Sample reason: the task is marked medium risk, so policy sends it to the repository owner.', ar: 'سبب تجريبي: المهمة متصنفة مخاطرة متوسطة، فالسياسة بتحوّلها لمالك المستودع.' },
     criteria: [
       { state: 'pass', en: 'Build passed (compile and lint)', ar: 'البناء ناجح (ترجمة وفحص)' },
@@ -42,7 +42,7 @@ const tasks = [
   },
   {
     id: 'SF-104', title: 'Approve and merge', titleAr: 'الموافقة والدمج', phase: '04', phaseName: 'Ship and verify', phaseNameAr: 'الإصدار والتحقق',
-    agent: 'Owner', status: 'blocked', evidence: 'Waiting on SF-103 owner decision · merge not started', evidenceAr: 'في انتظار قرار المالك على SF-103 · الدمج لسه ما بدأش', nextStep: 'After the owner decides on SF-103, merge the reviewed revision', nextStepAr: 'بعد ما المالك يقرر على SF-103، ادمج النسخة اللي اتراجعت', source: 'GitHub (sample)', sourceAr: 'GitHub (عينة)', updated: '10:42', pr: '#43', sourceKind: 'github', taskLink: 'LIN-119', dependsOn: 'SF-103',
+    agent: 'Owner', status: 'blocked', evidence: 'Waiting on SF-103 owner decision · merge not started', evidenceAr: 'في انتظار قرار المالك على SF-103 · الدمج لسه ما بدأش', nextStep: 'After the owner decides on SF-103, merge the reviewed revision', nextStepAr: 'بعد ما المالك يقرر على SF-103، ادمج النسخة اللي اتراجعت', source: 'GitHub (sample)', sourceAr: 'GitHub (عينة)', updated: '10:42', pr: '#43', sourceKind: 'github', taskLink: 'LIN-119', dependsOn: 'SF-103', app: 'API',
     note: { kind: 'unavailable', en: 'release and verification records.', ar: 'سجلات الإصدار والتحقق.' },
   },
 ];
@@ -284,6 +284,17 @@ export default function App() {
   // A sample record is previewed locally; nothing external is opened.
   const openSource = (id, kind) => { setSelectedId(id); setDialog(`source:${kind}`); };
   const autoApproved = !ownerActionNeeded && tasks.some((task) => task.approval === 'auto');
+
+  const progressFor = (items) => {
+    const total = items.length || 1;
+    const done = items.filter((task) => task.status === 'complete').length;
+    return { done, total, percent: Math.round((done / total) * 100) };
+  };
+  const overallProgress = progressFor(tasks);
+  const appProgress = [...new Set(tasks.map((task) => task.app).filter(Boolean))].map((name) => ({
+    name,
+    ...progressFor(tasks.filter((task) => task.app === name)),
+  }));
   const openReviewPanel = (id = 'SF-103') => { setSelectedId(id); setSplitOpen(false); setSplitMaximized(false); setReviewOpen(true); };
   const toggleLanguage = () => {
     if (languageFlipPhase !== 'idle') return;
@@ -443,6 +454,21 @@ export default function App() {
             </div>
           </section>
 
+          <section className="progress-panel" aria-label="Project progress">
+            <div className="section-heading progress-heading">
+              <div>
+                <h2>Project progress</h2>
+                <p className="progress-subtitle">Overall progress and per-app progress when multiple apps are active.</p>
+              </div>
+            </div>
+            <div className="progress-grid">
+              <ProgressBar label="All project" meta={${overallProgress.done}/ tasks complete} percent={overallProgress.percent} tone="overall" />
+              {appProgress.length > 1 && appProgress.map((app) => (
+                <ProgressBar key={app.name} label={app.name} meta={${app.done}/ tasks complete} percent={app.percent} tone="app" />
+              ))}
+            </div>
+          </section>
+
           {reviewPresent && <ReviewDock task={selected} isArabic={isArabic} t={t} open={reviewOpen} onDecision={setDialog} onClose={() => setReviewOpen(false)} />}
 
           <section className="work-layout">
@@ -497,6 +523,24 @@ export default function App() {
       </div>}
     </div>
     </>
+  );
+}
+
+function ProgressBar({ label, meta, percent, tone = 'app' }) {
+  const safePercent = Math.max(0, Math.min(100, percent));
+  return (
+    <article className={progress-card progress-card--}>
+      <div className="progress-card-top">
+        <div>
+          <p className="progress-label">{label}</p>
+          <p className="progress-meta">{meta}</p>
+        </div>
+        <strong className="progress-percent">{safePercent}%</strong>
+      </div>
+      <div className="progress-track" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={safePercent}>
+        <span className="progress-fill" style={{ width: ${safePercent}% }} />
+      </div>
+    </article>
   );
 }
 

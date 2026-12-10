@@ -1,5 +1,7 @@
 # Software Factory product spec
 
+> PRD summary: [PRODUCT.md](../../PRODUCT.md). This document is the detailed product spec and acceptance criteria.
+
 ## Goal
 
 The repository owner can start with a change in T3 Code and see what is ready to build, what needs attention, and what actually shipped. A routine change should progress through approval without manual intervention when the repository allows it. The owner decides complicated, risky, or inconclusive cases.
