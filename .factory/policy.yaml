@@ -4,7 +4,7 @@
 # Rules: docs/automation/POLICY.md
 
 schema: 1
-revision: 1
+revision: 2
 mode: report-only                # Keep report-only until a real end-to-end run is observed.
 
 # Human owner (final decision maker). Solo mode: same person can operate manually in report-only.
@@ -25,7 +25,7 @@ identities:
   # Developer, reviewer and owner are separate identities (required before publish mode).
   developer: "factory-developer-idorgham[bot]"   # pushes Claude branches / opens PRs
   reviewer: "factory-reviewer-idorgham[bot]"     # posts the evidence record
-  decision_publisher: "APP-SLUG"        # TODO: GitHub App slug that publishes the decision check
+  decision_publisher: "factory-decision-idorgham"   # GitHub App slug that publishes the decision check
   decision_check_name: factory/decision
   approval_review: false         # true only if a separate eligible reviewer user exists.
 
