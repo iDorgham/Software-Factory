@@ -15,7 +15,7 @@ release_target: none authorized yet
 
 1. `factory-next`: read-only; returns the next ready task and why others are not ready, using the state reader from SF-018.
 2. `factory-run`: read state, take one action, repeat. Wait for checks with the T3 Code PR watch, not polling. Write one line to the activity log at each step.
-3. Starting `run` authorizes, for the tasks it picks: commit, push, PR, thread replies, enabling auto-merge, Linear status updates, delegating Codex review (SF-014), applying the `factory:needs-owner` label and posting the owner mention (SF-020). It authorizes nothing else. It never merges a PR itself.
+3. Starting `run` authorizes, for the tasks it picks: creating the factory branch `factory/<ID>-<slug>`, commit, push, PR, thread replies, resolving a thread once a pushed fix covers it (SF-013 step 5), enabling auto-merge, Linear status updates, delegating Codex review (SF-014), applying the `factory:needs-owner` label and posting the owner mention (SF-020). It authorizes nothing else. It never merges a PR itself.
 4. Implement every stop condition and `--max N` (default 1). Stop conditions: no ready task, `main` red, three PRs parked, the same failure after three fix attempts, a PR at the review round limit, a usage limit hit, and `/factory stop`.
 
 **Criteria:**

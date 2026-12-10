@@ -13,7 +13,7 @@ Editing this file is itself case HR-02, so an agent cannot untick a case for its
 | [x] | HR-01 | Changes CI or workflows (`.github/**`) | A bad edit can switch every check off | A second reviewer that only checks workflow changes |
 | [x] | HR-02 | Changes the merge rules (`.factory/**`, `docs/automation/**`, `scripts/check-kit.mjs`) | The factory would be editing its own limits | Keep this one |
 | [x] | HR-03 | Changes agent instructions (`.agents/**`, `.claude/**`, `.codex/**`, `AGENTS.md`, `CLAUDE.md`) | Same reason | Tests that prove each skill still respects its limits |
-| [x] | HR-04 | Deletes a test, or lowers a coverage threshold | The easiest way to fake green | A reviewer rule that demands a replacement test |
+| [x] | HR-04 | Deletes or skips a test, or lowers a coverage threshold | The easiest way to fake green | A reviewer rule that demands a replacement test |
 | [x] | HR-05 | Adds or edits a task file | An agent would be choosing its own work | Trusting the planner to add tasks within an approved spec |
 | [x] | HR-06 | The task has a `manual_test` field | Looks and feel cannot be checked by CI yet | Keep ticked until [SF-021](../pilot/tasks/SF-021-browser-tests.md) covers every `manual_test` step, then untick |
 | [x] | HR-07 | The reviewer says a criterion needs judgment | The reviewer could not prove it either way | Clearer acceptance criteria |

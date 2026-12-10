@@ -17,7 +17,7 @@ release_target: none authorized yet
    - HR-01 blocks when any file under `.github/**` changed.
    - HR-02 blocks when `.factory/**`, `docs/automation/**` or `scripts/check-kit.mjs` changed.
    - HR-03 blocks when `.agents/**`, `.claude/**`, `.codex/**`, `AGENTS.md` or `CLAUDE.md` changed.
-   - HR-04 blocks when a test file was deleted, or the reviewer's `triggers_fired` lists tests removed or coverage lowered.
+   - HR-04 blocks when a test file was deleted, when a test is skipped (`.skip`, `xit`, `pytest.mark.skip` and the like, found in the diff), or when the reviewer's `triggers_fired` lists tests removed or coverage lowered.
    - HR-05 blocks when `docs/pilot/tasks/**` changed.
    - HR-06 blocks when the task file has a non-empty `manual_test`.
    - HR-07 blocks when a criterion has `judgment: true`.

@@ -13,12 +13,12 @@ Implements [LOOP-SPEC.md](LOOP-SPEC.md). One task is one pull request. Updated 1
 | 2 | [SF-010](../pilot/tasks/SF-010-ci-and-branch-protection.md) CI and branch protection | SF-009 | Claude, you | Broken code cannot reach `main` |
 | **See** | | | | |
 | 3 | [SF-018](../pilot/tasks/SF-018-factory-state.md) One reader for factory state | SF-009 | Claude | A one-command status |
-| 4 | [SF-019](../pilot/tasks/SF-019-live-dashboard.md) Live dashboard | SF-018 | Claude | Real progress on screen |
+| 4 | [SF-019](../pilot/tasks/SF-019-live-dashboard.md) Live dashboard | SF-004, SF-018 | Claude | Real progress on screen |
 | **Automate** | | | | |
 | 5 | [SF-011](../pilot/tasks/SF-011-identities.md) Separate identities | SF-009 | You | Reviews and approvals that can be told apart |
 | 6 | [SF-012](../pilot/tasks/SF-012-green-merge-decision.md) Merge rules and review cases | SF-009 | Claude | Your ticked cases, enforced |
 | 7 | [SF-013](../pilot/tasks/SF-013-fix-skill.md) Fix CI and comments | SF-010 | Claude | `/factory fix` |
-| 8 | [SF-020](../pilot/tasks/SF-020-notify-owner.md) Notify you | SF-012, SF-019 | Claude | Pop-up and mention when you are needed |
+| 8 | [SF-020](../pilot/tasks/SF-020-notify-owner.md) Notify you | SF-011, SF-012, SF-019 | Claude | Pop-up and mention when you are needed |
 | 9 | [SF-014](../pilot/tasks/SF-014-codex-review-handoff.md) Automatic Codex review | SF-011, SF-012 | Claude | No more copying PRs to Codex |
 | 10 | [SF-015](../pilot/tasks/SF-015-one-command-surface.md) One command, fewer files | SF-013 | Claude | A kit that fits on one page |
 | 11 | [SF-016](../pilot/tasks/SF-016-run-loop.md) The run loop | SF-014, SF-015, SF-020 | Claude | `/factory run` |
