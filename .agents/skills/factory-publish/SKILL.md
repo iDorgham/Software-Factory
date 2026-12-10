@@ -19,9 +19,10 @@ A task is ready and the coordinator needs a preview of, or an authorized write f
 ## Steps
 
 1. Follow [the Linear handoff recipe](../../../docs/automation/LINEAR-HANDOFF.md). Confirm every input before preparing a payload. Publish a plan summary tied to the source revision. Create issue proposals only for ready tasks.
-2. Default to a preview of the exact destination and safe content.
-3. In an authorized write: upsert the existing Linear plan. Search the target repository's open and closed issues for `<!-- factory-task: <task-id> -->`, and the Linear project for the `[<task-id>]` title prefix, before creating anything. Create only what is missing.
-4. Link the two records. Do not mark the handoff complete until both links are recorded. After an ambiguous write or a failed link-back, look up the existing record before retrying, within the [retry budget](../../../docs/automation/LINEAR-HANDOFF.md#concurrency-and-retries).
+2. Before the preview, run the required dedup preflight for each task ID: search the selected Linear project for the `[<task-id>]` title prefix and the target repository's open **and closed** issues for `<!-- factory-task: <task-id> -->`. Verify each match against the task and destination; stop for reconciliation if a search is incomplete or returns multiple plausible matches.
+3. Default to a preview of the exact destination and safe content. For both the Linear issue and GitHub execution issue, state explicitly whether the action is **create** or **reuse**, and show the matching record's title and URL when reusing.
+4. In an authorized write, repeat the dedup preflight immediately before any create. Upsert the existing Linear plan and create only records confirmed missing by that check.
+5. Link the two records. Do not mark the handoff complete until both links are recorded. After an ambiguous write or a failed link-back, look up the existing record before retrying, within the [retry budget](../../../docs/automation/LINEAR-HANDOFF.md#concurrency-and-retries).
 
 ## Outputs
 

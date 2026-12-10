@@ -13,10 +13,16 @@ release_target: none authorized yet
 
 1. Create three GitHub Apps on this repository only:
    - `factory-developer`: Contents and Pull requests write, Checks read.
-   - `factory-reviewer`: Issues write; Contents, Pull requests and Checks read.
+   - `factory-reviewer`: Issues and Pull requests write (Option B, accepted-risk deviation); Contents and Checks read.
    - `factory-decision`: Checks write; Contents, Pull requests and Issues read.
 2. In the existing, empty `factory-decision` environment: limit it to `main`, add variable `FACTORY_DECISION_APP_CLIENT_ID` and secret `FACTORY_DECISION_APP_PRIVATE_KEY`. Delete the mistaken environment named `FACTORY_DECISION_APP_CLIENT_ID`.
 3. Set the three identities in `.factory/policy.yaml`; `owner` stays your login. Restore the decision workflow's automatic triggers.
+
+## Accepted-risk deviation: Option B
+
+The repository owner accepted `Pull requests: write` for `factory-reviewer` on this repository. A `POST /repos/iDorgham/Software-Factory/issues/{pr_number}/comments` request returned 403 with `Issues: write` and `Pull requests: read`; the reviewer comment succeeded when `Pull requests: write` was temporarily enabled.
+
+This permission also enables PR approvals and management, including merge where repository rules allow. The reviewer keeps `Contents: read`; its instructions prohibit approvals, merge, and decision commands. The repository remains in `report-only` mode. The owner retains decision authority, and `factory-decision` validates and publishes the decision check. This is a deliberate permission exception to the report-only guide's least-privilege default.
 
 **Criteria:**
 - AC-01: A test PR opened by the developer App shows that App as author, and you can approve it.
@@ -27,4 +33,4 @@ release_target: none authorized yet
 - Approval: on the test PR, `gh pr view <n> --json reviews --jq '.reviews[].author.login'` shows the owner, and the PR author is the developer App.
 - Reviewer comment: `gh api repos/iDorgham/Software-Factory/issues/<n>/comments --jq '.[].user.login'` shows the reviewer App, not the owner or developer.
 - Rejected push: a `git push` to `main` made with the reviewer App's token exits non-zero.
-- Restored trigger: after a test PR opens, `gh run list --workflow factory-decision.yml --limit 1 --json event` prints `"pull_request"`.
+- Restored trigger: after a test PR opens, `gh run list --workflow factory-decision.yml --limit 1 --json event` prints `"pull_request_target"`.

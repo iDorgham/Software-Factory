@@ -17,7 +17,7 @@ The Linear issue ID is not a key. It does not exist until publishing, and a re-c
 | Pull request | Title prefix `[SF-002]` and a link to the issue |
 | Evidence record | The task ID field |
 
-Deduplicate by the task ID and the target repository. Before creating a GitHub issue, search that repository's open and closed issues for the marker. Before creating a Linear item, search the project for the title prefix.
+Deduplicate by the task ID and the target repository. The dedup preflight is required before previewing or handing off each task: search the selected Linear project for the `[<task-id>]` title prefix and the target repository's open **and closed** issues for the marker. Verify matches against the task and destination; if a search is incomplete or returns multiple plausible matches, stop for reconciliation. The preview must show **create** or **reuse** separately for the Linear issue and GitHub execution issue, including the matching title and URL for each reuse. Repeat the preflight immediately before any authorized create.
 
 ## Inputs
 
@@ -31,7 +31,7 @@ Deduplicate by the task ID and the target repository. Before creating a GitHub i
 1. Read the plan and task files. Check that each ready task has an ID, scope, acceptance criteria, risk, change type and a validation step. Leave tasks with unresolved dependencies in the backlog.
 2. Preview the Linear project document, showing the plan summary, source revision and task links. Reuse the same document for plan updates.
 3. For each ready task, preview a GitHub issue containing the task ID, acceptance criteria, validation steps, and links to the Linear item and versioned task file. Include only details appropriate for the target repository.
-4. In write mode, update the Linear document. Create the Linear item and the GitHub issue only if no record with the same task ID already exists in that project or repository. Include the marker `<!-- factory-task: <task-id> -->` in the issue body and allow only one publisher per task to avoid concurrent duplicate creation.
+4. In write mode, repeat the dedup preflight immediately before the write, then update the Linear document. Create the Linear item and the GitHub issue only if no record with the same task ID already exists in that project or repository. Include the marker `<!-- factory-task: <task-id> -->` in the issue body and allow only one publisher per task to avoid concurrent duplicate creation.
 5. Save the GitHub link back to Linear. If the write succeeds on GitHub and the link-back fails, retry by finding the existing issue by its marker and recording its URL. Keep the handoff pending until both links are present.
 
 ## Concurrency and retries

@@ -6,7 +6,21 @@
 name: factory-decision
 
 on:
-  # Automatic triggers stay off until SF-011 provides the decision App credentials.
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review, edited]
+  issue_comment:
+    types: [created, edited]
+  workflow_run:
+    # Workflows that publish the required checks in .factory/policy.yaml.
+    workflows: ["Kit check"]
+    types: [completed]
+  push:
+    # The base branch named in .factory/policy.yaml.
+    branches: [main]
+    paths: [".factory/policy.yaml"]
+  schedule:
+    # Re-check open PRs so an overdue owner decision is flagged. 06:17 UTC daily.
+    - cron: "17 6 * * *"
   workflow_dispatch:
     inputs:
       pr:
