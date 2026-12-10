@@ -2,7 +2,7 @@
 
 This file lists the setup items for the factory kit, what they mean, where to get/create them, and what to set.
 
-> **Status note (this repo):** `.factory/policy.yaml` and `.github/workflows/factory-decision.yml` are already configured with this repo's real values (owner, Linear team/project, identities for solo report-only mode, and `Kit check` as the required check). The installed `factory-decision.yml` supports manual dispatch only; its automatic `workflow_run` trigger stays off until SF-011 provides the decision App credentials. Remaining setup is external: create/install the GitHub App + add Actions variable/secret, confirm Linear access, and capture end-to-end evidence before publish mode.
+> **Status note (this repo):** `.factory/policy.yaml` and `.github/workflows/factory-decision.yml` are already configured with this repo's real values (owner, Linear team/project, identities for solo report-only mode, `Kit check` as the required check). `factory-decision.yml` is manual dispatch only and has no workflow trigger yet. Remaining setup is external: create/install the GitHub App + add Actions variable/secret, confirm Linear access, and capture end-to-end evidence before publish mode.
 
 ## Quick map
 
@@ -73,8 +73,8 @@ File to edit: [.factory/policy.yaml](../.factory/policy.yaml)
 File: [.github/workflows/factory-decision.yml](../.github/workflows/factory-decision.yml)
 
 ### 2.1 `workflows` trigger (configured)
-- **Current:** `["Kit check"]`
-- **Why:** matches `.github/workflows/kit-check.yml` top-level workflow name and the required check configured in policy.
+- **Current:** none. The installed `factory-decision.yml` supports only `workflow_dispatch` (manual, input `pr`) and has no `workflow_run` trigger.
+- **Why:** automatic triggers stay off until SF-011 provides the decision App credentials. When they are added, the trigger must name the kit job's check exactly as `Kit check` (`.github/workflows/kit-check.yml`).
 
 ### 2.2 Setup actions (not YAML placeholders)
 The workflow still needs repo-level setup values (names must match the workflow exactly):
@@ -101,7 +101,7 @@ These are GitHub Actions secrets/variables, not values to commit into YAML. The 
 ## 4) Suggested order (safe)
 
 1. Confirm `.factory/policy.yaml` values (already filled for this repo; update `decision_publisher` after app creation)
-2. Confirm `.github/workflows/factory-decision.yml` runs (manual dispatch in this repo; automatic triggering is pending SF-011)
+2. Confirm `.github/workflows/factory-decision.yml` has the trigger you intend (today: manual dispatch only, no `Kit check` trigger)
 3. Install GitHub App + add Actions variable/secret
 4. Open/refresh a PR and confirm `Kit check` appears
 5. Run decision workflow (PR event / manual dispatch) and capture check-run URL
@@ -117,7 +117,7 @@ These are GitHub Actions secrets/variables, not values to commit into YAML. The 
 - [x] Set `identities.reviewer` in `.factory/policy.yaml` (solo/report-only for this repo)
 - [ ] Set `identities.decision_publisher` in `.factory/policy.yaml` (after app creation)
 - [x] Set `required_checks[0].name` in `.factory/policy.yaml` (`Kit check` in this repo)
-- [ ] Add an automatic trigger to `.github/workflows/factory-decision.yml` (pending SF-011; manual dispatch only until then)
+- [ ] Add a `workflow_run` trigger for `Kit check` in `.github/workflows/factory-decision.yml` (not present; manual dispatch only until SF-011)
 - [ ] Create/install GitHub App (Checks: Read & write; Contents: Read-only; Pull requests: Read-only; Issues: Read-only)
 - [ ] Create `factory-decision` GitHub environment limited to `main` (recommended; matches workflow)
 - [ ] Add `FACTORY_DECISION_APP_CLIENT_ID` Actions variable
