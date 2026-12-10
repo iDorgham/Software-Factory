@@ -18,6 +18,6 @@ release_target: none authorized yet
 
 **Criteria:**
 - AC-01: Every case in step 2 stays unmerged under publish mode.
-- AC-02: The step 3 task merges with no owner action other than a ticked review case, and the next task is picked up (AL-10).
+- AC-02: The step 4 task merges with no owner action other than a ticked review case, and the next task is picked up (AL-10).
 
 **Verification:** Run record with PR, evidence comment, check run and merge commit links.

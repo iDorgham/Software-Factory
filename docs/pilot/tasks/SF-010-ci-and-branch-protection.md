@@ -25,4 +25,4 @@ release_target: none authorized yet
 - Throwaway PR with an unresolved thread: the PR is blocked by conversation resolution.
 - Direct push to `main` as an administrator: `git push` exits non-zero.
 - `gh api repos/iDorgham/Software-Factory/branches/main/protection --jq '{enforce_admins: .enforce_admins.enabled, strict: .required_status_checks.strict, contexts: .required_status_checks.contexts, allow_force_pushes: .allow_force_pushes.enabled}'` prints `enforce_admins` true, `strict` true, both contexts listed, and `allow_force_pushes` false.
-- `grep -A1 "required_checks" .factory/policy.yaml` shows `Kit check`.
+- `grep -A3 "required_checks" .factory/policy.yaml` shows the `name:` line as `Kit check`.
