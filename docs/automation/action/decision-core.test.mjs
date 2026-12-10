@@ -207,3 +207,28 @@ test('overdue owner decision', () => {
   assert.equal(isOverdue('2026-12-05T00:00:00Z', '2026-12-06T00:00:00Z', 72), false);
   assert.equal(isOverdue(null, '2026-12-06T00:00:00Z', 72), false);
 });
+
+
+test('renamed test file moved outside test globs escalates (E6)', () => {
+  const r = decide(facts({ files: [{ filename: 'src/search.test.ts', previous_filename: 'tests/search.test.ts', status: 'renamed', additions: 0, deletions: 0 }] }));
+  assert.equal(r.rules.E6.pass, false);
+  assert.match(r.rules.E6.detail, /tests deleted/);
+});
+
+test('renamed dependency manifest escalates (E5)', () => {
+  const r = decide(facts({ files: [{ filename: 'src/package.json', previous_filename: 'package.json', status: 'renamed', additions: 0, deletions: 0 }] }));
+  assert.equal(r.rules.E5.pass, false);
+});
+
+test('non-array triggers_fired fails closed (E6)', () => {
+  const f = facts({ evidence: parseEvidenceComments([evidence({ triggers_fired: 'secret-exposure' })], 'review-bot[bot]') });
+  const r = decide(f);
+  assert.equal(r.state, 'human-review');
+  assert.equal(r.rules.E6.pass, false);
+});
+
+test('criteria judgment must be false', () => {
+  const f = facts({ evidence: parseEvidenceComments([evidence({ criteria: [{ id: 'AC-01', result: 'pass', evidence: 'https://ci/run/1', judgment: 'false' }] })], 'review-bot[bot]') });
+  const r = decide(f);
+  assert.equal(r.state, 'human-review');
+});

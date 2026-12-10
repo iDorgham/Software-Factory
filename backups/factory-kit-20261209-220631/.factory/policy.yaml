@@ -1,0 +1,110 @@
+# Software Factory repository policy (REAL FILE - fill TODOs before publish mode)
+# This file is the source of truth for automated review/decision rules.
+# The decision check fails closed while any placeholder/TODO remains.
+# Rules: docs/automation/POLICY.md
+
+schema: 1
+revision: 1
+mode: report-only                # Keep report-only until a real end-to-end run is observed.
+
+# TODO (owner): GitHub login of the human who decides exceptions (NOT an agent login).
+owner: ""                        # REQUIRED: set to the real owner GitHub login (e.g. "iDorgham")
+
+repository:
+  name: iDorgham/Software-Factory
+  base_branch: main
+  task_prefix: SF                # Task IDs look like SF-001.
+  tasks_path: docs/pilot/tasks/  # Task files live here on the base branch.
+
+publishing:
+  route: ready-task              # ready-task | linear-native-sync. Use only one route.
+  # TODO: set the real Linear team key and project URL.
+  linear_team: "TEAM-KEY"
+  linear_project: "PROJECT-URL"
+
+identities:
+  # TODO: real, SEPARATE identities (do not share one login across Claude/Codex/owner).
+  developer: "GITHUB-LOGIN"             # pushes Claude branches / opens PR
+  reviewer: "GITHUB-LOGIN-OR-APP"       # posts evidence record; must differ from developer
+  decision_publisher: "APP-SLUG"        # GitHub App that publishes the decision check
+  decision_check_name: factory/decision
+  approval_review: false         # true only if a separate eligible reviewer user exists.
+
+required_checks:                 # Must pass on the reviewed head SHA from the named app.
+  # TODO: replace with your real required CI check name(s) exactly as GitHub shows them.
+  - name: "ci / test"            # TODO_REPLACE: exact check-run name as shown on PR checks
+    app: github-actions
+
+review:
+  max_rounds: 5
+  max_attempts_same_failure: 3
+
+human_review:
+  timeout_hours: 72              # Overdue means "flag only"; never auto-approves.
+
+eligible:
+  task_risk: [low]
+  change_types: [docs, tests, copy, styling, bugfix, refactor-no-behavior-change]
+  paths:
+    - "docs/**"
+    - "apps/**"
+    - "scripts/**"
+    - "diagrams/**"
+    - "assets/**"
+    - ".agents/**"
+    - ".claude/**"
+    - ".codex/**"
+    - "README.md"
+    - "AGENTS.md"
+    - "CLAUDE.md"
+    - "PRODUCT.md"
+    - "DESIGN.md"
+  max_files_changed: 20
+  max_lines_changed: 600
+  ignore_for_size:
+    - "**/*.lock"
+    - "**/package-lock.json"
+    - "**/__snapshots__/**"
+  dependency_updates: none
+  dependency_manifests:
+    - "**/package.json"
+    - "**/package-lock.json"
+    - "**/requirements*.txt"
+    - "**/pyproject.toml"
+    - "**/go.mod"
+    - "**/Cargo.toml"
+    - "**/Gemfile"
+    - "**/composer.json"
+    - "**/pubspec.yaml"
+
+escalate:
+  paths:
+    - ".github/**"
+    - ".factory/**"
+    - ".agents/**"
+    - ".claude/**"
+    - ".codex/**"
+    - "docs/pilot/tasks/**"      # Keep in step with repository.tasks_path.
+    - "**/CODEOWNERS"
+    - "**/.env*"
+    - "**/migrations/**"
+    - "**/auth/**"
+    - "**/billing/**"
+    - "**/payments/**"
+    - "infra/**"
+    - "deploy/**"
+  deleted_test_globs:
+    - "tests/**"
+    - "**/*.test.*"
+    - "**/*.spec.*"
+  triggers:
+    - auth-or-permissions
+    - secrets-or-credentials
+    - schema-or-migration
+    - payments-or-billing
+    - infra-deploy-or-release-config
+    - new-or-major-dependency
+    - policy-or-branch-rules
+    - client-or-production-data
+    - tests-removed-or-coverage-lowered
+    - task-risk-medium-or-high

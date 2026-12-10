@@ -1,6 +1,5 @@
----
-name: factory-coordinate
-description: Coordinate Software Factory stages and Claude handoffs in T3 Code, including plan readiness, blockers, and PR follow-through.
----
+# Retired: factory-coordinate
 
-Read and follow [the shared factory-coordinate skill](../../../.agents/skills/factory-coordinate/SKILL.md). Resolve references in that skill relative to its own directory. Keep the project's authorization and role boundaries in force.
+This Claude entry point was retired on 5 December 2026. It is kept only as a notice and is outside Claude skill discovery.
+
+factory-coordinate is a Codex skill. Claude must not run it. Use the shared skill at [.agents/skills/factory-coordinate](../../../.agents/skills/factory-coordinate/SKILL.md) from the Codex role named in the [agent kit](../../../docs/start/AGENT-KIT.md).

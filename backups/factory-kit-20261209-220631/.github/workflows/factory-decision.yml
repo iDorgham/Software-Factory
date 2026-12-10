@@ -1,0 +1,71 @@
+# Software Factory decision check (owner-controlled) — INSTALLED COPY
+# Installed from docs/automation/action/factory-decision.yml for this repo.
+# Safety: runs base-branch script only; never checks out/runs PR code.
+# GITHUB_TOKEN has no permissions; all API calls use the short-lived App token.
+
+name: factory-decision
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review, edited]
+  issue_comment:
+    types: [created, edited]
+  workflow_run:
+    # TODO: list the workflow name(s) that publish your REQUIRED checks (exact names).
+    # Example: ["CI"] or ["Kit check"]. Must match required_checks in .factory/policy.yaml.
+    workflows: ["TODO_REQUIRED_CI_WORKFLOW_NAME"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: [".factory/policy.yaml"]
+  schedule:
+    - cron: "17 6 * * *"   # daily re-check for overdue owner decisions (flags only)
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "Pull request number to re-evaluate"
+        required: true
+        type: number
+
+permissions: {}
+
+concurrency:
+  group: factory-decision-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr || github.event.workflow_run.pull_requests[0].number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  decide:
+    if: github.event_name != 'issue_comment' || github.event.issue.pull_request
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: {}
+    # Optional hardening: keep this environment limited to the default branch.
+    environment: factory-decision
+    steps:
+      - name: Check out the base branch definition only
+        # actions/checkout v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: .github/factory
+          sparse-checkout-cone-mode: true
+
+      - name: Create the decision App token
+        id: app
+        # actions/create-github-app-token v3.4.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
+        with:
+          # Set these in the factory-decision environment (or repo vars/secrets).
+          client-id: ${{ vars.FACTORY_DECISION_APP_CLIENT_ID }}
+          private-key: ${{ secrets.FACTORY_DECISION_APP_PRIVATE_KEY }}
+          permission-checks: write
+          permission-contents: read
+          permission-pull-requests: read
+          permission-issues: read
+
+      - name: Evaluate and publish the decision check
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          FACTORY_PR: ${{ inputs.pr }}
+        run: node .github/factory/decision.mjs
