@@ -1,5 +1,15 @@
 # Wiring Guide (English) — make the factory "provably automatic"
 
+> Part of the comprehensive guide: [docs/guide/README.md](../guide/README.md) · [Automation, policy, and evidence](../guide/07-automation-policy-and-evidence.md)
+
+## Preferred path (use /factory-setup first)
+
+Run /factory-setup first. It is intended to automate safe wiring steps (file TODO fills, gh checks/vars; branch protection/rulesets only after owner confirmation) and give step-by-step fallback for manual-only items (GitHub App private key/install, Linear/T3 auth). Treat this as proposed until observed in your repo.
+
+The sections below remain as the detailed fallback/reference checklist.
+
+
+
 This repo now contains the in-repo wiring files. They are safe defaults (report-only / fail-closed).
 “Automatic” becomes provably true only after you fill real identities/secrets, connect MCP, and capture one clean end-to-end run.
 

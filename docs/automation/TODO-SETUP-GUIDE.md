@@ -1,5 +1,20 @@
 # Required TODO Setup Guide (Software Factory)
 
+> Part of the comprehensive guide: [docs/guide/README.md](../guide/README.md) · [Automation, policy, and evidence](../guide/07-automation-policy-and-evidence.md)
+
+## Preferred path (use /factory-setup first)
+
+Run /factory-setup in your T3 Code session. It will:
+- scan this checklist and the policy/workflow files for TODOs,
+- ask Yes/No before any write,
+- fill confirmed values in .factory/policy.yaml and .github/workflows/factory-decision.yml,
+- automate safe GitHub steps with gh CLI when available (auth check, repo checks, vars/secrets commands, branch protection/rulesets),
+- guide manual-only steps (GitHub App key/install, Linear/T3 connection) step by step.
+
+Use the manual sections below as **fallback** when a tool is unavailable or not authorized.
+
+
+
 This file lists the setup items for the factory kit, what they mean, where to get/create them, and what to set.
 
 > **Status note (this repo):** `.factory/policy.yaml` and `.github/workflows/factory-decision.yml` are already configured with this repo's real values (owner, Linear team/project, identities for solo report-only mode, `Kit check` as the required check). `factory-decision.yml` is manual dispatch only and has no workflow trigger yet. Remaining setup is external: create/install the GitHub App + add Actions variable/secret, confirm Linear access, and capture end-to-end evidence before publish mode.
@@ -33,7 +48,7 @@ This file lists the setup items for the factory kit, what they mean, where to ge
 
 ## 1) `.factory/policy.yaml` (this repo values + remaining TODO)
 
-File to edit: [.factory/policy.yaml](../.factory/policy.yaml)
+File to edit: [.factory/policy.yaml](../../.factory/policy.yaml)
 
 ### 1.1 `owner` (configured)
 - **Current:** `iDorgham`
@@ -70,7 +85,7 @@ File to edit: [.factory/policy.yaml](../.factory/policy.yaml)
 
 ## 2) `.github/workflows/factory-decision.yml` (this repo values + remaining setup)
 
-File: [.github/workflows/factory-decision.yml](../.github/workflows/factory-decision.yml)
+File: [.github/workflows/factory-decision.yml](../../.github/workflows/factory-decision.yml)
 
 ### 2.1 `workflows` trigger (pending SF-011)
 - **Current:** none. The installed `factory-decision.yml` supports only `workflow_dispatch` (manual, input `pr`) and has no `workflow_run` trigger.
@@ -106,7 +121,7 @@ These are GitHub Actions secrets/variables, not values to commit into YAML. The 
 4. Open/refresh a PR and confirm `Kit check` appears
 5. Run decision workflow (manual dispatch only until SF-011 adds the automatic trigger) and capture check-run URL
 6. Do Linear dry-run preview (no writes), then authorized publish
-7. Capture evidence bundle from `docs/WIRING-GUIDE.md`
+7. Capture evidence bundle from `docs/automation/WIRING-GUIDE.md`
 
 ## 5) Copy/paste checklist
 

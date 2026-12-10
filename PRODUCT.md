@@ -1,51 +1,130 @@
-# Product
+# Product (PRD)
 
 <!-- impeccable:product-schema 1 -->
 
 ## Platform
 
-web
+Web (dashboard prototype) + repository workflow kit (docs, skills, agents, automation templates).
+
+## Problem
+
+Software work gets fragmented across chat, plans, issues, PRs, CI, and release steps. The owner loses track of what is ready, what is blocked, what needs a decision, and what was actually shipped with evidence.
 
 ## Users
 
-The primary user is the Software Factory owner, who needs to see what is ready to build, what needs attention or a decision, and what has shipped and been verified.
+- **Primary:** Software Factory owner (product/engineering lead) who needs visibility and control.
+- **Secondary:** Claude (planner/developer/support roles) and Codex (coordinator/reviewer/reconciler) operating through T3 Code with shared repo context.
+- **Tertiary:** Contributors following the factory workflow in a pilot repo.
 
-## Product Purpose
+## Product purpose
 
-Software Factory coordinates software work from a clear request through specification, planning, implementation, review, release, and verification. Success means the owner can follow the work and its evidence across those stages, with routine eligible changes progressing under configured repository policy and significant, risky, or inconclusive cases going to the owner.
+Software Factory coordinates software work from a clear request through specification, planning, implementation, review, release, and verification. Success means the owner can follow work and evidence across stages, routine eligible changes can progress under configured policy, and risky/ambiguous cases go to the owner.
 
 ## Positioning
 
-Software Factory uses a spec-driven chain of versioned plans and tasks, canonical task IDs, and linked Linear and GitHub records to keep scope, implementation, review evidence, and release verification connected across the workflow.
+A spec-driven, evidence-first workflow kit: versioned plans/tasks, canonical task IDs, linked Linear/GitHub records, and explicit owner boundaries.
 
-## Operating Context
+## Operating context
 
-The owner works in T3 Code with Claude and Codex. Claude prepares specifications and plans, implements changes in an isolated worktree, and revises the same pull request after findings. Codex checks readiness, coordinates Linear and GitHub handoffs, reviews the current pull request revision against criteria and evidence, and follows release verification. Linear holds planning and coordination; GitHub and CI hold execution, pull requests, checks, and merge records; the project's release system records actual release outcomes.
+- Owner, Claude, and Codex work in T3 Code.
+- Claude plans/specs/implements in an isolated worktree and revises the same PR after findings.
+- Codex coordinates readiness/publishing/shipping and reviews current PR revisions (reviewer role is separate/read-only).
+- Linear holds planning/status; GitHub+CI hold execution/checks; release system holds shipped/verification truth.
+- Pilot scope: one project, one repo, one Linear team/project, one eligible task, one authorized verification target.
 
-The initial pilot is one project, one GitHub repository, one Linear team and project, one eligible task, and one authorized verification target. Studio is the selected pilot project; its current access, task scope, and verification target still need to be checked.
+## Core requirements
 
-The dashboard in `apps/dashboard` is a local React/Vite prototype with synthetic data. It does not connect to Linear, GitHub, T3 Code, or provider usage sources, and its approval controls are preview-only.
+| ID | Requirement |
+|---|---|
+| PRD-01 | A versioned plan/task identifies outcome, scope, dependencies, acceptance criteria, and checks. |
+| PRD-02 | Ready tasks can be published to Linear/GitHub with stable task IDs and no duplicates. |
+| PRD-03 | Implementation happens on one branch/PR; failures return to the same PR with fresh evidence. |
+| PRD-04 | Policy-eligible changes require current evidence and owner-controlled confirmation boundaries. |
+| PRD-05 | Shipping requires a release/verification record tied to the task and target. |
+| PRD-06 | Dashboard (prototype) shows phases/tasks/decisions/connections/usage states and overall/per-app progress without inventing live data. |
+| PRD-07 | The kit exposes clear commands/skills/agents with role boundaries and misuse guards. |
+| PRD-08 | Docs provide a comprehensive guide, naming templates, and a fast sample project for onboarding. |
 
-## Capabilities and Constraints
+Detailed acceptance criteria live in [docs/design/SPEC.md](docs/design/SPEC.md) and [docs/pilot/ACCEPTANCE-MATRIX.md](docs/pilot/ACCEPTANCE-MATRIX.md).
 
-The workflow defines four phases: Plan and prepare, Development loop, Approve by policy, and Ship and verify. Plans and task files are versioned in Git. Linear tracks the plan, backlog, status, and links. GitHub tracks execution issues, branches, pull requests, CI checks, and merge state. The release system and recorded behavior checks are the source of truth for shipping.
+## Capabilities and components
 
-The repository owner resolves significant product choices and exceptions and controls repository and release permissions. Approvals are owner-controlled; merge and deployment remain separate actions. Describe automation as proposed until its integrations, permissions, and behavior have been configured and observed. Automatic confirmation applies only when repository policy and current evidence qualify the change; new commits or policy changes require reassessment. The dashboard itself has no live approval action.
+### Workflow phases
+- Plan and prepare
+- Development loop
+- Approve by policy
+- Ship and verify
 
-The first pilot is limited to one project and repository. Multi-organization support, dashboard editing of plans or code, and automatic merge or deployment are outside the initial scope. Live integrations require a separate review of identity, access, permissions, hosting, and audit needs. Keep provider credentials out of browser code, logs, and repository files. The current pilot repository, Linear team/project, allowed merge/deploy actions, and policy details remain open until verified and configured.
+### Claude subagents (`.claude/agents`)
+- `factory-planner` — spec/design/plan/task authoring.
+- `factory-developer` — implementation on assigned branch.
+- `factory-discovery` — codebase discovery before planning.
+- `factory-facilitator` — plain-language meeting/brainstorm facilitation.
+- `factory-docs` — documentation updates/drift checks.
+- `factory-security` — secrets/permissions/branch-protection scans.
+- `factory-triage` — issue triage and routing.
+- `factory-verify` — isolated test/build verification.
 
-## Evidence on Hand
+### Codex agents (`.codex/agents`)
+- `factory-coordinator` — readiness, publish, ship, sync follow-through (authorized writes only).
+- `factory-reconciler` — read-only diagnosis of record drift/duplicates/conflicts.
+- `factory-reviewer` — read-only PR evidence review; no merge/approve/decision publish.
 
-The repository contains the product spec, workflow, dashboard requirements and decisions, read-model design, automation and policy guides, pilot tasks, evidence matrix, and a local dashboard prototype. Dashboard content and provider states are synthetic or unavailable; do not present them as live records or measurements. No real customer proof, testimonials, or production integration evidence is established by the prototype.
+### Shared skills (`.agents/skills`)
+- Claude-owned: `factory-meeting`, `factory-discover`, `factory-plan`, `factory-develop`, `factory-docs`, `factory-security`, `factory-prompt-engineering`.
+- Codex-owned: `factory-onboard`, `factory-coordinate`, `factory-publish`, `factory-reconcile`, `factory-review`, `factory-ship`.
 
-## Product Principles
+### Claude skill entry points (`.claude/skills`)
+- `factory-develop`, `factory-discover`, `factory-docs`, `factory-meeting`, `factory-plan`, `factory-prompt-engineering`, `factory-security`, `factory-setup`.
+- Retired entry points (kept as notices): `coordinate`, `publish`, `ship`, `review` in `.claude/retired-skills/`.
 
-- Keep each handoff tied to versioned scope, a canonical task ID, and source records.
-- Base readiness, review, approval, and release claims on current evidence from their authoritative systems.
-- Route risky, ambiguous, or inconclusive decisions to the repository owner.
-- Keep approval, merge, deployment, and release verification as distinct steps.
-- Make unavailable integrations and synthetic prototype data explicit.
+### Slash commands / command intents (`.claude/commands`)
+- `/factory-dev` — implement ready task (Claude developer).
+- `/factory-build` — build/fix/polish/maintain ready task (Claude developer).
+- `/factory-check` — local self-check; not official review.
+- `/factory-git` — git actions with role boundaries.
+- `/factory-review` — route to Codex reviewer (reviewer-only evidence record).
+- `/factory-ship` — authorized merge/release tracking (Codex coordinator).
+- `/factory-status` — status/blockers/checks/options.
+- `/factory-sync` — drift report; repairs routed.
+- `/factory-help` — repo-grounded help.
+- `/factory-setup` — guided setup; fills TODOs and automates safe GitHub/T3/policy steps when possible.
 
-## Accessibility & Inclusion
+Skill-name intents (no slash command file): `factory-meeting`, `factory-plan`, `factory-discover`, `factory-docs`, `factory-security`, `factory-onboard`, `factory-coordinate`, `factory-publish`, `factory-reconcile`.
 
-The dashboard is intended to support English and Egyptian Arabic, including right-to-left layout for Arabic. Its supported flows should remain usable with keyboard focus and reduced-motion preferences.
+### Dashboard prototype
+- Local React/Vite app in `apps/dashboard/`.
+- Synthetic data only; no live Linear/GitHub/T3 connections.
+- Approve/reject are preview-only.
+- English + Egyptian Arabic (RTL) support.
+
+
+## Constraints and safety
+
+- Plans/task files are versioned in Git.
+- Approval, merge, deployment, and release verification are distinct steps.
+- Dashboard is local prototype with synthetic data; no live connections or real approval writes.
+- Automation is report-only until configured and proven with evidence.
+- No secrets in repo files or browser code.
+- Owner controls permissions and final product/risk decisions.
+
+## Evidence on hand
+
+- Product spec/workflow/design docs in `docs/`.
+- Pilot tasks and acceptance matrix in `docs/pilot/`.
+- Decision-check logic and tests in `docs/automation/action/`.
+- Local dashboard prototype in `apps/dashboard/`.
+- No real production integration/customer proof is claimed by the prototype.
+
+## Product principles
+
+- Keep handoffs tied to versioned scope, task ID, and source records.
+- Base claims on current evidence from authoritative systems.
+- Route risky/ambiguous/inconclusive decisions to the owner.
+- Keep approval, merge, deployment, and verification distinct.
+- Make synthetic/unavailable data explicit.
+
+## Accessibility & inclusion
+
+- Dashboard supports English and Egyptian Arabic (RTL).
+- Key flows should remain keyboard-usable and respect reduced-motion preferences.
