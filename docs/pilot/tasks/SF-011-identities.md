@@ -27,4 +27,4 @@ release_target: none authorized yet
 - Approval: on the test PR, `gh pr view <n> --json reviews --jq '.reviews[].author.login'` shows the owner, and the PR author is the developer App.
 - Reviewer comment: `gh api repos/iDorgham/Software-Factory/issues/<n>/comments --jq '.[].user.login'` shows the reviewer App, not the owner or developer.
 - Rejected push: a `git push` to `main` made with the reviewer App's token exits non-zero.
-- Restored trigger: after a test PR opens, `gh run list --workflow factory-decision.yml --limit 1 --json event` prints `"pull_request"`.
+- Restored trigger: after a test PR opens, `gh run list --workflow factory-decision.yml --limit 1 --json event` prints `"pull_request_target"`.
