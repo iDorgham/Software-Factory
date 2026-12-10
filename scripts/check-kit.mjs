@@ -85,7 +85,9 @@ if (existsSync(skillRoot)) {
 
 // The installed decision script must match the tested copy; the workflow runs .github/factory.
 const gateCopies = [join(root, 'docs', 'automation', 'action', 'decision-core.mjs'), join(root, '.github', 'factory', 'decision-core.mjs')];
-if (gateCopies.every(existsSync) && readFileSync(gateCopies[0], 'utf8') !== readFileSync(gateCopies[1], 'utf8')) {
+if (!gateCopies.every(existsSync)) {
+  problems.push('docs/automation/action/decision-core.mjs and .github/factory/decision-core.mjs must both exist');
+} else if (readFileSync(gateCopies[0], 'utf8') !== readFileSync(gateCopies[1], 'utf8')) {
   problems.push('.github/factory/decision-core.mjs differs from docs/automation/action/decision-core.mjs; copy the tested file');
 }
 

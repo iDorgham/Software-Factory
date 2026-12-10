@@ -141,7 +141,7 @@ Keep for first run:
 4. Pick **one small ready task** (first task only).
 5. Implement with `/factory-dev` or `factory-develop`.
 6. Run local checks (`/factory-check` / `node scripts/check-kit.mjs` / project tests).
-8. Open PR, review manually (or use Codex reviewer when wired), then merge manually.
+7. Open PR, review manually (or use Codex reviewer when wired), then merge manually.
 
 ### Team/automation flow (many accounts / separated identities)
 1. Claude plans (`factory-plan`).
