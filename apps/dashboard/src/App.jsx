@@ -462,9 +462,9 @@ export default function App() {
               </div>
             </div>
             <div className="progress-grid">
-              <ProgressBar label="All project" meta={`${overallProgress.done}/${overallProgress.total} tasks complete`} percent={overallProgress.percent} tone="overall" />
+              <ProgressBar label={t.progressAllProject} meta={t.progressTasksComplete.replace('{count}', overallProgress.done).replace('{total}', overallProgress.total)} percent={overallProgress.percent} tone="overall" />
               {appProgress.length > 1 && appProgress.map((app) => (
-                <ProgressBar key={app.name} label={app.name} meta={`${app.done}/${app.total} tasks complete`} percent={app.percent} tone="app" />
+                <ProgressBar key={app.name} label={app.name} meta={t.progressTasksComplete.replace('{count}', app.done).replace('{total}', app.total)} percent={app.percent} tone="app" />
               ))}
             </div>
           </section>
@@ -529,7 +529,7 @@ export default function App() {
 function ProgressBar({ label, meta, percent, tone = 'app' }) {
   const safePercent = Math.max(0, Math.min(100, percent));
   return (
-    <article className={progress-card progress-card--}>
+    <article className={`progress-card progress-card--${tone}`}>
       <div className="progress-card-top">
         <div>
           <p className="progress-label">{label}</p>
