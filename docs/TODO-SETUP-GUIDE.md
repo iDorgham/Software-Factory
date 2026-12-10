@@ -74,7 +74,7 @@ File: [.github/workflows/factory-decision.yml](../.github/workflows/factory-deci
 
 ### 2.1 `workflows` trigger (pending SF-011)
 - **Current:** none. The installed `factory-decision.yml` supports only `workflow_dispatch` (manual, input `pr`) and has no `workflow_run` trigger.
-- **Why:** automatic triggers stay off until SF-011 provides the decision App credentials. When they are added, the trigger must name the kit job's check exactly as `Kit check` (`.github/workflows/kit-check.yml`).
+- **Why:** automatic triggers stay off until SF-011 provides the decision App credentials. When they are added, `workflow_run.workflows` must match the top-level `name:` of `.github/workflows/kit-check.yml` (currently `Kit check`). That field is the workflow name, not the job's check-run name, so renaming either one later needs the other kept in step.
 
 ### 2.2 Setup actions (not YAML placeholders)
 The workflow still needs repo-level setup values (names must match the workflow exactly):
