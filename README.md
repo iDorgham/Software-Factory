@@ -197,6 +197,8 @@ The kit check and the dashboard build run on every pull request. You can run the
 ```bash
 node scripts/check-kit.mjs                                   # links, anchors and skills
 node --test docs/automation/action/decision-core.test.mjs    # decision check rules
+npm --prefix apps/dashboard ci                               # dashboard dependencies (once)
+npm --prefix apps/dashboard run build                        # dashboard build
 ```
 
 The App setup suite is not run in CI. It runs locally, offline:

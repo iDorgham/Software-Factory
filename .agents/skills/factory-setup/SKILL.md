@@ -82,7 +82,7 @@ Order matters. Run status first, every time. Steps 3 to 5 are blocked until the 
    .\.agents\skills\factory-bot-auth\scripts\Find-FactoryAppIds.ps1 -ImportKeyFrom <path to downloaded .pem> -Role <role> -KeyLocation <Repo|User>
    ```
 
-   For the decision App, upload the imported key afterwards with `Set-FactoryDecisionSecrets.ps1 -WhatIf` and then without it, and only then delete the local copy. Then record the App, which also confirms the install on the repository:
+   For the decision App, upload the imported key afterwards with `.\.agents\skills\factory-bot-auth\scripts\Set-FactoryDecisionSecrets.ps1 -WhatIf` and then without it, and only then delete the local copy. Then record the App, which also confirms the install on the repository:
 
    ```powershell
    .\.agents\skills\factory-bot-auth\scripts\Find-FactoryAppIds.ps1 -RecordApp -Role <role> -Owner <owner> -AppId <App ID> -AppSlug <slug> -Repo <repo>
@@ -96,14 +96,14 @@ Order matters. Run status first, every time. Steps 3 to 5 are blocked until the 
    ```
 
    The reviewer's scopes are the owner's decision: `pull_requests: write`, with read and write as above. Ask the owner before using any other scope.
-5. **Decision secrets.** If the status shows the client ID and key already set in `factory-decision`, leave them. If not, run step 3 with `-Preset decision -KeyLocation Actions`. For an existing App whose key the user already holds, use `Set-FactoryDecisionSecrets.ps1` with `-WhatIf` first, then without it.
+5. **Decision secrets.** If the status shows the client ID and key already set in `factory-decision`, leave them. If not, run step 3 with `-Preset decision -KeyLocation Actions`. For an existing App whose key the user already holds, use `.\.agents\skills\factory-bot-auth\scripts\Set-FactoryDecisionSecrets.ps1` with `-WhatIf` first, then without it.
 6. **Policy identities.** Compare the App names the status shows with `identities` in `.factory/policy.yaml`. If they differ, do not edit `main`. Create a branch, make the change, and open a PR for the owner to merge. The file is an escalation path, so it always needs the owner. The policy's `mode` stays `report-only` until the owner authorizes publish mode.
 7. **Workflow and Actions.** The decision workflow needs its `factory-decision` environment (created in step 5), and Actions must allow it. If the workflow does not start on a pull request, the owner allows it in the [Actions settings](https://github.com/<owner>/<repo>/settings/actions). Do not change workflow files on `main` to work around it.
 8. **Verify.** Run, and report each result:
    - `.\.agents\skills\factory-bot-auth\scripts\Test-FactoryBotAuth.ps1` (offline)
    - `node scripts/check-kit.mjs`
    - `node --test docs/automation/action/decision-core.test.mjs`
-   - `Get-FactorySetupStatus.ps1` once more, to show the final state
+   - `.\.agents\skills\factory-bot-auth\scripts\Get-FactorySetupStatus.ps1` once more, to show the final state
 9. **Hand off.** Give the status table, the commands run with their results, the owner's open decisions, and the remaining manual steps (for example, the Actions setting). Hand the remaining gate fields to [factory-onboard](../factory-onboard/SKILL.md).
 
 ## Outputs

@@ -76,6 +76,8 @@ if (-not $Json) {
 # Policy
 $requiredPolicyKeys = @('developer', 'reviewer', 'decision_publisher', 'mode')
 $missingPolicyKeys = @($requiredPolicyKeys | Where-Object { -not $policy[$_] })
+# The mode must be one the policy template allows. Any other value is an invalid policy, not a done one.
+if ($policy['mode'] -and $policy['mode'] -notin @('report-only', 'publish')) { $missingPolicyKeys += 'mode (report-only or publish)' }
 if ($policy.Count -eq 0) {
     Add-Line 'Policy file (.factory/policy.yaml)' 'missing' 'Create it from the template through an owner PR' "https://github.com/$Repo/blob/main/docs/automation/factory.policy.yaml"
 } elseif ($missingPolicyKeys.Count -gt 0) {
@@ -111,7 +113,7 @@ foreach ($role in $roles.Keys) {
         $meta = Get-Content -LiteralPath $metaFile -Raw | ConvertFrom-Json
         # A copied or stale record must not count as done for this policy and repository.
         # The record stores the repository name without the owner.
-        $recordMatches = ([string]$meta.slug -ceq [string]$slug) -and ([string]$meta.installed_repo -ieq $Repo.Split('/')[-1])
+        $recordMatches = ([string]$meta.slug -ceq [string]$slug) -and ([string]$meta.owner -ieq $Repo.Split('/')[0]) -and ([string]$meta.installed_repo -ieq $Repo.Split('/')[-1])
         if ($meta.installation_id -and $recordMatches) {
             Add-Line "$role App ($slug)" "created, App ID $($meta.app_id), installed on $($meta.installed_repo)" 'None'
         }

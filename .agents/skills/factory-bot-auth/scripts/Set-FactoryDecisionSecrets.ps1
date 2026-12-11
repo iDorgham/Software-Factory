@@ -57,7 +57,8 @@ if ($environmentStatus -ne 0 -and "$environmentJson" -notmatch 'HTTP 404' -and $
     exit 0
 }
 if ($environmentStatus -eq 0) {
-    $environment = $environmentJson | ConvertFrom-Json
+    # gh returns the JSON as several lines. Join them before parsing, or the parse fails on valid environments.
+    $environment = (@($environmentJson) -join "`n") | ConvertFrom-Json
     $policy = $environment.deployment_branch_policy
     $branchPolicies = gh api "repos/$Repo/environments/$Environment/deployment-branch-policies" -q '.branch_policies[].name' 2>$null
     $onlyDefault = $null -ne $policy -and [bool]$policy.custom_branch_policies -and (@($branchPolicies) -contains $defaultBranch) -and (@($branchPolicies).Count -eq 1)

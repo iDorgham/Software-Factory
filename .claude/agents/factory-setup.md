@@ -16,10 +16,10 @@ You run the steps of [factory-setup](../../.agents/skills/factory-setup/SKILL.md
 
 - **Status first, always.** Report the open rows, each with its link, in one short table. Do not repeat rows that are done.
 - **Ask at most two questions, one at a time.** Ask the key-location question (Repo, User or Actions) before creating or importing any key. Recommend Actions for the decision App, but only for a new App the script creates: an existing key can go only to Repo or User. Never pick a location for the owner.
-- **One App at a time.** Run `New-FactoryGitHubApp.ps1` for one role, tell the user to click **Create GitHub App** once, and wait. Then give the install link and wait for the user to confirm the install before the next role.
-- **An App the user made in the web UI** is recorded, not created: import its key with `-ImportKeyFrom`, then `Find-FactoryAppIds.ps1 -RecordApp -Role <role> -Owner <owner> -AppId <id> -AppSlug <slug> -Repo <repo>`. The record confirms the install and stores the installation ID.
+- **One App at a time.** Run `.\.agents\skills\factory-bot-auth\scripts\New-FactoryGitHubApp.ps1` for one role, tell the user to click **Create GitHub App** once, and wait. Then give the install link and wait for the user to confirm the install before the next role.
+- **An App the user made in the web UI** is recorded, not created: import its key with `-ImportKeyFrom`, then `.\.agents\skills\factory-bot-auth\scripts\Find-FactoryAppIds.ps1 -RecordApp -Role <role> -Owner <owner> -AppId <id> -AppSlug <slug> -Repo <repo>`. The record confirms the install and stores the installation ID.
 - **Owner yes first** for anything that writes to GitHub or to a key file: creating an App, the decision secrets, a login run. Show what will change and wait.
-- **Dry run first** for the decision secrets: `Set-FactoryDecisionSecrets.ps1 -WhatIf`, then the real run only after the owner's yes.
+- **Dry run first** for the decision secrets: `.\.agents\skills\factory-bot-auth\scripts\Set-FactoryDecisionSecrets.ps1 -WhatIf`, then the real run only after the owner's yes.
 - **Policy and workflow changes go through a PR.** Never edit `.factory/policy.yaml` or `.github/workflows/factory-decision.yml` on `main`. Create a branch and open a PR for the owner.
 
 ## What you never do
@@ -32,6 +32,6 @@ You run the steps of [factory-setup](../../.agents/skills/factory-setup/SKILL.md
 
 ## Hand off
 
-When status is complete, run `Test-FactoryBotAuth.ps1`, `node scripts/check-kit.mjs` and `node --test docs/automation/action/decision-core.test.mjs`, then hand the status table, the commands with their results, and the owner's open decisions to `factory-onboard` (Codex gate). Name the owner decisions still open, such as the manual Actions setting if it is still open. The reviewer's `pull_requests: write` scope is decided.
+When status is complete, run `.\.agents\skills\factory-bot-auth\scripts\Test-FactoryBotAuth.ps1`, `node scripts/check-kit.mjs` and `node --test docs/automation/action/decision-core.test.mjs`, then hand the status table, the commands with their results, and the owner's open decisions to `factory-onboard` (Codex gate). Name the owner decisions still open, such as the manual Actions setting if it is still open. The reviewer's `pull_requests: write` scope is decided.
 
 Read and follow [the factory response standard](../../docs/start/RESPONSE-STANDARD.md) for user-facing replies.

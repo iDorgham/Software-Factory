@@ -187,7 +187,7 @@ try {
     $childOut = Join-Path $createDir 'child-out.txt'
     $childErr = Join-Path $createDir 'child-err.txt'
     # Start-Process does not quote array items, and this path contains spaces, so the script path is quoted here.
-    $childArgs = "-NoProfile -File `"$createScript`" -Preset reviewer -Owner iDorgham -KeyLocation Repo -Port $port -NoBrowser -TimeoutSeconds 90"
+    $childArgs = "-NoProfile -File `"$createScript`" -Preset reviewer -Owner iDorgham -AccountType User -KeyLocation Repo -Port $port -NoBrowser -TimeoutSeconds 90"
     $proc = Start-Process pwsh -ArgumentList $childArgs -WorkingDirectory $createDir -PassThru -WindowStyle Hidden -RedirectStandardOutput $childOut -RedirectStandardError $childErr
     $page = $null
     for ($i = 0; $i -lt 60 -and -not $page; $i++) {
@@ -250,7 +250,7 @@ try {
     New-Item -ItemType Directory -Path (Join-Path $installDir '.factory') -Force | Out-Null
     Copy-Item -LiteralPath (Join-Path $statusDir '.factory\policy.yaml') -Destination (Join-Path $installDir '.factory\policy.yaml')
     New-Item -ItemType Directory -Path (Join-Path $installDir '.secrets\reviewer') -Force | Out-Null
-    Set-Content -LiteralPath (Join-Path $installDir '.secrets\reviewer\reviewer-app.json') -Value '{"role":"reviewer","app_id":"42","slug":"factory-reviewer-idorgham","installation_id":"77","installed_repo":"example-repo"}'
+    Set-Content -LiteralPath (Join-Path $installDir '.secrets\reviewer\reviewer-app.json') -Value '{"role":"reviewer","owner":"example","app_id":"42","slug":"factory-reviewer-idorgham","installation_id":"77","installed_repo":"example-repo"}'
     $installStatus = Invoke-Child (Join-Path $scripts 'Get-FactorySetupStatus.ps1') @('-Repo', 'example/example-repo', '-Json') $installDir
     Assert-Check ($installStatus.Output -match 'installed on example-repo') 'status reads an installed App from its record (offline)'
 

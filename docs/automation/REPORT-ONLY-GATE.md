@@ -11,7 +11,7 @@ Every step names the file or workflow it touches. "Target repository" means the 
 | Review procedure ([factory-review](../../.agents/skills/factory-review/SKILL.md), [evidence template](PR-EVIDENCE-TEMPLATE.md)) | Documented |
 | Decision check ([action/](action/README.md)) | Written with offline rule tests. Installed in this repository in report-only mode; a manual run published `factory/decision` on 11 December 2026. Automatic runs are blocked by GitHub's default `pull_request_target` policy ([plan, Task 1](../design/BACKGROUND-LOOP-PLAN.md#task-1-make-decision-check-automatic)). |
 | Owner commands (`/factory approve`, `/factory reject`) | Implemented in the decision check. Not observed. |
-| Separate reviewer and owner identities | Developer and reviewer GitHub Apps are created and installed on the pilot repository, and the decision App is set up ([SF-011](../pilot/tasks/SF-011-identities.md), [GitHub Apps guide](../guide/09-github-apps.md)). The reviewer login on the factory computer has not been run yet. Needed before the first review, report-only included, and before publish mode. |
+| Separate reviewer and owner identities | Developer and reviewer GitHub Apps are created and installed on the pilot repository, and the decision App is set up ([SF-011](../pilot/tasks/SF-011-identities.md), [GitHub Apps guide](../guide/09-github-apps.md)). The reviewer login on the factory computer has not been run yet. Needed before the first review, report-only included, because `factory-review` posts the evidence only with the reviewer token. Publish mode adds identity requirements, which the owner confirms before switching the mode. |
 
 ## 1. One-time setup in the target repository
 
