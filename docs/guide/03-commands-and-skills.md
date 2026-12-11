@@ -56,6 +56,7 @@ The command loads these. Each lives in `.agents/skills/<name>/SKILL.md`.
 | Claude `factory-planner` | Meeting, discovery, issue triage and planning |
 | Claude `factory-developer` | Builds on the assigned branch |
 | Claude `factory-verify` | Runs tests and checks each acceptance criterion |
+| Claude `factory-setup` | Runs `/factory setup` (status, apps, login, decision, verify) with the bot-auth helpers |
 | Codex `factory_coordinator` | Publishing, handoffs and release |
 | Codex `factory_reviewer` | The only official reviewer; read-only |
 | Codex `factory_reconciler` | Read-only record diagnosis |

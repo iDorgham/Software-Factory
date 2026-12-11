@@ -11,6 +11,23 @@ Fill in the brackets. Claude and Codex threads should use the same repository an
 Repo: [path/URL]. Owner: [GitHub login]. Linear: [team/project]. Mode: report-only.
 ```
 
+To see what is still missing, without changing anything:
+
+```text
+/factory setup status
+Repo: [owner/name]. Show the open rows with their links.
+```
+
+To create the GitHub Apps one at a time (one click each), or to record an App you already made in GitHub:
+
+```text
+/factory setup apps
+Repo: [owner/name]. Owner: [GitHub login]. Apps: reviewer, developer (decision is set up in the decision step).
+Ask me the key location for each App before you create or import anything.
+```
+
+When every row is done, check the setup with `/factory setup verify`.
+
 ### 2) Plan (Claude)
 
 ```text

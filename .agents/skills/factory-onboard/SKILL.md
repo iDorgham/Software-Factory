@@ -20,7 +20,17 @@ Before the first task in a repository: when SF-001 starts, when a new repository
 1. Read the repository's instructions, branch rules, required checks and their apps, code owners, release workflows and current CI failures. Record facts with links. Mark anything the connector cannot read as unverified, never as absent.
 2. Run a read-only connectivity check from both the Claude and the Codex thread: each reads the repository and the Linear project. Record the result per thread.
 3. Draft `.factory/policy.yaml` from [the template](../../../docs/automation/factory.policy.yaml) with `mode: report-only`. Leave a field blank and list it when only the owner can decide it. Hand the draft to the owner as a PR; it is an escalation path.
-4. List the decision App, environment, variable and secret the owner must create, from [the gate guide](../../../docs/automation/REPORT-ONLY-GATE.md#1-one-time-setup-in-the-target-repository).
+4. Run the read-only status check with `-Json`: `.\.agents\skills\factory-bot-auth\scripts\Get-FactorySetupStatus.ps1 -Repo <owner>/<repo> -Json`. Each row has `item`, `state`, `done`, `next` and `link`. Map the rows to the gate fields:
+
+   | Gate field | Status rows it comes from |
+   | --- | --- |
+   | Decision App and its key location | `decision App (...)`, `Decision private key (secret)` |
+   | Decision environment and client ID | `Actions environment factory-decision`, `Decision client ID (variable)` |
+   | Policy identities and mode | `Policy file`, `reviewer App`, `decision App`, `developer App` |
+   | Reviewer identity (needed before any review) | `reviewer App`, `reviewer key`, `reviewer login script` |
+   | Actions allowed for the decision workflow | `Actions enabled` |
+
+   Every row with `done: false` is an owner step, and its `link` opens the page. Do the setup itself with [factory-setup](../factory-setup/SKILL.md), which creates the Apps with one click and stores their keys, or ask the owner to run `/factory setup`. The gate can pass with the reviewer identity still open only if the pilot has no review yet, and the gate says so in its evidence. The one-time setup guide is [the gate guide](../../../docs/automation/REPORT-ONLY-GATE.md#1-one-time-setup-in-the-target-repository).
 5. Fill the [Pilot Ready gate](../../../docs/pilot/ACCEPTANCE-MATRIX.md#pilot-ready-gate) with each field's value, state (documented, configured or observed) and evidence link.
 
 ## Outputs

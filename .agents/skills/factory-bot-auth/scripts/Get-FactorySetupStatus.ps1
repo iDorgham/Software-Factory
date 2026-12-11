@@ -1,0 +1,155 @@
+# Requires PowerShell 7.2+. Optional: an authenticated GitHub CLI (gh) for the Actions checks.
+# Read-only status for the factory's GitHub Apps and decision workflow. It reads file names and
+# GitHub settings, never key contents, and changes nothing.
+#
+#   .\.agents\skills\factory-bot-auth\scripts\Get-FactorySetupStatus.ps1
+#   .\.agents\skills\factory-bot-auth\scripts\Get-FactorySetupStatus.ps1 -Repo iDorgham/Software-Factory
+#   .\.agents\skills\factory-bot-auth\scripts\Get-FactorySetupStatus.ps1 -Repo iDorgham/Software-Factory -Json
+#
+# Each line says what is done, what is missing, and the exact page to open for it.
+# -Json prints one object per row instead: item, state, done (true/false), next, link.
+# Other skills (factory-onboard, factory-review, factory-setup) read that output.
+[CmdletBinding()]
+param([string]$Repo, [switch]$Json)
+
+$ErrorActionPreference = 'Stop'
+
+if (-not $Repo) {
+    $remote = git config --get remote.origin.url 2>$null
+    if ($remote -match 'github\.com[:/]([^/]+/[^/.]+)') { $Repo = $Matches[1] }
+}
+if (-not $Repo) { throw 'Give -Repo owner/name (no GitHub remote was found).' }
+
+# Identities and mode from the policy. Values may be quoted and may end in [bot].
+$policy = @{}
+$policyFile = Join-Path '.factory' 'policy.yaml'
+if (Test-Path -LiteralPath $policyFile -PathType Leaf) {
+    $policyText = Get-Content -LiteralPath $policyFile -Raw
+    foreach ($m in [regex]::Matches($policyText, '(?m)^\s*(developer|reviewer|decision_publisher|mode):\s*("[^"]*"|''[^'']*''|[^\s#]+)')) {
+        $policy[$m.Groups[1].Value] = $m.Groups[2].Value.Trim('"', "'") -replace '\[bot\]$', ''
+    }
+}
+
+$keyRoot = if ($env:FACTORY_BOT_KEY_ROOT) { $env:FACTORY_BOT_KEY_ROOT } else { Join-Path $env:USERPROFILE '.factory\bot-keys' }
+$lines = [System.Collections.Generic.List[string]]::new()
+$rows = [System.Collections.Generic.List[object]]::new()
+function Add-Line([string]$Item, [string]$State, [string]$Next, [string]$Link = '') {
+    $rows.Add([pscustomobject]@{
+        item  = $Item
+        state = $State
+        done  = ($Next -eq 'None')
+        next  = $(if ($Next -eq 'None') { '' } else { $Next })
+        link  = $Link
+    })
+    $tail = if ($Link) { " -> $Link" } else { '' }
+    if ($Next -eq 'None') { $lines.Add(("{0,-36} {1}" -f $Item, $State)); return }
+    $lines.Add(("{0,-36} {1}`n{2,-36}   next: {3}{4}" -f $Item, $State, '', $Next, $tail))
+}
+
+# GitHub-side state, read once. Without gh, these rows say so.
+$hasGh = [bool](Get-Command gh -ErrorAction SilentlyContinue)
+$envExists = $false; $clientSet = $false; $keySet = $false; $actionsEnabled = $null
+if ($hasGh) {
+    gh api "repos/$Repo/environments/factory-decision" --silent 2>$null
+    $envExists = $LASTEXITCODE -eq 0
+    if ($envExists) {
+        $varNames = @(gh variable list --env factory-decision --repo $Repo --json name --jq '.[].name' 2>$null)
+        $secretNames = @(gh secret list --env factory-decision --repo $Repo --json name --jq '.[].name' 2>$null)
+        $clientSet = $varNames -contains 'FACTORY_DECISION_APP_CLIENT_ID'
+        $keySet = $secretNames -contains 'FACTORY_DECISION_APP_PRIVATE_KEY'
+    }
+    $actionsEnabled = (gh api "repos/$Repo/actions/permissions" --jq '.enabled' 2>$null)
+}
+
+if (-not $Json) {
+    Write-Host "Factory setup status for $Repo"
+    Write-Host ''
+}
+
+# Policy
+if ($policy.Count -eq 0) {
+    Add-Line 'Policy file (.factory/policy.yaml)' 'missing' 'Create it from the template through an owner PR' "https://github.com/$Repo/blob/main/docs/automation/factory.policy.yaml"
+} else {
+    Add-Line 'Policy file' "found, mode $($policy['mode'])" 'None'
+}
+
+# Apps and keys, by role. The policy supplies each App's slug.
+$roles = [ordered]@{ reviewer = 'reviewer'; decision = 'decision_publisher'; developer = 'developer' }
+foreach ($role in $roles.Keys) {
+    $slug = $policy[$roles[$role]]
+    if (-not $slug) {
+        Add-Line "$role App" 'not named in policy' "Add the $role identity to .factory/policy.yaml through an owner PR" "https://github.com/$Repo/blob/main/.factory/policy.yaml"
+        continue
+    }
+
+    $folder = Join-Path '.secrets' $role
+    $metaFile = Join-Path $folder "$role-app.json"
+    $repoKey = Join-Path $folder "$role-auth-key.pem"
+    $userKey = Join-Path (Join-Path $keyRoot $role) "$role-auth-key.pem"
+    $loginScript = Join-Path $folder "$role-auth.ps1"
+
+    if ($role -eq 'decision') {
+        $appState = if ($clientSet -and $keySet) { 'created; client ID and key set in factory-decision' } elseif ($clientSet -or $keySet) { 'partly set in factory-decision' } else { 'not set in factory-decision' }
+        $appNext = if ($clientSet -and $keySet) { 'None' } else { 'New-FactoryGitHubApp -Preset decision -KeyLocation Actions (or Set-FactoryDecisionSecrets for an existing App)' }
+        Add-Line "decision App ($slug)" $appState $appNext "https://github.com/$Repo/settings/environments"
+        continue
+    }
+
+    $keyWhere = if (Test-Path -LiteralPath $repoKey -PathType Leaf) { 'Repo' } elseif (Test-Path -LiteralPath $userKey -PathType Leaf) { 'User' } else { '' }
+    if (Test-Path -LiteralPath $metaFile -PathType Leaf) {
+        $meta = Get-Content -LiteralPath $metaFile -Raw | ConvertFrom-Json
+        if ($meta.installation_id) {
+            Add-Line "$role App ($slug)" "created, App ID $($meta.app_id), installed on $($meta.installed_repo)" 'None'
+        }
+        else {
+            Add-Line "$role App ($slug)" "created, App ID $($meta.app_id); install not confirmed" "Install it on $Repo (only that repository), then Find-FactoryAppIds -RecordApp -Repo $($Repo.Split('/')[-1]) to confirm" "https://github.com/apps/$($meta.slug)/installations/new"
+        }
+    }
+    elseif ($keyWhere) {
+        Add-Line "$role App ($slug)" 'key present; the App is not recorded' "Find-FactoryAppIds -RecordApp -Role $role -Owner $($Repo.Split('/')[0]) -AppId <App ID from its settings> -AppSlug $slug -Repo $($Repo.Split('/')[-1])" "https://github.com/settings/apps/$slug"
+    }
+    else {
+        Add-Line "$role App ($slug)" 'not created' "New-FactoryGitHubApp -Preset $role -KeyLocation Repo or User" 'https://github.com/settings/apps/new'
+    }
+
+    if ($keyWhere) { Add-Line "$role key" "stored ($keyWhere)" 'None' }
+    else { Add-Line "$role key" 'missing' 'Create the App (the key is saved automatically), or import a downloaded key' }
+
+    if (Test-Path -LiteralPath $loginScript -PathType Leaf) {
+        $scripted = Get-Content -LiteralPath $loginScript -Raw
+        $scope = if ($scripted -match "PermissionsJson\s*=\s*'([^']*)'") { $Matches[1] } else { 'unknown' }
+        Add-Line "$role login script" "written; scopes $scope" 'None'
+    }
+    else {
+        Add-Line "$role login script" 'missing' 'Scaffold it once the App and key exist'
+    }
+}
+
+# Decision workflow
+if ($hasGh) {
+    Add-Line 'Actions environment factory-decision' $(if ($envExists) { 'exists' } else { 'missing' }) $(if ($envExists) { 'None' } else { 'Set-FactoryDecisionSecrets creates it' }) "https://github.com/$Repo/settings/environments"
+    Add-Line 'Decision client ID (variable)' $(if ($clientSet) { 'set' } else { 'missing' }) $(if ($clientSet) { 'None' } else { 'Set-FactoryDecisionSecrets' }) "https://github.com/$Repo/settings/environments"
+    Add-Line 'Decision private key (secret)' $(if ($keySet) { 'set' } else { 'missing' }) $(if ($keySet) { 'None' } else { 'New-FactoryGitHubApp -Preset decision -KeyLocation Actions' }) "https://github.com/$Repo/settings/environments"
+    $enabledText = if ($actionsEnabled -eq 'true') { 'yes' } else { "not confirmed ($actionsEnabled)" }
+    Add-Line 'Actions enabled' $enabledText 'If the decision workflow does not start, allow it in Actions settings' "https://github.com/$Repo/settings/actions"
+}
+else {
+    Add-Line 'GitHub CLI (gh)' 'not installed or not logged in' 'Install from https://cli.github.com and run gh auth login; GitHub-side checks are skipped' 'https://cli.github.com'
+}
+
+# Reviewer scope: the policy's accepted deviation must match the script the reviewer uses.
+$reviewerScript = Join-Path '.secrets\reviewer' 'reviewer-auth.ps1'
+if (Test-Path -LiteralPath $reviewerScript -PathType Leaf) {
+    $scopeText = Get-Content -LiteralPath $reviewerScript -Raw
+    $scope = if ($scopeText -match "PermissionsJson\s*=\s*'([^']*)'") { $Matches[1] } else { '' }
+    $writes = $scope -match '"pull_requests":"write"'
+    $note = if ($writes) { 'matches the policy (owner decision)' } else { 'the policy and the owner decision require pull_requests write; regenerate the login script' }
+    Add-Line 'Reviewer PR scope' $(if ($writes) { 'pull_requests write' } else { 'pull_requests read' }) "Owner confirms the scope ($note)" "https://github.com/$Repo/settings/rules"
+}
+
+if ($Json) {
+    # ConvertTo-Json turns a one-item list into an object, so wrap it in an array.
+    ConvertTo-Json -InputObject @($rows) -Depth 3
+} else {
+    $lines | ForEach-Object { Write-Host $_ }
+}

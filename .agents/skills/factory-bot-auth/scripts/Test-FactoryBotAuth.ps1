@@ -164,6 +164,107 @@ try {
     $noKey = Invoke-Child (Join-Path $repo '.secrets\scaftest\scaftest-auth.ps1') @()
     Assert-Check ($noKey.Output -match 'checking inputs') 'login stops before any GitHub call when the key is missing'
 
+    Write-Host '--- Scaffold reads saved App metadata and finds the installation from the key'
+    $metaRole = Join-Path $repo '.secrets\metaread'
+    New-Item -ItemType Directory -Path $metaRole -Force | Out-Null
+    Set-Content -LiteralPath (Join-Path $metaRole 'metaread-app.json') -Value '{"app_id":"4242","slug":"meta-app"}'
+    $noInstallNoKey = Invoke-Child $helper @('-Scaffold', '-Role', 'metaread', '-Owner', 'iDorgham', '-Repo', 'Software-Factory', '-KeyLocation', 'Repo')
+    Assert-Check ($noInstallNoKey.Code -ne 0 -and $noInstallNoKey.Output -match 'InstallationId') 'scaffold without an installation ID and without a key is refused'
+    $fromMeta = Invoke-Child $helper @('-Scaffold', '-Role', 'metaread', '-Owner', 'iDorgham', '-Repo', 'Software-Factory', '-InstallationId', '1212', '-KeyLocation', 'Repo')
+    $metaScript = Join-Path $metaRole 'metaread-auth.ps1'
+    Assert-Check ($fromMeta.Code -eq 0 -and (Get-Content -LiteralPath $metaScript -Raw) -match "AppId\s+= '4242'") 'App ID comes from the saved metadata'
+    Assert-Check ($fromMeta.Code -eq 0 -and (Get-Content -LiteralPath $metaScript -Raw) -match "AppSlug\s+= 'meta-app'") 'App slug comes from the saved metadata'
+
+    Write-Host '--- One-click App creation: local listener only (no real code is exchanged)'
+    $port = 8799
+    $createScript = Join-Path $scripts 'New-FactoryGitHubApp.ps1'
+    $createDir = Join-Path $work 'create'
+    New-Item -ItemType Directory -Path $createDir -Force | Out-Null
+    $childOut = Join-Path $createDir 'child-out.txt'
+    $childErr = Join-Path $createDir 'child-err.txt'
+    # Start-Process does not quote array items, and this path contains spaces, so the script path is quoted here.
+    $childArgs = "-NoProfile -File `"$createScript`" -Preset reviewer -Owner iDorgham -KeyLocation Repo -Port $port -NoBrowser -TimeoutSeconds 90"
+    $proc = Start-Process pwsh -ArgumentList $childArgs -WorkingDirectory $createDir -PassThru -WindowStyle Hidden -RedirectStandardOutput $childOut -RedirectStandardError $childErr
+    $page = $null
+    for ($i = 0; $i -lt 60 -and -not $page; $i++) {
+        try { $page = (Invoke-WebRequest -UseBasicParsing -TimeoutSec 5 "http://localhost:$port/start").Content }
+        catch { Start-Sleep -Milliseconds 250 }
+    }
+    Assert-Check ($null -ne $page -and $page -match 'name="manifest"') 'start page serves the manifest form'
+    if ($null -eq $page) {
+        # Show why the listener did not answer, without printing anything secret.
+        Write-Host ('  child exited: ' + $proc.HasExited + ' code: ' + $proc.ExitCode)
+        foreach ($log in @($childErr, $childOut)) {
+            $text = if (Test-Path -LiteralPath $log) { [string](Get-Content -LiteralPath $log -Raw) } else { '' }
+            $text = ($text -replace '\s+', ' ').Trim()
+            if ($text) { Write-Host ('  ' + (Split-Path -Leaf $log) + ': ' + $text.Substring(0, [Math]::Min(300, $text.Length))) }
+        }
+    }
+    if ($page) {
+        Assert-Check ($page -match 'issues' -and $page -match 'pull_requests') 'manifest requests the reviewer permissions'
+        Assert-Check ($page -match 'https://github\.com/settings/apps/new\?state=') 'form posts to GitHub for a personal account'
+        $state = [regex]::Match($page, 'state=([a-f0-9]{32})').Groups[1].Value
+
+        # A caller on the network with a forged Host header must not get the page.
+        $lanAddress = try { (Get-NetIPAddress -AddressFamily IPv4 -ErrorAction Stop | Where-Object { $_.IPAddress -notmatch '^(127\.|169\.254\.)' } | Select-Object -First 1).IPAddress } catch { $null }
+        if ($lanAddress -and (Get-Command curl.exe -ErrorAction SilentlyContinue)) {
+            $lanCode = & curl.exe -s -o NUL -w '%{http_code}' --max-time 5 -H "Host: localhost:$port" "http://${lanAddress}:$port/start"
+            Assert-Check ($lanCode -ne '200') 'a request from another address with a forged Host header gets no page'
+        }
+        else { Write-Host 'SKIP  no network address to test a request from another machine' }
+
+        try { Invoke-WebRequest -UseBasicParsing -TimeoutSec 5 "http://localhost:$port/callback?code=abc123&state=WRONG" | Out-Null; $wrongState = 'accepted' }
+        catch { $wrongState = 'refused' }
+        Assert-Check ($wrongState -eq 'refused') 'a callback with the wrong state is refused'
+        try { Invoke-WebRequest -UseBasicParsing -TimeoutSec 45 "http://localhost:$port/callback?code=fakecode123&state=$state" | Out-Null } catch { }
+    }
+    if (-not $proc.WaitForExit(60000)) { Stop-Process -Id $proc.Id -Force }
+    Assert-Check ($proc.ExitCode -ne 0) 'a code GitHub does not accept ends the run with an error'
+    Assert-Check (-not (Test-Path -LiteralPath (Join-Path $createDir '.secrets\reviewer\reviewer-auth-key.pem'))) 'no key is written when the conversion fails'
+    Assert-Check (-not (Test-Path -LiteralPath (Join-Path $createDir '.secrets\reviewer\reviewer-app.json'))) 'no metadata is written when the conversion fails'
+
+    Write-Host '--- Decision secrets: a dry run changes nothing'
+    $dryKey = Join-Path $work 'dry.pem'
+    New-TestKey $dryKey
+    $dry = & pwsh -NoProfile -File (Join-Path $scripts 'Set-FactoryDecisionSecrets.ps1') -Repo 'example/no-such-repo' -ClientId 'Iv1dryrun' -KeyPath $dryKey -WhatIf 2>&1 | Out-String
+    Assert-Check ($dry -match 'What if') 'dry run describes the changes it would make'
+    $badKey = Invoke-Child (Join-Path $scripts 'Set-FactoryDecisionSecrets.ps1') @('-Repo', 'example/x', '-ClientId', 'Iv1', '-KeyPath', (Join-Path $work 'missing.pem'), '-WhatIf')
+    Assert-Check ($badKey.Code -ne 0) 'a missing key file is refused before any GitHub call'
+
+    Write-Host '--- Status: runs read-only and names the missing pieces'
+    $statusDir = Join-Path $work 'status'
+    New-Item -ItemType Directory -Path (Join-Path $statusDir '.factory') -Force | Out-Null
+    Set-Content -LiteralPath (Join-Path $statusDir '.factory\policy.yaml') -Value @('mode: report-only', 'identities:', '  reviewer: "factory-reviewer-idorgham[bot]"', '  decision_publisher: "factory-decision-idorgham"')
+    $status = Invoke-Child (Join-Path $scripts 'Get-FactorySetupStatus.ps1') @('-Repo', 'example/no-such-repo') $statusDir
+    Assert-Check ($status.Output -match 'reviewer App \(factory-reviewer-idorgham\)') 'status names the reviewer App from the policy'
+    Assert-Check ($status.Output -match 'decision App \(factory-decision-idorgham\)') 'status names the decision App from the policy'
+    Assert-Check ($status.Output -notmatch 'BEGIN') 'status prints no key material'
+
+    # The status reads the installation from a recorded App, offline.
+    # Its own folder, so the other status checks keep their own state. The policy names the reviewer.
+    $installDir = Join-Path $work 'install'
+    New-Item -ItemType Directory -Path (Join-Path $installDir '.factory') -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $statusDir '.factory\policy.yaml') -Destination (Join-Path $installDir '.factory\policy.yaml')
+    New-Item -ItemType Directory -Path (Join-Path $installDir '.secrets\reviewer') -Force | Out-Null
+    Set-Content -LiteralPath (Join-Path $installDir '.secrets\reviewer\reviewer-app.json') -Value '{"role":"reviewer","app_id":"42","slug":"factory-reviewer-idorgham","installation_id":"77","installed_repo":"example-repo"}'
+    $installStatus = Invoke-Child (Join-Path $scripts 'Get-FactorySetupStatus.ps1') @('-Repo', 'example/example-repo', '-Json') $installDir
+    Assert-Check ($installStatus.Output -match 'installed on example-repo') 'status reads an installed App from its record (offline)'
+
+    # -RecordApp refuses without a stored key, and writes nothing.
+    $record = Invoke-Child (Join-Path $scripts 'Find-FactoryAppIds.ps1') @('-RecordApp', '-Role', 'nokey', '-Owner', 'example', '-AppId', '1', '-AppSlug', 'example-bot') $statusDir
+    Assert-Check ($record.Output -match 'No key is stored') 'record refuses when no key is stored'
+    Assert-Check (-not (Test-Path -LiteralPath (Join-Path $statusDir '.secrets\nokey\nokey-app.json'))) 'record writes no metadata without a key'
+
+    # The -Json contract: onboarding, review and setup read these fields.
+    $statusJson = Invoke-Child (Join-Path $scripts 'Get-FactorySetupStatus.ps1') @('-Repo', 'example/no-such-repo', '-Json') $statusDir
+    $parsed = $null
+    try { $parsed = @($statusJson.Output | Out-String | ConvertFrom-Json) } catch { $parsed = $null }
+    Assert-Check ($null -ne $parsed -and $parsed.Count -gt 0) 'status -Json parses to a list of rows'
+    $fieldsOk = $parsed -and (@($parsed | Where-Object { $null -eq $_.item -or $null -eq $_.state -or $_.done -isnot [bool] }).Count -eq 0)
+    Assert-Check $fieldsOk 'every -Json row has item, state and a boolean done'
+    Assert-Check ($statusJson.Output -notmatch 'Factory setup status for') 'status -Json prints no text header'
+    Assert-Check (@($parsed | Where-Object { $_.item -like 'reviewer App*' -and $_.done -eq $false }).Count -eq 1) 'status -Json marks the missing reviewer App as not done'
+
     if ($IncludeNetwork) {
         Write-Host '--- Network: a throwaway key reaches GitHub and fails at the App identity step'
         $netRole = Join-Path $repo '.secrets\nettest'

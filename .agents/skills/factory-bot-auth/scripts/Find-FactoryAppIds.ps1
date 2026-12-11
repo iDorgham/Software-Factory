@@ -36,7 +36,10 @@ param(
     [ValidateSet('Repo', 'User')][string]$KeyLocation,
     # Least privilege by default. Give the reviewer issues write, because posting a comment needs it.
     [string]$PermissionsJson = '{"contents":"read","checks":"read","pull_requests":"read"}',
-    [switch]$Scaffold
+    [switch]$Scaffold,
+    # Record an App that was created in the GitHub web UI (not by New-FactoryGitHubApp), so setup
+    # and onboarding can read its IDs. Needs its key already stored for the role.
+    [switch]$RecordApp
 )
 
 $ErrorActionPreference = 'Stop'
@@ -182,7 +185,7 @@ if ($AppId -and $KeyPath -and -not $Scaffold) {
     Write-FactoryInstallations $result $Repo
 }
 elseif ($AppId -or $KeyPath) {
-    if (-not $Scaffold) { Write-Host 'To verify a key, give both -AppId and -KeyPath.' }
+    if (-not $Scaffold -and -not $RecordApp) { Write-Host 'To verify a key, give both -AppId and -KeyPath.' }
 }
 
 # 4. Move a downloaded key. Every check happens before the move.
@@ -208,15 +211,77 @@ if ($ImportKeyFrom) {
     if ($KeyLocation -eq 'Repo') { Write-Host ('Check it is ignored: git check-ignore -v ' + $destination) }
 }
 
+# 4b. Record an existing App's IDs. The key must already be stored for this role, and it must belong to this App ID.
+if ($RecordApp) {
+    if (-not $Role -or $Role -notmatch $roleRegex) { throw 'Give -Role in lowercase letters, digits and hyphens.' }
+    if (-not $Owner -or $Owner -notmatch $ownerRegex) { throw 'Give -Owner (a GitHub login).' }
+    if (-not $AppId -or $AppId -notmatch '^\d+$') { throw 'Give -AppId (digits, from the App settings page, About section).' }
+    if (-not $AppSlug -or $AppSlug -notmatch $slugRegex) { throw 'Give -AppSlug (lowercase slug, without [bot]).' }
+
+    $keyHere = @(
+        (Join-Path (Join-Path '.secrets' $Role) "$Role-auth-key.pem"),
+        (Join-Path (Join-Path $keyRoot $Role) "$Role-auth-key.pem")
+    ) | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+    if (-not $keyHere) { throw "No key is stored for role '$Role'. Import the downloaded key first (-ImportKeyFrom). Nothing was recorded." }
+
+    $check = Invoke-FactoryKeyCheck $AppId $keyHere $AppSlug $Owner ''
+    if (-not $check.Ok) { throw "Key check failed: $($check.Reason). The key may belong to another App. Nothing was recorded." }
+
+    $metaFile = Join-Path (Join-Path '.secrets' $Role) "$Role-app.json"
+    $clientId = $null
+    if (Test-Path -LiteralPath $metaFile -PathType Leaf) {
+        $existing = Get-Content -LiteralPath $metaFile -Raw | ConvertFrom-Json
+        if ([string]$existing.app_id -ne $AppId) { throw "$metaFile already records App $($existing.app_id). Move it aside first. Nothing was overwritten." }
+        $clientId = $existing.client_id   # keep the client ID that New-FactoryGitHubApp recorded
+    }
+
+    # With -Repo, confirm the App is installed on that repository and keep the installation ID.
+    $installationId = $null
+    if ($Repo) {
+        if ($Repo -notmatch '^[A-Za-z0-9._-]+$') { throw '-Repo must be the repository name, without the owner.' }
+        $install = Invoke-FactoryKeyCheck $AppId $keyHere $AppSlug $Owner $Repo
+        if ($install.Ok -and $install.Installations) {
+            $installationId = [string]@($install.Installations)[0].id
+            Write-Host "Installed on $Owner/$Repo (installation $installationId)."
+        }
+        else {
+            Write-Host "Not installed on $Owner/$Repo yet. Install it (only that repository), then run -RecordApp -Repo again."
+        }
+    }
+
+    New-Item -ItemType Directory -Path (Split-Path $metaFile) -Force | Out-Null
+    [ordered]@{
+        role                   = $Role
+        preset                 = $Role
+        owner                  = $Owner
+        slug                   = $AppSlug
+        app_id                 = $AppId
+        client_id              = $clientId
+        installation_id        = $installationId
+        installed_repo         = $(if ($installationId) { $Repo } else { $null })
+        source                 = 'recorded from the GitHub settings page'
+        recorded_utc           = [DateTime]::UtcNow.ToString('o')
+    } | ConvertTo-Json | Set-Content -LiteralPath $metaFile -Encoding UTF8
+    Write-Host "Recorded App $AppSlug (ID $AppId) for role '$Role' in $metaFile. No secret was written."
+    if (-not $installationId) { Write-Host 'Next: install the App on the repository, then run -RecordApp again with -Repo to confirm.' }
+}
+
 # 5. Write a filled login script from the template.
 if ($Scaffold) {
+    # Fill what an earlier step already saved (New-FactoryGitHubApp writes this file), so the user types less.
+    $savedApp = Join-Path (Join-Path '.secrets' $Role) "$Role-app.json"
+    if ($Role -and (Test-Path -LiteralPath $savedApp -PathType Leaf)) {
+        $saved = Get-Content -LiteralPath $savedApp -Raw | ConvertFrom-Json
+        if (-not $AppId) { $AppId = [string]$saved.app_id }
+        if (-not $AppSlug) { $AppSlug = [string]$saved.slug }
+    }
+
     $problems = @()
     if (-not $Role -or $Role -notmatch $roleRegex) { $problems += '-Role (lowercase letters, digits, hyphens)' }
     if (-not $Owner -or $Owner -notmatch $ownerRegex) { $problems += '-Owner (a GitHub login)' }
     if (-not $Repo -or $Repo -notmatch '^[A-Za-z0-9._-]+$') { $problems += '-Repo (repository name, without owner)' }
     if (-not $AppSlug -or $AppSlug -notmatch $slugRegex) { $problems += '-AppSlug (lowercase slug, without [bot])' }
-    if (-not $AppId -or $AppId -notmatch '^\d+$') { $problems += '-AppId (digits)' }
-    if (-not $InstallationId -or $InstallationId -notmatch '^\d+$') { $problems += '-InstallationId (digits)' }
+    if (-not $AppId -or $AppId -notmatch '^\d+$') { $problems += '-AppId (digits, or create the App first)' }
 
     # Only the four permission names the policy allows, each read or write.
     $permissions = $null
@@ -244,12 +309,22 @@ if ($Scaffold) {
         $check = Invoke-FactoryKeyCheck $AppId $keyFile $AppSlug $Owner $Repo
         if (-not $check.Ok) { throw "Key check failed before writing: $($check.Reason). Nothing was written." }
         if ([string]$check.AppId -ne $AppId) { throw 'The key belongs to a different App ID. Nothing was written.' }
-        $match = @($check.Installations | Where-Object { [string]$_.id -eq $InstallationId })
-        if ($match.Count -eq 0) { throw 'The installation ID does not match this key and repository. Nothing was written.' }
+        $installs = @($check.Installations | Where-Object { $_.account.login -ieq $Owner })
+        if (-not $InstallationId) {
+            # The key reads the installation for us, so the user does not copy an ID.
+            if ($installs.Count -ne 1) { throw 'Could not pick one installation for this owner. Give -InstallationId. Nothing was written.' }
+            $InstallationId = [string]$installs[0].id
+        }
+        if (@($installs | Where-Object { [string]$_.id -eq $InstallationId }).Count -eq 0) {
+            throw 'The installation ID does not match this key and owner. Nothing was written.'
+        }
         Write-Host 'Key checked: App and installation match.'
     }
     else {
         Write-Host "No key at $keyFile yet. The script is written anyway; import the key next."
+    }
+    if (-not $InstallationId -or $InstallationId -notmatch '^\d+$') {
+        throw 'Give -InstallationId, or import the key first so the installation can be found. Nothing was written.'
     }
 
     # Policy check: is this App a known identity in the target repository's policy?

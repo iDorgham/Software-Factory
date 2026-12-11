@@ -35,6 +35,7 @@ Review has one owner: the factory-review skill, run only by the `factory_reviewe
 | Claude Code | [factory-planner](../../.claude/agents/factory-planner.md) | Meeting, discovery, issue triage, plan and task files |
 | Claude Code | [factory-developer](../../.claude/agents/factory-developer.md) | Implement a ready task and return verification evidence |
 | Claude Code | [factory-verify](../../.claude/agents/factory-verify.md) | Run tests and check each acceptance criterion |
+| Claude Code | [factory-setup](../../.claude/agents/factory-setup.md) | Set up the GitHub Apps, keys and decision secrets (one click per App), then hand the gate to onboarding |
 | Codex | [factory_coordinator](../../.codex/agents/factory-coordinator.toml) | Manage readiness, publishing, handoffs, and release follow-through |
 | Codex | [factory_reviewer](../../.codex/agents/factory-reviewer.toml) | The only role that reviews a PR revision and writes its evidence record |
 | Codex | [factory_reconciler](../../.codex/agents/factory-reconciler.toml) | Return verified links and the missing operation to the coordinator |

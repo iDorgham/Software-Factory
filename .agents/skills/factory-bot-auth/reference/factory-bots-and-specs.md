@@ -77,9 +77,9 @@ Each role uses a separate identity. The trust boundary exists because Codex read
 
 **Why separate identities matter.** The policy validator refuses `mode: publish` unless developer, reviewer and owner are all different. If Claude and Codex share one login, rule E9 cannot hold, so every PR goes to the owner. That is the safe result, but it means the automation gives no benefit. When an agent can act as the owner's login, the owner gate is only a procedure, not a control.
 
-**Reviewer permissions.** The policy gives the reviewer `issues: write` and read on everything else, and it excludes `pull_requests: write` because that allows approvals. A PR comment is an issue comment, so issues write is enough to post the evidence record.
+**Reviewer permissions.** The issue-comment endpoint returned 403 with `pull_requests: read`, and the comment succeeded with `pull_requests: write`. The owner decided on read and write, so the reviewer App, its login script and the policy all use `pull_requests: write`. Contents stay read-only, and the decision check, not the reviewer, publishes the check. The gate guide's older reading, which excluded PR write, is superseded.
 
-> **Status:** the reviewer login script is generated from the template and requests `issues: write`, with `pull_requests: read` and read on everything else. That matches this policy. The GitHub App's installed permissions must match too. If they are broader, only the owner can lower them, in the App settings.
+> **Status:** the owner decided the reviewer scope. The policy still carries a comment that calls it an accepted deviation. Rewording that comment is an owner PR, and it changes no permission. Any future change to the scope is the owner's decision, made in the policy and in the App settings.
 
 ## Current status
 
