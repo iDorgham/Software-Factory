@@ -18,6 +18,7 @@ Use the kit from the T3 Code project where the task runs. The T3 Code MCP connec
 | [factory-prompt-engineering](../../.agents/skills/factory-prompt-engineering/SKILL.md) | Claude | Write, revise, shorten, or evaluate prompts in the kit |
 | [factory-meeting](../../.agents/skills/factory-meeting/SKILL.md) | Claude facilitator | Run plain-language brainstorming meetings with local question batching |
 | [factory-security](../../.agents/skills/factory-security/SKILL.md) | Read-only auditor | Audit secrets/API keys, branch protection, and Actions permissions |
+| [factory-bot-auth](../../.agents/skills/factory-bot-auth/SKILL.md) | Claude (setup and login only) | Authenticate a GitHub App bot with a key kept out of git; never posts reviews |
 | [factory-docs](../../.agents/skills/factory-docs/SKILL.md) | Claude docs | Check and draft README/docs updates after features or merges |
 | [factory-setup](../../.agents/skills/factory-setup/SKILL.md) | Claude or Codex | Guided setup |
 
@@ -34,6 +35,7 @@ Review has one owner: the factory-review skill, run only by the `factory_reviewe
 | Claude Code | [factory-planner](../../.claude/agents/factory-planner.md) | Meeting, discovery, issue triage, plan and task files |
 | Claude Code | [factory-developer](../../.claude/agents/factory-developer.md) | Implement a ready task and return verification evidence |
 | Claude Code | [factory-verify](../../.claude/agents/factory-verify.md) | Run tests and check each acceptance criterion |
+| Claude Code | [factory-setup](../../.claude/agents/factory-setup.md) | Set up the GitHub Apps, keys and decision secrets (one click per App), then hand the gate to onboarding |
 | Codex | [factory_coordinator](../../.codex/agents/factory-coordinator.toml) | Manage readiness, publishing, handoffs, and release follow-through |
 | Codex | [factory_reviewer](../../.codex/agents/factory-reviewer.toml) | The only role that reviews a PR revision and writes its evidence record |
 | Codex | [factory_reconciler](../../.codex/agents/factory-reconciler.toml) | Return verified links and the missing operation to the coordinator |

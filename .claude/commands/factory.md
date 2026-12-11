@@ -1,6 +1,6 @@
 ---
 description: "Software Factory: one command for help, setup, plan, build, check, status, fix, review and ship."
-argument-hint: "[help|setup|plan|build|check|status|fix|review|ship] [details]"
+argument-hint: "[help|setup [status|apps|login|decision|verify]|plan|build|check|status|fix|review|ship] [details]"
 ---
 
 # /factory
@@ -35,7 +35,19 @@ Read [the command reference](../../docs/guide/03-commands-and-skills.md). With n
 
 ## setup
 
-Follow [factory-setup](../../.agents/skills/factory-setup/SKILL.md). Get the owner's yes before editing policy or workflow files, setting GitHub Actions variables, changing branch rules or creating repositories. Secret values, the GitHub App key and Linear sign-in are the owner's own steps: never ask for a secret in chat or write one to a file. Report-only is the default.
+Run it through the `factory-setup` agent ([agent](../agents/factory-setup.md), [skill](../../.agents/skills/factory-setup/SKILL.md)). The second word picks a subcommand; none means `status`. Bare `/factory setup` is read-only. Drafting the policy from the repository's TODOs and confirmed values is onboarding (the `factory-onboard` skill), which opens the policy as an owner PR:
+
+| Subcommand | Does | Needs the owner's yes |
+|---|---|---|
+| `status` | Read-only status table with the next link per open row | no |
+| `apps` | Creates the missing Apps one at a time (one click each), with the key-location question | yes |
+| `login` | Scaffolds a reviewer or developer login script; runs a login only if asked in this turn | yes |
+| `decision` | Stores the decision client ID and key in `factory-decision` (`-WhatIf` first) | yes |
+| `verify` | Offline tests, check-kit, decision-core test, final status | no |
+
+Get the owner's yes before editing policy or workflow files, setting GitHub Actions variables, changing branch rules or creating repositories. Policy and workflow changes go through an owner PR, never `main`. Secret values, the GitHub App key and Linear sign-in are the owner's own steps: never ask for a secret in chat or write one to a file. GitHub MCP cannot create an App, so the one-click helper is the path. Report-only is the default.
+
+After setup, `/factory review` needs the reviewer identity to be ready. Run `setup status` first and check the reviewer rows.
 
 ## plan
 
@@ -59,7 +71,7 @@ Follow `factory-fix` (SF-013, when that skill exists) for the fix flow. Needs th
 
 ## review
 
-Claude never runs [factory-review](../../.agents/skills/factory-review/SKILL.md) or approves a pull request. In a Claude thread, hand the user a prompt for the Codex `factory_reviewer` with the PR URL and head SHA.
+Claude never runs [factory-review](../../.agents/skills/factory-review/SKILL.md) or approves a pull request. In a Claude thread, run `setup status` (or the status JSON), so the Codex reviewer knows whether its identity is ready, then hand the user a prompt for the Codex `factory_reviewer` with the PR URL, the head SHA and that status. The reviewer posts with its own App token, set up by [factory-bot-auth](../../.agents/skills/factory-bot-auth/SKILL.md).
 
 ## ship
 

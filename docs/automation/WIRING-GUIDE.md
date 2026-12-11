@@ -41,13 +41,17 @@ Keep:
 - `publishing.route: ready-task` (do NOT enable Linear native sync for the same team+repo at the same time).
 
 ### B) GitHub App for decision publishing (REQUIRED for decision automation)
-Create a GitHub App owned by the repo owner:
-- Permissions: Checks = Read & write; Contents = Read-only; Pull requests = Read-only; Issues = Read-only.
-- No webhook. Install on `iDorgham/Software-Factory` only.
+Create the decision App with the one-click helper, owned by the repo owner. The key goes straight into the environment, and no local copy remains:
 
-Store credentials (recommended: environment `factory-decision`, limited to default branch `main`):
+```powershell
+.\.agents\skills\factory-bot-auth\scripts\New-FactoryGitHubApp.ps1 -Preset decision -Owner iDorgham -KeyLocation Actions -Repo iDorgham/Software-Factory
+```
+
+Its permissions are Checks = Read & write; Contents, Pull requests and Issues = Read-only. No webhook. Install it on `iDorgham/Software-Factory` only. The full steps, with links, are in the [GitHub Apps guide](../guide/09-github-apps.md).
+
+The helper stores the credentials in the environment `factory-decision`. For a new environment it limits the environment to the repository's default branch, because the workflow runs from `pull_request_target` and `workflow_run`. An existing environment must already allow only the default branch, or the helper stops:
 - Actions variable: `FACTORY_DECISION_APP_CLIENT_ID` = the App client ID
-- Actions secret:  `FACTORY_DECISION_APP_PRIVATE_KEY` = the App private key
+- Actions secret: `FACTORY_DECISION_APP_PRIVATE_KEY` = the App private key
 
 Then confirm `.github/workflows/factory-decision.yml` uses those names (it does).
 

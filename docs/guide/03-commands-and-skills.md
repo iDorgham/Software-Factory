@@ -41,6 +41,7 @@ The command loads these. Each lives in `.agents/skills/<name>/SKILL.md`.
 | `factory-docs` | Claude | Find and fix outdated docs |
 | `factory-security` | Claude | Check for secrets and risky permissions |
 | `factory-prompt-engineering` | Claude | Improve prompts without weakening rules |
+| `factory-bot-auth` | Claude (setup and login only); Codex reviewer login for `factory-review` | Authenticate a GitHub App bot without exposing its key |
 | `factory-onboard` | Codex coordinator | Prepare a repository for a pilot |
 | `factory-coordinate` | Codex coordinator | Check readiness and route work |
 | `factory-publish` | Codex coordinator | Create or reuse the Linear item and GitHub issue |
@@ -55,6 +56,7 @@ The command loads these. Each lives in `.agents/skills/<name>/SKILL.md`.
 | Claude `factory-planner` | Meeting, discovery, issue triage and planning |
 | Claude `factory-developer` | Builds on the assigned branch |
 | Claude `factory-verify` | Runs tests and checks each acceptance criterion |
+| Claude `factory-setup` | Runs `/factory setup` (status, apps, login, decision, verify) with the bot-auth helpers |
 | Codex `factory_coordinator` | Publishing, handoffs and release |
 | Codex `factory_reviewer` | The only official reviewer; read-only |
 | Codex `factory_reconciler` | Read-only record diagnosis |

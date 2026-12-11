@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="520" viewBox="0 0 1520 520" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#535762"/>
+    </marker>
+  </defs>
+
+  <!-- Columns: identical boxes, identical top, so the three stages line up -->
+  <rect x="30" y="55" width="390" height="400" rx="12" fill="#f7f9fc" stroke="#c2cad5" stroke-width="1.5"/>
+  <rect x="470" y="55" width="440" height="400" rx="12" fill="#f7f9fc" stroke="#c2cad5" stroke-width="1.5"/>
+  <rect x="960" y="55" width="530" height="400" rx="12" fill="#f7f9fc" stroke="#c2cad5" stroke-width="1.5"/>
+  <text x="52" y="88" font-size="16" font-weight="600" fill="#535762">1. Prepare</text>
+  <text x="492" y="88" font-size="16" font-weight="600" fill="#535762">2. Connect</text>
+  <text x="982" y="88" font-size="16" font-weight="600" fill="#535762">3. Verify</text>
+
+  <!-- Column 1: Prepare -->
+  <rect x="130" y="105" width="260" height="56" rx="8" fill="#eef2fb" stroke="#3157cb" stroke-width="1.5"/>
+  <text x="260" y="131" font-size="14" text-anchor="middle" fill="#252932">Check status</text>
+  <text x="260" y="149" font-size="14" text-anchor="middle" fill="#252932">/factory setup status</text>
+
+  <polygon points="260,190 370,240 260,290 150,240" fill="#ffffff" stroke="#535762" stroke-width="1.5"/>
+  <text x="260" y="236" font-size="14" text-anchor="middle" fill="#252932">Where does the</text>
+  <text x="260" y="254" font-size="14" text-anchor="middle" fill="#252932">key live?</text>
+
+  <rect x="130" y="340" width="260" height="56" rx="8" fill="#fdf1e6" stroke="#a74d17" stroke-width="1.5"/>
+  <text x="260" y="366" font-size="14" text-anchor="middle" fill="#252932">Create the App</text>
+  <text x="260" y="384" font-size="14" text-anchor="middle" fill="#252932">one click on GitHub</text>
+
+  <!-- Column 2: Connect -->
+  <rect x="590" y="105" width="200" height="56" rx="8" fill="#fdf1e6" stroke="#a74d17" stroke-width="1.5"/>
+  <text x="690" y="131" font-size="14" text-anchor="middle" fill="#252932">Install on this repo</text>
+  <text x="690" y="149" font-size="14" text-anchor="middle" fill="#252932">only that repository</text>
+
+  <rect x="590" y="210" width="200" height="56" rx="8" fill="#eef2fb" stroke="#3157cb" stroke-width="1.5"/>
+  <text x="690" y="236" font-size="14" text-anchor="middle" fill="#252932">Record the App</text>
+  <text x="690" y="254" font-size="14" text-anchor="middle" fill="#252932">confirm the install</text>
+
+  <rect x="590" y="315" width="200" height="56" rx="8" fill="#eef2fb" stroke="#3157cb" stroke-width="1.5"/>
+  <text x="690" y="341" font-size="14" text-anchor="middle" fill="#252932">Write the login script</text>
+  <text x="690" y="359" font-size="14" text-anchor="middle" fill="#252932">log in only when asked</text>
+
+  <!-- Column 3: Verify -->
+  <rect x="1125" y="105" width="200" height="56" rx="8" fill="#e8f5f6" stroke="#126d7a" stroke-width="1.5"/>
+  <text x="1225" y="131" font-size="14" text-anchor="middle" fill="#252932">Verify</text>
+  <text x="1225" y="149" font-size="14" text-anchor="middle" fill="#252932">tests and status</text>
+
+  <rect x="1125" y="210" width="200" height="50" rx="25" fill="#e9f6ef" stroke="#197243" stroke-width="1.5"/>
+  <text x="1225" y="240" font-size="14" text-anchor="middle" fill="#252932">Setup complete</text>
+
+  <!-- Arrows -->
+  <g fill="none" stroke="#535762" stroke-width="1.6" marker-end="url(#arrow)">
+    <path d="M260 161 L260 190"/>
+    <path d="M260 290 L260 340"/>
+    <path d="M390 368 L440 368 L440 133 L590 133"/>
+    <path d="M690 161 L690 210"/>
+    <path d="M690 266 L690 315"/>
+    <path d="M790 343 L930 343 L930 133 L1125 133"/>
+    <path d="M1225 161 L1225 210"/>
+  </g>
+
+  <!-- Labels -->
+  <g font-size="13" fill="#535762">
+    <text x="272" y="318">choose a key location</text>
+  </g>
+</svg>

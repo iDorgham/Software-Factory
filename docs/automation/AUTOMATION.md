@@ -49,7 +49,7 @@ Codex reads untrusted input: PR bodies, diffs, comments and CI output. Anything 
 | Identity | Who uses it | Allowed | Not allowed |
 |---|---|---|---|
 | Developer | Claude, through T3 Code | Push the task branch, open and update the draft PR | Review, confirm, approve, merge or deploy |
-| Reviewer | Codex `factory_reviewer`, through its own login or GitHub App | Read code, PR and checks; post the evidence record as a PR comment (issues: write, everything else read) | Push, publish any check, approve (needs pull requests: write), merge or deploy |
+| Reviewer | Codex `factory_reviewer`, through its own GitHub App identity | Read code, PR and checks; post the evidence record as a PR comment (issues write, pull requests write, the owner's decision; everything else read) | Push, publish any check, merge or deploy. Approval reviews are possible with pull requests write, so the gate never relies on them. The reviewer must not approve or request changes through that capability, and must not merge; see the [gate guide](REPORT-ONLY-GATE.md) |
 | Decision publisher | A GitHub App installed by the repository owner | Publish the `factory/decision` check from the owner-controlled Action (checks: write, contents, pull requests and issues: read) | Push code, comment, approve, read secrets beyond its own key |
 | Owner | The repository owner's own login, used by no agent | Post `/factory approve <sha> <reason>` or `/factory reject <sha> <reason>` on a PR in human review | Delegate the login to Claude, Codex or T3 Code in publish mode; a missing or whitespace-only reason is ignored |
 

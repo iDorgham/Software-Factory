@@ -11,7 +11,7 @@ This guide gets a new project ready to use the Software Factory kit.
 
 ## 0) Preferred: run `/factory setup`
 
-In T3 Code, run `/factory setup` and tell it whether this is a new or existing repo. It will scan TODOs, fill confirmed policy/workflow values, and automate safe gh/file steps (with Yes/No confirmation). Use the manual steps below as fallback.
+This step has two handoffs. **Onboarding runs in Codex:** ask it to run the `factory-onboard` skill and tell it whether this is a new or existing repo. It reads the repository's instructions, branch rules and required checks, and drafts `.factory/policy.yaml` as an owner PR. It does not scan TODOs or set up workflows. **GitHub Apps run in Claude Code:** check them with `/factory setup status` and create them with `/factory setup apps`, which asks before each write. The decision workflow is copied by the owner from the [action guide](../automation/action/README.md). Use the manual steps below as fallback.
 
 ## 1) Create the project folder/repo
 
