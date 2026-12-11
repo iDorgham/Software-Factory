@@ -1,42 +1,54 @@
 ---
 name: factory-bot-auth
-description: Authenticate and configure GitHub App bots for the Software Factory, using a local private key kept out of git. Use whenever the user mentions a bot token, a GitHub App key or .pem, reviewer bot authentication, GH_TOKEN for a bot, moving or ignoring a key file, adding another bot in this project or another, which identity a bot should have, how Software Factory specs, task files, evidence comments or the factory/decision check fit together, or how to keep bot credentials secure.
+description: Set up and run GitHub App bot logins for the Software Factory, with the private key kept out of git. Use whenever the user mentions a bot token, GitHub App key or .pem, GH_TOKEN for a bot, reviewer bot login, finding a GitHub App's ID, installation ID or key, moving or ignoring a key file, adding another bot in this project or another, which identity a bot should have, how factory specs, task files, evidence comments or the factory/decision check fit together, or keeping bot credentials secure.
 ---
 
 # Factory bot authentication
 
-Use this skill to set up or run a GitHub App bot login for the Software Factory kit, to add more bots later, and to explain how the factory's specs, task files and bot identities fit together. It is shared guidance: Claude follows it from `.claude/skills/factory-bot-auth/`, and Codex can read it from here.
+Set up and run GitHub App bot logins for the Software Factory kit, add bots later, and explain how the factory's specs, task files and bot identities fit together. Claude follows this skill from `.claude/skills/factory-bot-auth/`; Codex can read it here.
 
-For the factory background (the stages from spec to merge, task file format, eligibility rules E1 to E9, identities and their limits, and current status), read [reference/factory-bots-and-specs.md](reference/factory-bots-and-specs.md) before answering a question about specs, tasks, bots or the decision check. The sections below cover keys and login scripts.
+## Start here
+
+| The user wants to... | Go to |
+| --- | --- |
+| Log in as the reviewer bot | [Run the reviewer login](#run-the-reviewer-login) |
+| Find an App's ID, installation ID or create its key | [Get the IDs and key from GitHub](#get-the-app-id-installation-id-and-key-from-github) |
+| Add another bot, here or in another project | [Add another bot](#add-another-bot) |
+| Fix a failed login or a key error | [Troubleshooting](#troubleshooting) |
+| Understand specs, tasks, identities or the decision check | [reference/factory-bots-and-specs.md](reference/factory-bots-and-specs.md) |
+| Harden the setup | [Security ideas](#security-ideas-ranked-by-value) |
 
 ## When to use
 
 - The user asks to authenticate a bot, load a bot token, or prepare a reviewer login.
-- The user moves, renames or ignores a GitHub App key or a bot login script.
-- The user wants another GitHub App bot set up in this project or another one.
+- The user needs an App's ID, installation ID or private key, or wants one created.
+- The user moves, renames or ignores a GitHub App key or login script.
+- The user wants another GitHub App bot set up in this project or another.
 
 ## Inputs
 
-- Bot slug, App ID, installation ID, owner and repository name.
-- Path to the bot's private-key file inside `.secrets/bot-auth/<bot-slug>/`.
+- Role name (lowercase, hyphens), for example `docs`.
+- App slug (without `[bot]`), App ID, installation ID, owner and one repository name.
+- The downloaded `.pem` file, or the key already in `.secrets/<role>/`.
 - Permissions the task needs. Default is read-only.
 
 ## Outputs
 
 - `GH_TOKEN` set in the current PowerShell session, valid for about an hour.
 - One line with the bot slug, repository and expiry time. The token itself is never printed.
+- For setup: the IDs found, the key's location, and the exact commands run with their results.
 
 ## Must not change
 
-- The GitHub App's installed permissions, its installations, or any repository setting.
+- The GitHub App's installed permissions, its installations, or any repository setting. Only the owner changes these.
 - Tracked files containing key material. Keys and the `.secrets/` folder stay out of git.
 - Any review, comment, approval or merge. Those belong to Codex under `CLAUDE.md`.
 
 ## Roles (read first)
 
 - **Codex owns review, publishing and approval.** The reviewer bot exists for that role. Claude prepares and runs authentication when the user asks, but does not use a bot token to post reviews, comments, evidence records, approvals or merges. `CLAUDE.md` forbids those actions for Claude.
-- **Each role has its own identity.** Developer (Claude), reviewer (Codex, this App), decision publisher (owner-installed App, key only in the Action's secrets), and owner (the human login, never used by an agent). Sharing one identity between roles breaks the decision check's rule E9. The table is in the reference file.
-- **Reviewer scope is read plus issues write.** Policy excludes `pull_requests: write` because it allows approvals. See the known mismatch under "Run the reviewer login".
+- **Each role has its own identity.** Developer (Claude), reviewer (Codex, this App), decision publisher (owner-installed App, key only in the Action's secrets), owner (the human login, never used by an agent). Sharing one identity between roles breaks rule E9 of the decision check. The full table is in the reference file.
+- **Reviewer scope is read plus issues write.** Policy excludes `pull_requests: write` because it allows approvals.
 - **Claude never opens the key.** Scripts read the key file. Do not `cat`, `Get-Content`, print or paste a `.pem` into chat, a commit, a log or a PR.
 - **The token is a secret too.** Never echo it, write it to a file, or put it in a command line argument.
 
@@ -44,27 +56,56 @@ For the factory background (the stages from spec to merge, task file format, eli
 
 | Item | Location | Git status |
 | --- | --- | --- |
-| Reviewer private key | `.secrets/reviewer/reviewer-auth-key.pem` | ignored (whole `/.secrets/` folder) |
-| Reviewer script | `.secrets/reviewer/reviewer-auth.ps1` (finds the key next to itself) | ignored |
-| Generic script | `scripts/Get-FactoryBotToken.ps1` (this folder, no secrets) | tracked |
-| Per-bot wrapper template | `templates/bot-auth-wrapper.ps1` (this folder, placeholders only) | tracked |
-| Factory background | `reference/factory-bots-and-specs.md` (this folder) | tracked |
-| Target repo policy | `.factory/policy.yaml` on the base branch, with the identities and escalation list | tracked in that repo |
+| Bot private key | `.secrets/<role>/<role>-auth-key.pem` | ignored (whole `/.secrets/` folder) |
+| Bot login script | `.secrets/<role>/<role>-auth.ps1` (finds its key beside itself) | ignored |
+| Shared token logic | `scripts/Get-FactoryBotToken.ps1` | tracked, no secrets |
+| Setup helper (IDs, key check, key import, login script) | `scripts/Find-FactoryAppIds.ps1` | tracked, read-only with GitHub |
+| Per-bot wrapper template | `templates/bot-auth-wrapper.ps1` | tracked, placeholders only |
+| Factory background | `reference/factory-bots-and-specs.md` | tracked |
+| Policy identities and escalation list | `.factory/policy.yaml` on the base branch of each target repo | tracked there |
 
 ### Naming rules
 
-Every bot uses one short role name, lowercase with hyphens. The role name drives all three names:
+One short role name drives every name:
 
 | Item | Rule | Reviewer example |
 | --- | --- | --- |
 | Folder | `.secrets/<role>/` | `.secrets/reviewer/` |
-| Key file | `<role>-auth-key.pem` (renamed from the downloaded file) | `reviewer-auth-key.pem` |
+| Key file | `<role>-auth-key.pem` | `reviewer-auth-key.pem` |
 | Login script | `<role>-auth.ps1` | `reviewer-auth.ps1` |
-| App slug | the App's slug without `[bot]`, stored inside the script | `factory-reviewer-idorgham` |
+| App slug | stored inside the script, without `[bot]` | `factory-reviewer-idorgham` |
 
-Keep the key and script in the same folder. The `/.secrets/` ignore rule covers every role folder, so new folders need no `.gitignore` change.
+The `/.secrets/` ignore rule covers every role folder, so new folders need no `.gitignore` change. Each worktree has its own `.secrets/`. A key copied into a worktree is a second copy of the secret, and it disappears with that worktree (see the security ideas).
 
-Each worktree has its own `.secrets/` folder. A key copied into a project worktree is a second copy of the secret, and it disappears with that worktree. See the security section.
+## Get the App ID, installation ID and key from GitHub
+
+Use the helper. It finds the account type itself, so the steps work for a user-owned or an organization-owned App. Run it from the repository root.
+
+1. **Open the pages.** This opens the App list, the installations page, and the App's settings page:
+
+   ```powershell
+   .\.agents\skills\factory-bot-auth\scripts\Find-FactoryAppIds.ps1 -Owner <owner> -AppSlug <app-slug> -OpenPages
+   ```
+
+2. **Copy the App ID.** It is under *About* on the App's settings page. The helper also reads it when the App is public.
+3. **Create the key.** On the same page, under *Private keys*, click *Generate a private key*. GitHub creates keys only in the web page, so the user must click it. The browser downloads a `.pem` file.
+4. **Move the key into the bot's folder.** The helper checks the file is a PEM private key, renames it to `<role>-auth-key.pem`, and never prints it:
+
+   ```powershell
+   .\.agents\skills\factory-bot-auth\scripts\Find-FactoryAppIds.ps1 -ImportKeyFrom "$HOME\Downloads\<downloaded-file>.pem" -Role <role>
+   ```
+
+5. **Verify the key and get the installation ID.** This signs a request with the key and reads the App's identity and the installation for the repository. It mints no token:
+
+   ```powershell
+   .\.agents\skills\factory-bot-auth\scripts\Find-FactoryAppIds.ps1 -Owner <owner> -Repo <repo> -AppSlug <app-slug> -AppId <app-id> -KeyPath .\.secrets\<role>\<role>-auth-key.pem
+   ```
+
+   Without `-Repo`, it lists every installation of the App. If none is listed, install the App on the repository first, from the Installations page the helper opened.
+
+**What the helper cannot do.** It cannot create the key, because GitHub allows that only in the web page. It cannot read installation IDs with the `gh` CLI login, because listing installations needs a token issued to the App, so the key check is how the ID is read. The user must own the App, or be an organization owner or admin.
+
+**Verified:** against the reviewer App, the helper returned App ID `6155654` and installation ID `191385545` for `iDorgham/Software-Factory`, with the expected repository selection. It printed no key. A wrong App ID stops with a generic error, and a non-PEM file is refused before anything moves.
 
 ## Run the reviewer login
 
@@ -74,57 +115,68 @@ In a dedicated PowerShell 7.2+ window at the repository root:
 . .\.secrets\reviewer\reviewer-auth.ps1
 ```
 
-Use dot-sourcing (`. `). A plain `pwsh -File` runs in a child process, and `GH_TOKEN` disappears when it exits. The script verifies the App identity, the installation, and that the token covers only `iDorgham/Software-Factory`. It prints the expiry and no token. It posts nothing.
+Use dot-sourcing (`. `). A plain `pwsh -File` runs in a child process, and `GH_TOKEN` disappears when it exits. The script verifies the App identity, the installation, and that the token covers only `iDorgham/Software-Factory`. It prints the expiry and no token, and it posts nothing.
 
-Only run it when the user asks for it. Tokens expire in about an hour.
+Run it only when the user asks. Tokens expire in about an hour.
 
-> **Known mismatch (open, fix before live reviews):** `reviewer-auth.ps1` currently requests `pull_requests = 'write'`. Policy gives the reviewer `issues: write` and read on everything else, because PR write allows approvals. A PR comment is an issue comment, so posting the evidence record needs only issues write. Change that line to `pull_requests = 'read'`, and ask the owner to lower the App's installed permissions to match. Do this before the reviewer posts anything live.
+**Reviewer scope.** The login requests `contents: read`, `checks: read`, `issues: write` and `pull_requests: read`. The policy excludes PR write because it allows approvals, and a PR comment needs only issues write. The App's installed permissions must match. If they are broader, the owner lowers them in the App settings.
 
 ## Add another bot
 
-1. Create or choose the GitHub App. Install it on the single repository it needs.
+1. Create or choose the GitHub App, and install it on the single repository it needs.
 2. Give it the fewest permissions the job needs. Read-only is the default.
-3. Note the App ID, installation ID, App slug, owner and repository. These are identifiers, not secrets. The installation ID is in the URL of the App's installation page on GitHub.
-4. Choose the role name, for example `docs`. Then decide what the bot is for. If it acts as a new identity in the factory (not the developer, reviewer, or decision publisher that already exist), add it to `identities` in `.factory/policy.yaml`. That file is an escalation path, so the owner merges the change. Walk through the checklist at the end of the reference file.
-5. Create the folder and copy the template (run at the repository root):
+3. Get the App ID, App slug and installation ID with the helper (see above). These are identifiers, not secrets.
+4. Choose the role name, for example `docs`. If the bot acts as a new identity in the factory, add it to `identities` in `.factory/policy.yaml`. That file is an escalation path, so the owner merges the change. Walk through the checklist in the reference file.
+5. Write the filled login script with the helper. It checks every value first, and it refuses to overwrite an existing script:
 
-```powershell
-New-Item -ItemType Directory -Path .secrets\docs -Force | Out-Null
-Copy-Item .agents\skills\factory-bot-auth\templates\bot-auth-wrapper.ps1 .secrets\docs\docs-auth.ps1
-```
+   ```powershell
+   .\.agents\skills\factory-bot-auth\scripts\Find-FactoryAppIds.ps1 -Scaffold -Role docs -Owner <owner> -Repo <repo> -AppSlug <app-slug> -AppId <app-id> -InstallationId <installation-id>
+   ```
 
-6. Move the downloaded key into the folder and rename it to `<role>-auth-key.pem`:
+   This writes `.secrets\docs\docs-auth.ps1` with the values filled in. The role comes from the file name, so the script finds its key beside itself.
+6. Move the key in with the helper (see above). It becomes `.secrets\docs\docs-auth-key.pem`.
+7. Confirm the key is ignored and not staged:
 
-```powershell
-Move-Item -LiteralPath "$HOME\Downloads\<downloaded-file>.pem" -Destination .secrets\docs\docs-auth-key.pem
-```
+   ```powershell
+   git check-ignore -v .secrets\docs\docs-auth-key.pem
+   git status --short
+   ```
 
-7. Open `.secrets\docs\docs-auth.ps1` and replace every `__PLACEHOLDER__` with its value. Leave `KeyPath` as it is, since it already points to the key beside the script.
-8. Confirm the key is ignored and not staged:
+   Only the skill and kit files should appear. Nothing under `.secrets` should.
 
-```powershell
-git check-ignore -v .secrets\docs\docs-auth-key.pem
-git status --short
-```
+8. Log in when needed, in the same window:
 
-Only the two skill folders and kit files should appear. Nothing under `.secrets` should.
+   ```powershell
+   . .\.secrets\docs\docs-auth.ps1
+   ```
 
-9. Log in when needed, in the same window:
+The template at `templates/bot-auth-wrapper.ps1` is the source the helper fills. Edit the template, not the generated scripts, when the login logic changes.
 
-```powershell
-. .\.secrets\docs\docs-auth.ps1
-```
+To grant a write scope for one task, add `PermissionsJson` to the wrapper, for example `'{"contents":"read","pull_requests":"write"}'`. Remove it afterward. The default is read-only.
 
-To grant write scopes for one task, add `PermissionsJson` to the wrapper's table, for example `'{"contents":"read","pull_requests":"write"}'`. Remove it afterward. The default is read-only.
+## Troubleshooting
 
-The reviewer's script (`.secrets\reviewer\reviewer-auth.ps1`) is a standalone version of the same logic, with its values filled in. It is the reference if a wrapper ever fails.
+The login script names the stage that failed, and gives no HTTP detail on purpose. Match the stage to the cause:
+
+| Message says | Likely cause | Fix |
+| --- | --- | --- |
+| "...while checking inputs" | The key is not at `.secrets\<role>\<role>-auth-key.pem`, or a placeholder is wrong | Check the file name and location. Run the helper's key import. |
+| "...while signing the App authentication request" | The key file is not a valid RSA PEM | Generate a new key in the App settings and import it again. |
+| "...while verifying the App identity" | App ID does not match the key, or the App slug is wrong | Re-run the helper with `-AppId` and `-KeyPath`. The key belongs to one App only. |
+| "...while verifying the installation" | Wrong installation ID, or the installation is suspended | Re-run the helper without `-Repo` to list installation IDs. Check the Installations page. |
+| "...while requesting the installation token" | The request asks for more permission than the App has | Lower `PermissionsJson`, or the owner grants the permission in the App settings. |
+| "...while verifying repository scope" | The installation covers more than one repository | On the Installations page, set repository access to *Only select repositories*. |
+| `GH_TOKEN` is empty after a login | The script ran in a child process | Dot-source it (`. .\...`), do not use `pwsh -File`. |
+| Clock-related failures | The machine clock is wrong, so the token's issued-at time is rejected | Sync the Windows clock. The script already backdates the issued-at time by 60 seconds. |
+
+If the stage is unclear, run the helper's key check first. It isolates the App ID, key and installation steps without minting a token.
 
 ## Rules for the agent
 
 - Check `git status` before any commit. The `.secrets/` folder must not appear. If it does, stop and tell the user.
 - Confirm with `git check-ignore -v <path>` after moving any key or script.
 - Never write `GH_TOKEN`, the token response, or the JWT to a file, transcript or PR.
-- Keep the key out of Claude's context. Report only paths, exit status and the expiry line.
+- Keep the key out of Claude's context. Report only paths, exit status, the IDs, and the expiry line.
 - When a key is retired, ask the user to revoke it in the App settings and delete the local file. Do not keep old keys.
 
 ## Security ideas (ranked by value)
@@ -133,10 +185,10 @@ The reviewer's script (`.secrets\reviewer\reviewer-auth.ps1`) is a standalone ve
 2. **Encrypt the key at rest.** Use Windows DPAPI through `Microsoft.PowerShell.SecretManagement` with the SecretStore vault, or Windows Credential Manager. A stolen file is then useless without the user's login.
 3. **Restrict file permissions.** Remove inherited access and grant only the current user, for example `icacls <file> /inheritance:r /grant:r "$env:USERNAME:(R)"`.
 4. **Keep tokens short-lived and session-only.** They already expire in about an hour. Never persist `GH_TOKEN`. Clear it when the window closes.
-5. **Least privilege per task.** Scope each App to one repository, default to read, and add write only for a named task. The policy gives the reviewer issues write only. Its script still asks for pull requests write, which the policy excludes, so narrow it (see the known mismatch above).
+5. **Least privilege per task.** Scope each App to one repository, default to read, and add write only for a named task. The reviewer's login already requests read on pull requests. Confirm the App's installed permissions match.
 6. **Add secret scanning before commit.** Install `gitleaks` as a pre-commit hook, and turn on GitHub secret scanning and push protection for the repository.
 7. **Use branch protection.** Require a human approval before merge, so a bot cannot merge its own review.
-8. **Rotate keys on a schedule.** A GitHub App can hold more than one key. Add the new key, switch the script, delete the old one. Keep a calendar reminder and record the key's creation date in the bot's notes, since the file name no longer carries it.
+8. **Rotate keys on a schedule.** A GitHub App can hold more than one key. Add the new key, switch the script, delete the old one. Keep a calendar reminder and record the key's creation date in the bot's notes.
 9. **Audit App activity.** Check the App's audit log in GitHub monthly for unexpected installs or token use.
 10. **Long term, drop local keys.** Mint tokens in GitHub Actions with OIDC or a self-hosted runner, so no long-lived key sits on a laptop.
 
@@ -144,5 +196,6 @@ The reviewer's script (`.secrets\reviewer\reviewer-auth.ps1`) is a standalone ve
 
 - `git check-ignore -v` lists every secret file.
 - `git status --short` does not show `.secrets/`.
-- The script parses without running: `[System.Management.Automation.Language.Parser]::ParseFile(...)` returns zero errors.
+- Each script parses with zero errors: `[System.Management.Automation.Language.Parser]::ParseFile(...)`.
+- `node scripts/check-kit.mjs` passes after any change to the skill's Markdown or links.
 - Report the exact commands and results. Say when a live login was not tested.
