@@ -1,6 +1,6 @@
 # Workspace kit runtime trial — 2026-12-08
 
-**Plan:** [WORKSPACE-KIT-PLAN.md](../design/WORKSPACE-KIT-PLAN.md) (Slice 6)  
+**Plan:** WORKSPACE-KIT-PLAN.md (since removed; see Git history) (Slice 6)  
 **Merged PR:** [#6](https://github.com/iDorgham/Software-Factory/pull/6) (`239c8c7800c4d77905175d3409dbe205f069d7bb`)
 
 ## Summary

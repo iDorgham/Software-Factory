@@ -52,3 +52,5 @@ Answer status questions from existing records and keep these two models separate
 - **Task progress:** use the [derived stage](DASHBOARD-READ-MODEL.md#derived-progress-stage) in the dashboard read model, showing the raw Linear and GitHub state beside any label. Use `Unknown` when records do not support one.
 
 Do not invent progress percentages or progress bars. Name what is done, what is blocked, what could not be read, and one next action with its owner.
+
+User-facing replies apply [the shared response standard](../start/RESPONSE-STANDARD.md), including scope-specific progress, motivation and learning, and one next prompt. This does not change the evidence or approval workflow.

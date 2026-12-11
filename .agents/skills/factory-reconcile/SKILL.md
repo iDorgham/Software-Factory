@@ -30,6 +30,8 @@ A handoff was interrupted, a write's outcome is unknown, the retry budget ran ou
 
 ## Outputs
 
+Follow [the factory response standard](../../../docs/start/RESPONSE-STANDARD.md) in the user-facing reply.
+
 The task ID, route, observed records with URLs, the proposed next action and its owner.
 
 ## Must not change

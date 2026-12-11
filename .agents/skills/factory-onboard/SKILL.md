@@ -25,6 +25,8 @@ Before the first task in a repository: when SF-001 starts, when a new repository
 
 ## Outputs
 
+Follow [the factory response standard](../../../docs/start/RESPONSE-STANDARD.md) in the user-facing reply.
+
 The completed Pilot Ready table, the policy draft PR link, the owner's setup list, and the first decision the owner must make.
 
 ## Must not change

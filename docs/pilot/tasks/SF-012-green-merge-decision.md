@@ -7,7 +7,9 @@ release_target: none authorized yet
 ---
 # SF-012 · Merge-when-green rules
 
-**Outcome:** The decision check passes any green, reviewed PR unless a case ticked in [REVIEW-CASES.md](../../automation/REVIEW-CASES.md) applies.
+**Deferred (11 December 2026):** the owner chose automatic merging for low-risk changes only ([background loop](../../design/BACKGROUND-LOOP-SPEC.md)). Do not start this without a new owner decision. If resumed, this task must be rewritten to match that decision before implementation (do not assume high-risk auto-merge).
+
+**Outcome (deferred; requires new decision):** If re-approved, define how green-mode confirmation applies by risk level. Current approved direction is low-risk auto-merge only.
 
 **Scope:** `decision-core.mjs` (both copies), its tests, the review-case reader, the policy file and template, the task file format, and the policy docs.
 
@@ -28,7 +30,7 @@ release_target: none authorized yet
 5. Make `/factory approve` unable to pass a draft or a failing or pending required check.
 
 **Criteria:**
-- AC-01: A high-risk PR with green checks and confirmed review is `confirmed` under `green` (AL-03).
+- AC-01: (Deferred/rewrite needed) Under any future green mode, the allowed risk levels must match the then-current owner decision and policy (current approved: low-risk only).
 - AC-02: With HR-01 and HR-04 ticked, a PR editing `.github/**` or deleting a test is `human-review`, and the result names `HR-01` or `HR-04` (AL-04).
 - AC-03: Owner approval with a failing check is not a success (AL-04).
 - AC-04: All existing tests pass under `eligible-only`.

@@ -26,6 +26,8 @@ The decision check shows success, or the owner approved the exact head SHA, and 
 
 ## Outputs
 
+Follow [the factory response standard](../../../docs/start/RESPONSE-STANDARD.md) in the user-facing reply.
+
 A release record linked from the task: target, deployed revision or artifact, release run, behavior check and result, and recovery reference if any. This is the evidence for [AC-05](../../../docs/pilot/ACCEPTANCE-MATRIX.md#product-acceptance-criteria).
 
 ## Must not change

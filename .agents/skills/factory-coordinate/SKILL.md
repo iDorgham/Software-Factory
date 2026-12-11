@@ -17,12 +17,14 @@ At every stage boundary: a plan arrives from Claude, a task needs routing, a PR 
 ## Steps
 
 1. Read the inputs and [the workflow](../../../docs/design/WORKFLOW.md). Determine the current stage, the next owner, and what evidence or dependency is missing.
-2. For a plan: review it against the request. Check that each task has an ID, risk, change type and verification. Return concrete gaps, prioritize one ready task, and record the handoff to its Claude thread or worktree.
+2. For a plan: review it against the request. Check that each task has an ID, risk, change type and verification. Return concrete gaps, prioritize one ready task, and record the handoff to its Claude thread or worktree. A new worktree gets its branch name at creation ([worktree and branch names](../../../AGENTS.md#worktree-and-branch-names)). Before a task goes to build, have `factory_task_checker` check it when starting an agent is authorized; send on only a `ready` task.
 3. Read Linear through the MCP plugin before routing. Treat Linear as the status source. Preview every Linear write, confirm the canonical task ID and target repository, and use factory-publish for authorized publishing. Do not create a second item because a search result is incomplete.
 4. Route publishing to factory-publish, review to the `factory_reviewer` running factory-review, interrupted handoffs to `factory_reconciler`, and release to factory-ship. Use T3 Code linked work when exposed; otherwise give an exact handoff in the current thread.
 5. When the decision check shows human review, give the owner the PR, the check link, the rule or trigger and the exact decision needed, as in [the gate guide](../../../docs/automation/REPORT-ONLY-GATE.md#4-the-human-decision-gate). When it shows "Owner decision overdue", remind the owner in Linear. When the owner rejects, turn the reason into a finding for Claude on the same PR.
 
 ## Outputs
+
+Follow [the factory response standard](../../../docs/start/RESPONSE-STANDARD.md) in the user-facing reply.
 
 The current stage, evidence links, next owner and exact next action, using the [compact handoff block](../../../docs/design/WORKFLOW.md#compact-handoff-block) at stage boundaries. When answering status questions, follow [status without invented progress](../../../docs/design/WORKFLOW.md#status-without-invented-progress) (no percentages; mark unverified or unreadable items explicitly). If blocked, the retained task and the missing input or decision.
 

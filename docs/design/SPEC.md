@@ -1,5 +1,7 @@
 # Software Factory product spec
 
+> The current goal and direction are in the [background loop](BACKGROUND-LOOP-SPEC.md): you plan, the factory does most of the work and stops only for serious checkups.
+
 > PRD summary: [PRODUCT.md](../../PRODUCT.md). This document is the detailed product spec and acceptance criteria.
 
 ## Goal

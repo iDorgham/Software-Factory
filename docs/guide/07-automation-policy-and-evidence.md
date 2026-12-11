@@ -49,7 +49,7 @@ Only claim automation works after capturing:
 - [ ] Linear item URL + GitHub issue URL + cross-links
 - [ ] Publish rerun shows reuse/no duplicate
 - [ ] Reviewer evidence comment URL matches head SHA + policy version
-- [ ] `factory-sync` confirms records match reality
+- [ ] `/factory status` confirms records match reality
 - [ ] `node scripts/check-kit.mjs` passes
 
 ## Safety boundaries
@@ -66,5 +66,4 @@ Only claim automation works after capturing:
 - [Policy](../automation/POLICY.md)
 - [Report-only gate](../automation/REPORT-ONLY-GATE.md)
 - [Linear handoff](../automation/LINEAR-HANDOFF.md)
-- [TODO setup guide](../automation/TODO-SETUP-GUIDE.md)
 - [Wiring guide](../automation/WIRING-GUIDE.md)

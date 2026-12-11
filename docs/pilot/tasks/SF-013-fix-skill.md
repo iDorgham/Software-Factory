@@ -3,6 +3,7 @@ id: SF-013
 risk: medium
 change_type: integration
 depends_on: [SF-010]
+touches: [".agents/skills/factory-fix/**", ".claude/skills/factory-fix/**"]
 release_target: none authorized yet
 ---
 # SF-013 · Fix CI failures and review comments

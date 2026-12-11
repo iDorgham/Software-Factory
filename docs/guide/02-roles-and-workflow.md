@@ -54,8 +54,22 @@ The task ID (for example `SF-001`) is the stable key that connects task files an
 
 - After a task is planned: coordinator previews publish, then publishes only with authorization.
 - After implementation: reviewer posts evidence for the current head SHA.
-- After merge/review: run/suggest `factory-sync` (and reconciler when records drift) so Linear/GitHub/task files match reality.
-- If a blocker happens twice, route to `factory-reconciler` (state/links) or `factory-facilitator` (unclear requirements).
+- After merge/review: run `/factory status` to confirm records match. If they drift, route authorized updates to the Codex coordinator and diagnosis to the reconciler.
+- If a blocker happens twice, route to `factory-reconciler` (state/links) or `factory-planner` (unclear requirements).
+
+## The background loop (planned)
+
+The four phases stay the same. What changes is who moves the work between them: a scheduled lead session in T3 Code instead of you.
+
+| Today | With the loop |
+|---|---|
+| You start each step | It wakes every 30 minutes and when checks finish |
+| You send the PR to the reviewer | Codex is asked automatically |
+| You ask for fixes | Failures go back to Claude, up to three tries |
+| You merge | Low-risk changes merge themselves; the rest wait for you |
+| One task | Up to two independent tasks at once |
+
+Details: [background loop](../design/BACKGROUND-LOOP-SPEC.md).
 
 ## One account vs. separated identities
 

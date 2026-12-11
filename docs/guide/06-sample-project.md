@@ -80,11 +80,11 @@ Prompt:
 Use factory-review for PR <PR-URL> at head <SHA>. Post the evidence record comment only.
 ```
 
-For solo practice without GitHub PR automation, do a manual self-check using `/factory-check` and record results in your notes.
+For solo practice without GitHub PR automation, do a manual self-check using `/factory check` and record results in your notes.
 
 ### Step 5 — Ship / Sync
 
-For practice: merge manually (or simulate), then run `/factory-sync` / status update so records match.
+For practice: merge manually (or simulate), then run `/factory status` to verify records match. If records drift, route updates to the Codex coordinator (authorized) or diagnosis to the reconciler.
 
 ## Starter data (copy into `notes.json`)
 

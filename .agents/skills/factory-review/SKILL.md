@@ -28,6 +28,8 @@ Read only these, as listed in [the gate guide](../../../docs/automation/REPORT-O
 
 ## Outputs
 
+Follow [the factory response standard](../../../docs/start/RESPONSE-STANDARD.md) in the user-facing reply.
+
 The evidence comment URL, the verdict, blockers, and the next owner. For changes requested: the criterion, input, expected and actual result. For human review: the smallest specific decision for the owner and its consequence.
 
 ## Must not change

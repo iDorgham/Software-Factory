@@ -26,6 +26,8 @@ A task is ready and the coordinator needs a preview of, or an authorized write f
 
 ## Outputs
 
+Follow [the factory response standard](../../../docs/start/RESPONSE-STANDARD.md) in the user-facing reply.
+
 Each destination with its URL and whether the record was created, reused or still awaits linking, plus any pending step.
 
 ## Must not change

@@ -9,9 +9,9 @@ Every step names the file or workflow it touches. "Target repository" means the 
 | Part | State |
 |---|---|
 | Review procedure ([factory-review](../../.agents/skills/factory-review/SKILL.md), [evidence template](PR-EVIDENCE-TEMPLATE.md)) | Documented |
-| Decision check ([action/](action/README.md)) | Written with offline rule tests. Not installed or observed in any repository. |
+| Decision check ([action/](action/README.md)) | Written with offline rule tests. Installed in this repository in report-only mode; a manual run published `factory/decision` on 11 December 2026. Automatic runs are blocked by GitHub's default `pull_request_target` policy ([plan, Task 1](../design/BACKGROUND-LOOP-PLAN.md#task-1-make-decision-check-automatic)). |
 | Owner commands (`/factory approve`, `/factory reject`) | Implemented in the decision check. Not observed. |
-| Separate reviewer and owner identities | Not configured. Needed before publish mode, not for report-only. |
+| Separate reviewer and owner identities | GitHub Apps created for developer, reviewer and decision ([SF-011](../pilot/tasks/SF-011-identities.md)); sign-in on the factory computer not finished. Needed before publish mode, not for report-only. |
 
 ## 1. One-time setup in the target repository
 

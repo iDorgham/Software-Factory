@@ -8,13 +8,20 @@ Software Factory is a workflow kit for moving a software change from a clear req
 
 It coordinates work across T3 Code, Claude, Codex, Linear, GitHub, and the repository's existing CI/release process. The kit in this repository contains the instructions, skills, agents, commands, templates, scripts, and a local dashboard prototype.
 
+## The goal
+
+**You think and plan your software. The factory does most of the work in the background and stops only for serious checkups**, such as an unclear product decision, anything touching security, payments or data, or a release to real users.
+
+The design is the [background loop](../design/BACKGROUND-LOOP-SPEC.md). It is planned, not running yet.
+
 ## What is real in this repository
 
 | Area | Status |
 |---|---|
 | Docs, diagrams, skills, agents, commands, scripts | Present in this repo |
 | Dashboard (`apps/dashboard`) | Local prototype with synthetic data |
-| Decision check (`docs/automation/action/`) | Written and unit-tested, not installed as a live repo integration by default |
+| Decision check (`docs/automation/action/`) | Unit-tested and installed here in report-only mode. A manual run published a check on 11 December 2026; automatic runs are blocked until a GitHub Actions policy allows them |
+| Background loop | Designed, not built |
 | Installed workflow copies (`.github/workflows/`, `.github/factory/`) | Present as wiring files; real GitHub App/vars/secrets/branch rules still required |
 | "Automatic" Linear publishing / decision automation | Only real after live MCP/identity/app setup and one clean end-to-end run with captured evidence |
 

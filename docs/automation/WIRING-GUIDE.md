@@ -2,9 +2,9 @@
 
 > Part of the comprehensive guide: [docs/guide/README.md](../guide/README.md) · [Automation, policy, and evidence](../guide/07-automation-policy-and-evidence.md)
 
-## Preferred path (use /factory-setup first)
+## Preferred path (use `/factory setup` first)
 
-Run /factory-setup first. It is intended to automate safe wiring steps (file TODO fills, gh checks/vars; branch protection/rulesets only after owner confirmation) and give step-by-step fallback for manual-only items (GitHub App private key/install, Linear/T3 auth). Treat this as proposed until observed in your repo.
+Run `/factory setup` first. It is intended to automate safe wiring steps (file TODO fills, gh checks/vars; branch protection/rulesets only after owner confirmation) and give step-by-step fallback for manual-only items (GitHub App private key/install, Linear/T3 auth). Treat this as proposed until observed in your repo.
 
 The sections below remain as the detailed fallback/reference checklist.
 
@@ -75,7 +75,7 @@ In the SAME T3 Code project (same repo + base branch `main`):
    Capture: Linear plan/item URL + GitHub issue URL + both cross-links + task ID. Re-run once to confirm **reuse/no duplicate**.
 6. **Dev + review evidence**: Claude implements one small ready task; Codex `factory_reviewer` posts the evidence comment for the current head SHA.
    Capture: PR URL + head SHA + evidence comment URL + `factory/decision` check-run result.
-7. **Sync**: run/trigger `factory-sync` / `factory-coordinate` so Linear status matches reality. Capture the updated Linear status.
+7. **Sync**: run `/factory status` to detect drift, then use Codex `factory-coordinate` (authorized updates) or `factory-reconcile` (diagnosis) so Linear status matches reality. Capture the updated Linear status.
 
 ## Evidence bundle (this is the proof)
 

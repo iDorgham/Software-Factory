@@ -4,7 +4,7 @@ The folder is still not a Git repository. All changes are in the working tree. N
 
 ## What was read
 
-Every file under `docs/`, `.agents/`, `.claude/`, `.codex/`, the root `README.md`, `AGENTS.md`, `CLAUDE.md`, `diagrams/README.md`, and the three reports: the [5 December audit](Software%20Factory%20audit.md), the [6 December audit](software-factory-audit-2026-12-06.md) and the [5 December remediation record](ENHANCEMENTS-REPORT.md). The diagram SVG and PNG files were not opened. `.manus/` holds a second copy of the 6 December audit and a tool log; it was not changed.
+Every file under `docs/`, `.agents/`, `.claude/`, `.codex/`, the root `README.md`, `AGENTS.md`, `CLAUDE.md`, `diagrams/README.md`, and the three reports: the 5 December audit (since removed; see Git history), the [6 December audit](software-factory-audit-2026-12-06.md) and the [5 December remediation record](ENHANCEMENTS-REPORT.md). The diagram SVG and PNG files were not opened. `.manus/` holds a second copy of the 6 December audit and a tool log; it was not changed.
 
 ## The kit in one paragraph
 
