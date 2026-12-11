@@ -18,6 +18,7 @@ Use the kit from the T3 Code project where the task runs. The T3 Code MCP connec
 | [factory-prompt-engineering](../../.agents/skills/factory-prompt-engineering/SKILL.md) | Claude | Write, revise, shorten, or evaluate prompts in the kit |
 | [factory-meeting](../../.agents/skills/factory-meeting/SKILL.md) | Claude facilitator | Run plain-language brainstorming meetings with local question batching |
 | [factory-security](../../.agents/skills/factory-security/SKILL.md) | Read-only auditor | Audit secrets/API keys, branch protection, and Actions permissions |
+| [factory-bot-auth](../../.agents/skills/factory-bot-auth/SKILL.md) | Claude (setup and login only) | Authenticate a GitHub App bot with a key kept out of git; never posts reviews |
 | [factory-docs](../../.agents/skills/factory-docs/SKILL.md) | Claude docs | Check and draft README/docs updates after features or merges |
 | [factory-setup](../../.agents/skills/factory-setup/SKILL.md) | Claude or Codex | Guided setup |
 
