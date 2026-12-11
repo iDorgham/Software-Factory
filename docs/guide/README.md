@@ -12,6 +12,7 @@ This is the one index for the docs. Start with the [project README](../../README
 6. [Sample project: Release Notes Page](06-sample-project.md) — a small end-to-end project to practice with.
 7. [Automation, policy, and evidence](07-automation-policy-and-evidence.md) — policy, decision check, PR evidence, and proof.
 8. [File naming and folder conventions](08-file-naming-and-folders.md) — where files go and how to name them.
+9. [GitHub Apps: set up the factory's bots](09-github-apps.md) — create the developer, reviewer and decision Apps, keep their keys out of git, and check their setup.
 
 ## Where things are
 
