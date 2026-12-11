@@ -79,7 +79,7 @@ Each role uses a separate identity. The trust boundary exists because Codex read
 
 **Reviewer permissions.** The policy gives the reviewer `issues: write` and read on everything else, and it excludes `pull_requests: write` because that allows approvals. A PR comment is an issue comment, so issues write is enough to post the evidence record.
 
-> **Status:** the reviewer login script now requests `pull_requests = 'read'`, matching this policy. The GitHub App's installed permissions must match too. If they are broader, only the owner can lower them, in the App settings.
+> **Status:** the reviewer login script is generated from the template and requests `issues: write`, with `pull_requests: read` and read on everything else. That matches this policy. The GitHub App's installed permissions must match too. If they are broader, only the owner can lower them, in the App settings.
 
 ## Current status
 

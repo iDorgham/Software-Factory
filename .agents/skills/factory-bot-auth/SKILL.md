@@ -17,6 +17,7 @@ Set up and run GitHub App bot logins for the Software Factory kit, add bots late
 | Fix a failed login or a key error | [Troubleshooting](#troubleshooting) |
 | Understand specs, tasks, identities or the decision check | [reference/factory-bots-and-specs.md](reference/factory-bots-and-specs.md) |
 | Harden the setup | [Security ideas](#security-ideas-ranked-by-value) |
+| Check that the skill's scripts still work | [Verify before reporting done](#verify-before-reporting-done) |
 
 ## When to use
 
@@ -56,10 +57,12 @@ Set up and run GitHub App bot logins for the Software Factory kit, add bots late
 
 | Item | Location | Git status |
 | --- | --- | --- |
-| Bot private key | `.secrets/<role>/<role>-auth-key.pem` | ignored (whole `/.secrets/` folder) |
-| Bot login script | `.secrets/<role>/<role>-auth.ps1` (finds its key beside itself) | ignored |
+| Bot private key, Repo choice | `.secrets/<role>/<role>-auth-key.pem` | ignored (whole `/.secrets/` folder) |
+| Bot private key, User choice | `%USERPROFILE%\.factory\bot-keys\<role>\<role>-auth-key.pem` | outside the repository |
+| Bot login script | `.secrets/<role>/<role>-auth.ps1` (reads its key from the chosen location) | ignored |
 | Shared token logic | `scripts/Get-FactoryBotToken.ps1` | tracked, no secrets |
 | Setup helper (IDs, key check, key import, login script) | `scripts/Find-FactoryAppIds.ps1` | tracked, read-only with GitHub |
+| Offline tests | `scripts/Test-FactoryBotAuth.ps1` | tracked, writes only to a temporary folder |
 | Per-bot wrapper template | `templates/bot-auth-wrapper.ps1` | tracked, placeholders only |
 | Factory background | `reference/factory-bots-and-specs.md` | tracked |
 | Policy identities and escalation list | `.factory/policy.yaml` on the base branch of each target repo | tracked there |
@@ -89,11 +92,17 @@ Use the helper. It finds the account type itself, so the steps work for a user-o
 
 2. **Copy the App ID.** It is under *About* on the App's settings page. The helper also reads it when the App is public.
 3. **Create the key.** On the same page, under *Private keys*, click *Generate a private key*. GitHub creates keys only in the web page, so the user must click it. The browser downloads a `.pem` file.
-4. **Move the key into the bot's folder.** The helper checks the file is a PEM private key, renames it to `<role>-auth-key.pem`, and never prints it:
+4. **Choose where the key lives, then move it.** Ask the user first. Do not pick a location yourself:
+   - **Repo** keeps the key in `.secrets\<role>\`. Git ignores it, and it stays in this worktree. Use it when the key only needs to work here.
+   - **User** moves the key to `%USERPROFILE%\.factory\bot-keys\<role>\`. Every worktree can use it, and deleting a worktree does not delete the key. It is outside the repository, so it cannot be committed by accident.
+
+   The helper then checks the file is a PEM private key that loads, renames it to `<role>-auth-key.pem`, removes inherited file access so only the user can read it, and never prints it:
 
    ```powershell
-   .\.agents\skills\factory-bot-auth\scripts\Find-FactoryAppIds.ps1 -ImportKeyFrom "$HOME\Downloads\<downloaded-file>.pem" -Role <role>
+   .\.agents\skills\factory-bot-auth\scripts\Find-FactoryAppIds.ps1 -ImportKeyFrom "$HOME\Downloads\<downloaded-file>.pem" -Role <role> -KeyLocation Repo
    ```
+
+   Use `-KeyLocation User` for the other choice.
 
 5. **Verify the key and get the installation ID.** This signs a request with the key and reads the App's identity and the installation for the repository. It mints no token:
 
@@ -127,14 +136,15 @@ Run it only when the user asks. Tokens expire in about an hour.
 2. Give it the fewest permissions the job needs. Read-only is the default.
 3. Get the App ID, App slug and installation ID with the helper (see above). These are identifiers, not secrets.
 4. Choose the role name, for example `docs`. If the bot acts as a new identity in the factory, add it to `identities` in `.factory/policy.yaml`. That file is an escalation path, so the owner merges the change. Walk through the checklist in the reference file.
-5. Write the filled login script with the helper. It checks every value first, and it refuses to overwrite an existing script:
+5. Write the filled login script with the helper, using the same key-location choice as step 6. It checks every value first. If a key already exists, it checks that key against GitHub before writing. It refuses to overwrite an existing script, and it notes whether the App is a listed identity in `.factory/policy.yaml`:
 
    ```powershell
-   .\.agents\skills\factory-bot-auth\scripts\Find-FactoryAppIds.ps1 -Scaffold -Role docs -Owner <owner> -Repo <repo> -AppSlug <app-slug> -AppId <app-id> -InstallationId <installation-id>
+   .\.agents\skills\factory-bot-auth\scripts\Find-FactoryAppIds.ps1 -Scaffold -Role docs -Owner <owner> -Repo <repo> -AppSlug <app-slug> -AppId <app-id> -InstallationId <installation-id> -KeyLocation Repo
    ```
 
-   This writes `.secrets\docs\docs-auth.ps1` with the values filled in. The role comes from the file name, so the script finds its key beside itself.
-6. Move the key in with the helper (see above). It becomes `.secrets\docs\docs-auth-key.pem`.
+   Add `-PermissionsJson` for the task's scopes. The default is read-only. The reviewer needs `'{"contents":"read","checks":"read","issues":"write","pull_requests":"read"}'`.
+
+6. Ask the user the key-location question from step 4 (Repo or User), then move the key with the helper. Use the same `-KeyLocation` in both commands.
 7. Confirm the key is ignored and not staged:
 
    ```powershell
@@ -162,7 +172,10 @@ The login script names the stage that failed, and gives no HTTP detail on purpos
 | --- | --- | --- |
 | "...while checking inputs" | The key is not at `.secrets\<role>\<role>-auth-key.pem`, or a placeholder is wrong | Check the file name and location. Run the helper's key import. |
 | "...while signing the App authentication request" | The key file is not a valid RSA PEM | Generate a new key in the App settings and import it again. |
+| "Key check failed before writing" (scaffold) | GitHub rejects the App ID or key, or the App is not installed on the repository | Re-run the helper with `-AppId` and `-KeyPath` to see the reason. Nothing was written. |
+| "The file has a PEM header, but its key does not load" | Truncated or corrupted download | Generate a new key in the App settings and import it again. The old one is untouched. |
 | "...while verifying the App identity" | App ID does not match the key, or the App slug is wrong | Re-run the helper with `-AppId` and `-KeyPath`. The key belongs to one App only. |
+| "Policy warning ... not in .factory/policy.yaml" | The App is not a listed identity in the repository's policy | The owner adds the identity through review. The bot should not act as an identity until then. |
 | "...while verifying the installation" | Wrong installation ID, or the installation is suspended | Re-run the helper without `-Repo` to list installation IDs. Check the Installations page. |
 | "...while requesting the installation token" | The request asks for more permission than the App has | Lower `PermissionsJson`, or the owner grants the permission in the App settings. |
 | "...while verifying repository scope" | The installation covers more than one repository | On the Installations page, set repository access to *Only select repositories*. |
@@ -181,7 +194,7 @@ If the stage is unclear, run the helper's key check first. It isolates the App I
 
 ## Security ideas (ranked by value)
 
-1. **Move the key out of the repository.** Put it in `%USERPROFILE%\.factory\bot-keys\`. Worktrees under `D:\worktrees\` then share one copy, and a deleted worktree cannot take the key with it. The scripts accept `-KeyPath`, so only the path changes.
+1. **Prefer the User key location when the key should outlive a worktree.** Choose `-KeyLocation User` at import. Worktrees under `D:\worktrees\` then share one copy, and a deleted worktree cannot take the key with it. Use Repo only when the key must stay with this worktree.
 2. **Encrypt the key at rest.** Use Windows DPAPI through `Microsoft.PowerShell.SecretManagement` with the SecretStore vault, or Windows Credential Manager. A stolen file is then useless without the user's login.
 3. **Restrict file permissions.** Remove inherited access and grant only the current user, for example `icacls <file> /inheritance:r /grant:r "$env:USERNAME:(R)"`.
 4. **Keep tokens short-lived and session-only.** They already expire in about an hour. Never persist `GH_TOKEN`. Clear it when the window closes.
@@ -194,8 +207,9 @@ If the stage is unclear, run the helper's key check first. It isolates the App I
 
 ## Verify before reporting done
 
-- `git check-ignore -v` lists every secret file.
+- Run the offline tests: `.\.agents\skills\factory-bot-auth\scripts\Test-FactoryBotAuth.ps1`. They check every script's parsing, the placeholder guard, scaffold validation and overwrite refusal, the key-location choice, the policy check, and every import refusal. They touch only a temporary folder.
+- Run `-IncludeNetwork` when GitHub is reachable. It sends a throwaway key to GitHub and checks that it is rejected cleanly.
+- `git check-ignore -v` lists every secret file. The test suite checks this too.
 - `git status --short` does not show `.secrets/`.
-- Each script parses with zero errors: `[System.Management.Automation.Language.Parser]::ParseFile(...)`.
 - `node scripts/check-kit.mjs` passes after any change to the skill's Markdown or links.
-- Report the exact commands and results. Say when a live login was not tested.
+- Report the exact commands and results. Say when a live login was not tested. A live login needs the user's real key and an explicit request.
