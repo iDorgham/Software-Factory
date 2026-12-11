@@ -48,8 +48,10 @@ concurrency:
 
 jobs:
   decide:
-    # Skip comments on plain issues; every other event is evaluated.
-    if: github.event_name != 'issue_comment' || github.event.issue.pull_request
+    # Skip comments on plain issues and unrelated PR comments.
+    if: >-
+      (github.event_name != 'issue_comment' || github.event.issue.pull_request) &&
+      (github.event_name != 'issue_comment' || contains(github.event.comment.body, '/factory') || contains(github.event.comment.body, 'factory-evidence:v1'))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions: {}
@@ -85,3 +87,4 @@ jobs:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           FACTORY_PR: ${{ inputs.pr }}
         run: node .github/factory/decision.mjs
+
