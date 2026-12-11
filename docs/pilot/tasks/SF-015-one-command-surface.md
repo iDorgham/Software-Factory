@@ -20,8 +20,8 @@ release_target: none authorized yet
 
 **Criteria:**
 - AC-01: An action pointing at a missing skill fails the kit check. So does an agent naming a missing skill, and a command and skill with the same name (AL-08).
-- AC-02: No active document (outside `docs/report/**` and this task's "Already done" note) mentions a removed command or agent.
+- AC-02: No active document (outside `docs/report/**` and this task's "Already done" note) mentions a removed command file or removed agent entry point. References to retained skills with the same name are allowed.
 - AC-03: The template files exist and contain the three sections named in step 2. The kit check fails if either is missing.
-- AC-04: `scripts/export-factory-kit.mjs` produces a copy whose docs match the merged guides, checked by a dry run.
+- AC-04: `scripts/export-factory-kit.mjs` produces a copy whose docs match the merged guides, checked by a dry run and an apply-to-temp comparison.
 
-**Verification:** `node scripts/check-kit.mjs` with a seeded bad action, a seeded bad agent skill and a seeded duplicate name; search for each removed name in active docs (excluding `docs/report/**` and this task file's "Already done" note); `node scripts/export-factory-kit.mjs <tmp> --apply`, then compare the copied docs with the merged guides and remove `<tmp>`.
+**Verification:** `node scripts/check-kit.mjs` with a seeded bad action, a seeded bad agent skill and a seeded duplicate name; confirm `check-kit` fails when either template is missing or lacks a required section; search for each removed command/agent entry point in active docs (excluding `docs/report/**` and this task file's "Already done" note); run `node scripts/export-factory-kit.mjs <tmp> --dry-run`, then `--apply` to `<tmp>`, compare the copied docs with the merged guides, and remove `<tmp>`.

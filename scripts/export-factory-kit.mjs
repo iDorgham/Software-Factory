@@ -67,9 +67,7 @@ const includePaths = [
   'docs/automation',
   'docs/design',
   'docs/pilot/ACCEPTANCE-MATRIX.md',
-  'docs/pilot/PILOT-INVENTORY.md',
   'docs/pilot/tasks',
-  'docs/report',
   'scripts/check-kit.mjs',
   'scripts/export-factory-kit.mjs',
 ];

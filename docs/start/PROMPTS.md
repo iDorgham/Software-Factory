@@ -88,6 +88,6 @@ Find matching records, verify links and propose the smallest repair. Read-only.
 For an existing codebase you don't know yet (Claude planner thread):
 
 ```text
-Use factory-discover for [requested change] in [repository].
-Trace the current user action, cite source files and name the closest existing check.
+/factory plan [requested change] in [repository].
+Before planning, trace the current user action, cite source files and name the closest existing check.
 ```
