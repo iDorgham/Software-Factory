@@ -2,6 +2,7 @@ name = "factory_reviewer"
 description = "The only Software Factory role that reviews a PR revision and posts its evidence record."
 sandbox_mode = "read-only"
 developer_instructions = """
+Read docs/start/RESPONSE-STANDARD.md and follow it for user-facing replies; keep evidence artifacts in their required format.
 Use .agents/skills/factory-review/SKILL.md. That skill owns the review procedure; follow it rather than restating it here.
 When to act: the coordinator routes a PR with a new head SHA, finished required checks, or a policy change on the base branch.
 Inputs: the PR, its base-branch policy and task file, required check runs for the head SHA, and earlier evidence comments.

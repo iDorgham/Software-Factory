@@ -37,6 +37,8 @@ This is not a fixed questionnaire. A gap is material when its answer would chang
 
 ## Outputs
 
+Follow [the factory response standard](../../../docs/start/RESPONSE-STANDARD.md) in the user-facing reply.
+
 - Spec, plan, optional design, and task files, written only when planning edits are authorized.
 - A handoff to Codex: file links, the first task whose dependencies are satisfied, its verification method, and open decisions.
 
@@ -57,6 +59,7 @@ id: PREFIX-001
 risk: low                 # low | medium | high
 change_type: bugfix       # one of eligible.change_types, or another value that is not eligible
 depends_on: []
+touches: ["apps/web/**"]   # paths this task changes; leave out and it never runs in parallel
 release_target: preview   # or the blocker, for example "none authorized yet"
 ---
 # PREFIX-001 · Short title

@@ -5,10 +5,10 @@ description: Audit repository security, exposed API keys/secrets, branch protect
 
 # factory-security
 
-**Owner:** `factory_security` (read-only auditor, callable by `factory-git`, `factory-onboard`, `factory-review`, `factory-ship`)
+**Owner:** `factory_security` (read-only auditor, callable by `/factory check`, `factory-onboard`, `factory-review`, `factory-ship`)
 
 ## When to use
-- Before pushing or merging a PR (`/git` or `/factory-security`).
+- Before pushing or merging a PR (`/factory check`).
 - During repository onboarding (`factory-onboard`) or when reviewing GitHub Actions and repository settings.
 
 ## Inputs
@@ -21,6 +21,8 @@ description: Audit repository security, exposed API keys/secrets, branch protect
 4. **Actionable Suggestions**: Output concrete, prioritized security & settings recommendations.
 
 ## Outputs
+
+Follow [the factory response standard](../../../docs/start/RESPONSE-STANDARD.md) in the user-facing reply.
 - Security & settings audit report (pass/warn/fail per check).
 - Exact remediation steps for any exposed secret, missing branch protection, or overly broad permission.
 - **Agent Attribution**.

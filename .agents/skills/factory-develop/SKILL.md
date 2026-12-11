@@ -26,6 +26,8 @@ Codex hands over a ready task, or a review finding or failed check returns a tas
 
 ## Outputs
 
+Follow [the factory response standard](../../../docs/start/RESPONSE-STANDARD.md) in the user-facing reply.
+
 A handoff to Codex with the task and issue links, PR link when available, current head SHA, one line per criterion (command or interaction, actual result, evidence location), skipped checks, and any uncommitted local changes named explicitly.
 
 ## Must not change

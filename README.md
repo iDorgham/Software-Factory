@@ -4,137 +4,136 @@
 
 # Software Factory
 
-**Specify -> plan -> build -> review -> ship -> verify**
+**You decide what to build. The factory builds it, checks it, and merges the safe work.**
 
-Turn a clear request into a small, reviewable change and follow it through release with evidence.
-
-[Comprehensive guide](docs/guide/README.md) · [Get started](docs/start/SETUP.md) · [Copy the prompts](docs/start/PROMPTS.md) · [Commands & skills](docs/guide/03-commands-and-skills.md) · [Workflow](diagrams/00-software-factory-master.png)
+[What we want](#what-we-want-this-tool-to-do) · [Background loop](#how-the-background-loop-works) · [Where we are](#where-we-are) · [Use it today](#use-it-today) · [Guide](docs/guide/README.md) · [Get started](docs/start/SETUP.md)
 
 <br>
 
-![Status: pilot-ready](https://img.shields.io/badge/status-pilot--ready-5e6ad2?style=flat-square)
-![Dashboard: local prototype](https://img.shields.io/badge/dashboard-local%20prototype-5e6ad2?style=flat-square)
-![Data: synthetic](https://img.shields.io/badge/data-synthetic-64748b?style=flat-square)
+![Status: building the background loop](https://img.shields.io/badge/status-building%20the%20background%20loop-5e6ad2?style=flat-square)
+![Dashboard: local prototype](https://img.shields.io/badge/dashboard-local%20prototype-64748b?style=flat-square)
 ![Languages: English and Arabic](https://img.shields.io/badge/languages-English%20%7C%20Arabic-64748b?style=flat-square)
 
 </div>
 
+## What we want this tool to do
+
+Building software with AI agents still means a lot of pushing: start this, copy that to the reviewer, check the tests, ask for a fix, merge, start the next one. We want the factory to do that pushing.
+
+**You think and plan your software. The factory does most of the work, in the background, and stops only when something is serious enough to need you.**
+
+1. **You give a goal.** For an app, a feature or a fix.
+2. **It plans.** It writes a short plan and splits it into small tasks. You approve it once.
+3. **It builds.** Each task gets its own workspace, so two can be built at the same time.
+4. **It checks its own work.** Tests, every requirement, and an independent review by a different AI. It fixes what fails.
+5. **It ships the safe part.** Low-risk changes merge by themselves, then the next task starts.
+6. **It asks you only for what matters.** One clear question or approval, while it keeps working on everything else.
+7. **You can see it all** on one dashboard that shows what is really happening.
+
+Success looks like this: you spend your time on decisions, and come back to finished, tested work with proof.
+
 > [!IMPORTANT]
-> The dashboard is a local prototype that uses sample data. Its GitHub and Linear sources are not connected, and approval controls are preview-only. The guides and automation templates are ready for a pilot; configure and verify repository access, permissions, CI, and a release target before enabling any live workflow.
+> The background loop is **designed and partly set up, not running yet**. Today you drive the same steps by prompting Claude and Codex in T3 Code, and the dashboard shows sample data. See [where we are](#where-we-are).
 
-## What's in this repo
+## How the background loop works
 
-Software Factory is a spec-driven workflow kit for T3 Code + Claude + Codex + Linear + GitHub. It includes:
+```mermaid
+flowchart TD
+    A([You: a goal]) --> B[Plan and small tasks]
+    B --> C{Is the task clear?}
+    C -- No --> ASK([Asks you one question])
+    C -- Yes --> D[Claude builds it]
+    D --> E[Check every requirement and run tests]
+    E -- Something fails --> D
+    E --> F[Codex reviews it]
+    F -- Changes needed --> D
+    F --> G{Low risk and all green?}
+    G -- Yes --> H[GitHub merges it]
+    G -- No --> OWNER([Waits for your approval])
+    H --> I([Next task])
+```
 
-- **Comprehensive guide** (`docs/guide/`) with sectioned how-to docs and a fast sample project.
-- **PRD + product spec** (`PRODUCT.md`, `docs/design/SPEC.md`) and workflow/design docs.
-- **Agent kit**: shared skills, Claude agents/commands/skill entry points, Codex agents.
-- **Automation templates**: policy, PR evidence, decision-check logic/tests, and wiring guides.
-- **Local dashboard prototype** (`apps/dashboard/`) with synthetic data (English/Arabic, RTL/LTR).
+The loop wakes every 30 minutes, and whenever checks finish. It reads where each task stands, takes the next step, and goes back to sleep. It needs your computer on with T3 Code running.
 
-## The idea
+### When it stops for you
 
-Software Factory coordinates work across **T3 Code**, Claude, Codex, Linear, GitHub, and the repository's existing CI and release process.
+| It stops for | What you get |
+|---|---|
+| A product decision that is not clear | Two or three options and a recommendation |
+| Login, secrets, payments, personal data, database changes | The risk and the exact approval it needs |
+| Releasing to real users, or anything that cannot be undone | A checklist and how to roll back |
+| A high-risk change, or a change to the factory's own rules | The evidence and a link to decide |
+| Claude and Codex disagree on something risky | Both opinions |
+| It is stuck: the same failure three times, a broken `main`, or three things already waiting | What failed and the smallest next step |
+| Something only a person can judge, such as look or wording | A preview to pass or fail |
 
-- **Claude** prepares the plan and implements the task on its feature branch.
-- **Codex** checks readiness, coordinates the handoff, reviews evidence, and follows shipping and verification.
-- **Linear** tracks planning and task status. **GitHub** tracks issues, code, checks, and pull requests.
-- **The repository owner** keeps control of permissions and product decisions.
+A failing test with an obvious fix, a review nit or an outdated branch does not stop it.
 
-"Shipped" means the change has been checked on its intended target. A pull request can be ready while release verification is still pending.
+### Rules it keeps
 
-## How the workflow moves
+- **Whoever writes the code does not review it.** Claude builds; Codex reviews.
+- **Nothing merges on its own** without green checks, an independent review and low risk.
+- **Missing proof means no.** Unknown is shown as unknown, never as success.
+- **One source of truth.** The loop and the dashboard read the same state, so they cannot disagree.
+- **You stay in charge.** Only you approve risky changes, releases and permissions.
 
-| Phase | What happens | Main output |
-|---|---|---|
-| **1. Plan and prepare** | Agree on outcome, scope, acceptance criteria, risks, and task split. | Versioned spec/plan/task files with IDs |
-| **2. Development loop** | Implement one ready task, run checks, and revise the same branch/PR after failures. | PR + checks + revisions |
-| **3. Approve by policy** | Assess current revision against policy and required evidence; route exceptions to owner. | Evidence record / owner decision |
-| **4. Ship and verify** | Merge/release through authorized path and verify behavior on target. | Release + verification evidence |
+## Where we are
+
+| Piece | Status |
+|---|---|
+| Plan, build and review by prompting agents | ✅ Works today |
+| Automatic tests and a protected `main` branch | ✅ Works today |
+| Separate bot accounts for developer, reviewer and decision | 🟡 Created; sign-in on the factory computer is not finished |
+| Decision check (says whether a change may merge) | 🟡 Report-only. Works when run by hand; automatic runs need one GitHub setting |
+| Agents that check a task before building and each requirement after | 🟡 Added, not yet tried on a real task |
+| Automatic review and automatic fixing | ⬜ Planned |
+| Background loop, two tasks at once | ⬜ Planned |
+| Automatic merging of low-risk changes | ⬜ Planned; stays off until proven |
+| Live dashboard | ⬜ Planned; shows sample data today |
+
+The full design is in the [background loop spec](docs/design/BACKGROUND-LOOP-SPEC.md), and the build order, including the few steps only you can do, is in the [plan](docs/design/BACKGROUND-LOOP-PLAN.md).
+
+## Who does what
+
+| Who | Job |
+|---|---|
+| **You** | Decide what to build, and answer the serious checkups |
+| **Claude** | Plans and writes the code |
+| **Codex** | Coordinates the work and reviews it |
+| **T3 Code** | Where the agents run, each task in its own thread and worktree |
+| **GitHub** | Holds the code, runs the tests and merges |
+| **Linear** | Tracks what each task's status is |
+
+"Shipped" means the change has been checked where it is used. A merged change is not shipped until that check passes.
+
+## Use it today
+
+Until the loop is running, you run the same steps yourself in T3 Code:
+
+| Step | Prompt or command |
+|---|---|
+| 1. Set up the repository | `/factory setup` |
+| 2. Plan the work | `/factory plan <your goal>` |
+| 3. Publish one ready task (Codex) | `Use factory-coordinate to review this plan and preview publishing one ready task.` |
+| 4. Build it | `/factory build <task ID>` |
+| 5. Check it yourself | `/factory check` |
+| 6. Independent review (Codex) | `Use factory-review for this PR.` |
+| 7. See what is next | `/factory status` |
+| 8. Release and verify (Codex) | `Use factory-ship for this PR.` |
+
+There is one command, `/factory`; run it with no words if you are not sure where to start. All prompts are in [PROMPTS.md](docs/start/PROMPTS.md), and there is a [practice project](docs/guide/06-sample-project.md).
 
 ![Full workflow from planning through the development loop to verified shipping](diagrams/00-software-factory-master.png)
 
-[Open the editable workflow diagram](diagrams/00-software-factory-master.svg) · [Browse focused diagrams](diagrams/README.md)
+## Dashboard
 
-### The development loop
+The dashboard will be the control room for the loop: what needs you, what is running now, and where every task stands. It will be view-only; you act through its links to GitHub and Linear.
 
-When a check fails or review finds a blocker, Claude updates the **same branch and pull request**. A new commit or policy-version change requires fresh evidence.
-
-![Build, check, review, and revision loop](diagrams/04-review-loops.svg)
-
-## Agents, subagents, skills, and commands
-
-### Claude subagents (`.claude/agents`)
-
-| Agent | Purpose |
-|---|---|
-| `factory-planner` | Turns ideas into spec/design/plan/task files with IDs, risk, and acceptance checks. |
-| `factory-developer` | Implements one ready task on its assigned branch and reports evidence. |
-| `factory-discovery` | Inspects an existing codebase before planning when behavior/conventions are unknown. |
-| `factory-facilitator` | Runs plain-language brainstorming/meeting flow and batches questions. |
-| `factory-docs` | Checks/updates docs after features or merges. |
-| `factory-security` | Scans for secrets/API keys, permission risks, and repo security gaps. |
-| `factory-triage` | Triages issues and routes work to the right owner/flow. |
-| `factory-verify` | Runs isolated test/build verification for implementation work. |
-
-### Codex agents (`.codex/agents`)
-
-| Agent | Purpose | Boundary |
-|---|---|---|
-| `factory-coordinator` | Coordinates readiness, publish, ship, and sync follow-through. | Authorized writes only; owner controls merge/deploy decisions. |
-| `factory-reconciler` | Diagnoses missing/duplicate/drifting Linear/GitHub/task records. | Read-only. |
-| `factory-reviewer` | Reviews current PR revision and posts evidence record. | Read-only; no merge/approve/decision-check publish. |
-
-### Shared skills (`.agents/skills`) — source of truth
-
-| Skill | Owner | What it does |
-|---|---|---|
-| `factory-meeting` | Claude | Plain-language discovery/brainstorming; produces planning handoff. |
-| `factory-discover` | Claude | Codebase discovery before planning. |
-| `factory-plan` | Claude | Creates spec, design, plan, and task files. |
-| `factory-develop` | Claude | Implements/fixes/polishes a ready task on its branch. |
-| `factory-docs` | Claude | Detects doc drift and drafts updates. |
-| `factory-security` | Claude | Security/secret/permission audit. |
-| `factory-prompt-engineering` | Claude | Improves prompts/skills without weakening boundaries. |
-| `factory-setup` | Claude/Codex | Guided setup; fills TODOs and automates safe setup steps. |
-| `factory-onboard` | Codex | Prepares repo for pilot (Pilot Ready gate). |
-| `factory-coordinate` | Codex | Readiness checks and handoff coordination. |
-| `factory-publish` | Codex | Preview/publish ready task to Linear + GitHub (deduped). |
-| `factory-reconcile` | Codex | Read-only record reconciliation/diagnosis. |
-| `factory-review` | Codex | Posts PR evidence record for current head SHA. |
-| `factory-ship` | Codex | Tracks authorized merge/release to verified behavior. |
-
-### Claude skill entry points (`.claude/skills`)
-
-Claude-exposed skill entry points: `factory-develop`, `factory-discover`, `factory-docs`, `factory-meeting`, `factory-plan`, `factory-prompt-engineering`, `factory-security`.
-
-Retired Claude entry points are kept under `.claude/retired-skills/` (coordinate/publish/ship/review) and point to shared skills.
-
-### Slash commands / command intents (`.claude/commands`)
-
-| Command | Owner | Purpose |
-|---|---|---|
-| `/factory-dev` | Claude developer | Implement a ready task (dev intent) with suggestions + next-task prompt. |
-| `/factory-build` | Claude developer | Build/fix/polish/maintain a ready task (build intent). |
-| `/factory-check` | Current thread (self-check) | Local tests/kit/critique/security check; **not** official review. |
-| `/factory-git` | Claude (commit/push) / Codex (merge/release) | Git actions with role boundaries and safety checks. |
-| `/factory-review` | Codex reviewer only | Route PR revision for evidence record (Claude must not run official review). |
-| `/factory-ship` | Codex coordinator only | Track authorized merge/release; requires owner authorization + PR/head SHA. |
-| `/factory-status` | Codex coordinator / read-only | Report stage, blockers, checks, and next action with evidence. |
-| `/factory-sync` | Current thread / reconciler | Report record drift; repairs routed to reconciler/coordinator. |
-| `/factory-help` | Any thread | Explain roles/workflow/permissions from repo sources. |
-
-> Some factory capabilities are invoked by skill name (not slash command files), e.g. `factory-meeting`, `factory-plan`, `factory-discover`, `factory-docs`, `factory-security`, `factory-publish`, `factory-reconcile`. See [Commands & skills guide](docs/guide/03-commands-and-skills.md).
-
-## Dashboard preview (local prototype)
-
-The dashboard prototype brings project phases, task plan, and PR review into one workspace. It supports English and Arabic (RTL). Data is synthetic and no providers are connected.
+Today it is a local prototype with sample data and no live connections, in English and Arabic.
 
 ![Software Factory dashboard showing the project phases, task plan, and preview-only pull request review](assets/dashboard-overview.png)
 
 <p align="center"><sub>Sample data · local prototype · no live provider connections</sub></p>
-
-### Run locally
 
 ```bash
 cd apps/dashboard
@@ -142,78 +141,21 @@ npm install
 npm run dev
 ```
 
-Dashboard details: [docs/guide/04-dashboard.md](docs/guide/04-dashboard.md) and [apps/dashboard/README.md](apps/dashboard/README.md).
+More in the [dashboard guide](docs/guide/04-dashboard.md).
 
-## Evidence and decision boundaries
+## What's in this repo
 
-Codex assesses the latest PR revision against acceptance criteria and [policy](docs/automation/POLICY.md). Evidence is tied to the current head SHA and policy version; a new commit requires fresh evidence.
-
-| Result | Meaning |
+| Folder | What it holds |
 |---|---|
-| **Waiting** | Evidence missing, pending, or stale. |
-| **Changes requested** | Check/criterion failed; revise same PR. |
-| **Owner review** | Owner must make a product/risk decision. |
-| **Eligible for confirmation** | Policy/evidence pass for an owner-controlled confirmation path. |
+| `docs/guide/` | The [step-by-step guide](docs/guide/README.md) |
+| `docs/design/` | Specs and plans, including the [background loop](docs/design/BACKGROUND-LOOP-SPEC.md) |
+| `docs/start/` | [Setup](docs/start/SETUP.md), prompts and the [agent kit](docs/start/AGENT-KIT.md) |
+| `docs/automation/` | [Merge policy](docs/automation/POLICY.md), decision check and evidence templates |
+| `docs/pilot/` | Task files and acceptance checks |
+| `.agents/skills/` | Shared skills: the instructions every agent follows |
+| `.claude/` | The `/factory` command and Claude's three agents |
+| `.codex/agents/` | Codex's coordinator, reviewer, reconciler and task checker |
+| `apps/dashboard/` | The dashboard prototype |
+| `scripts/check-kit.mjs` | Checks that links and skills still fit together |
 
-The decision check is written and unit-tested but not a live installed integration by default. Use [report-only review](docs/automation/REPORT-ONLY-GATE.md) first.
-
-## Planning and execution records
-
-**Linear holds planning/status. GitHub holds execution.** The task ID connects task file, Linear item, GitHub issue, branch, and PR.
-
-```text
-Plan -> Task ID -> Linear item -> GitHub issue -> branch -> PR
-     -> commit/checks -> evidence -> release -> verification
-```
-
-## Documentation & improvements
-
-- **Comprehensive guide:** [docs/guide/README.md](docs/guide/README.md) (overview, roles, commands, dashboard, setup, sample project, automation/evidence, naming conventions).
-- **Sample project:** [Release Notes Page](docs/guide/06-sample-project.md) — a fast 1-task practice flow.
-- **Naming/folder templates:** [docs/guide/08-file-naming-and-folders.md](docs/guide/08-file-naming-and-folders.md).
-- **PRD:** [PRODUCT.md](PRODUCT.md). **Detailed spec:** [docs/design/SPEC.md](docs/design/SPEC.md).
-- **Wiring/checklists:** [docs/automation/WIRING-GUIDE.md](docs/automation/WIRING-GUIDE.md), [docs/automation/TODO-SETUP-GUIDE.md](docs/automation/TODO-SETUP-GUIDE.md).
-
-## Repository map
-
-```text
-README.md                 Project overview (this file)
-PRODUCT.md                PRD summary
-AGENTS.md / CLAUDE.md     Project instructions for Codex and Claude
-apps/dashboard/           Local React/Vite dashboard prototype (synthetic data)
-assets/                   README artwork and dashboard screenshot
-diagrams/                 Workflow and handoff diagrams
-docs/
-  guide/                  Comprehensive sectioned guide + sample project
-  start/                  Setup, prompts, agent kit, command cheat sheet
-  design/                 Specs, workflow, dashboard design/read model, plans
-  automation/             Policy, decision check, handoff, evidence templates
-  pilot/                  Pilot inventory, tasks, acceptance matrix
-  report/                 Historical audits/reviews
-.agents/skills/           Shared factory skills (source of truth)
-.claude/                  Claude agents, commands, skill entry points, retired entries
-.codex/agents/            Codex coordinator, reconciler, reviewer
-.github/                  Workflow/script wiring copies
-scripts/check-kit.mjs     Kit integrity check (links/anchors/skills/pointers)
-```
-
-## Command-first workflow (prompts)
-
-Use these commands/prompts in T3 Code (same repo + base branch):
-
-1. /factory-setup — scan TODOs, fill confirmed policy/workflow values, automate safe gh steps.
-2. /actory-plan (skill prompt) — create spec/plan/tasks with IDs, risk, acceptance checks.
-3. /actory-coordinate + /actory-publish (Codex) — preview, then authorized publish.
-4. /factory-dev — implement one ready task on one branch; return checks + PR/head SHA.
-5. /factory-check — local self-check (not official review).
-6. /factory-review — Codex reviewer posts evidence record for current head SHA.
-7. /factory-status / /factory-sync — track state and record drift.
-8. /factory-ship — authorized merge/release/verification follow-through.
-
-Full copy-paste prompts: [docs/start/PROMPTS.md](docs/start/PROMPTS.md)
-
-## What a successful pilot proves
-
-A first run produces one ready task, one linked execution issue, one reviewed pull request, and an evidence record for the current revision. If the repository has an authorized release target, it also records the deployed revision and a successful check of the changed behavior there.
-
-Start with one repository and one small task. Preview the handoff, open a draft PR, and use report-only review before enabling any automated confirmation.
+Every agent, skill and command is listed in [commands and skills](docs/guide/03-commands-and-skills.md). The product requirements are in [PRODUCT.md](PRODUCT.md).

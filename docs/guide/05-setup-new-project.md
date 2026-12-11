@@ -9,9 +9,9 @@ This guide gets a new project ready to use the Software Factory kit.
 | **Solo / one account** | You are learning or doing everything yourself | `report-only`, manual merge/approval |
 | **Separated identities** | Claude/Codex/owner are different actors and you want real automation boundaries | `report-only` first, then publish after a clean proof |
 
-## 0) Preferred: run /factory-setup
+## 0) Preferred: run `/factory setup`
 
-In T3 Code, run /factory-setup and tell it whether this is a new or existing repo. It will scan TODOs, fill confirmed policy/workflow values, and automate safe gh/file steps (with Yes/No confirmation). Use the manual steps below as fallback.
+In T3 Code, run `/factory setup` and tell it whether this is a new or existing repo. It will scan TODOs, fill confirmed policy/workflow values, and automate safe gh/file steps (with Yes/No confirmation). Use the manual steps below as fallback.
 
 ## 1) Create the project folder/repo
 

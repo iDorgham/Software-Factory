@@ -7,6 +7,8 @@ release_target: none authorized yet
 ---
 # SF-012 · Merge-when-green rules
 
+**Deferred (11 December 2026):** the owner chose automatic merging for low-risk changes only ([background loop](../../design/BACKGROUND-LOOP-SPEC.md)). Do not start this without a new decision.
+
 **Outcome:** The decision check passes any green, reviewed PR unless a case ticked in [REVIEW-CASES.md](../../automation/REVIEW-CASES.md) applies.
 
 **Scope:** `decision-core.mjs` (both copies), its tests, the review-case reader, the policy file and template, the task file format, and the policy docs.

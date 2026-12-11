@@ -68,8 +68,6 @@ const includePaths = [
   'docs/design',
   'docs/pilot/ACCEPTANCE-MATRIX.md',
   'docs/pilot/tasks',
-  'docs/tasks',
-  'docs/archive',
   'scripts/check-kit.mjs',
   'scripts/export-factory-kit.mjs',
 ];
@@ -120,44 +118,8 @@ function sanitizeExportContent(relNorm, content) {
   if (relNorm === '.github/workflows/factory-decision.yml') {
     return content.replace(/workflows:\s*\[[^\]]*\]/, 'workflows: ["TODO_REQUIRED_CI_WORKFLOW_NAME"]');
   }
-  if (relNorm === 'docs/automation/TODO-SETUP-GUIDE.md') {
-    return content
-      .replace(/^> \*\*Status note.*$/m, '> **Status note:** Fill `.factory/policy.yaml` and `.github/workflows/factory-decision.yml` with your real repo/team/check values, then install the GitHub App and add the Actions variable/secret before publish mode.')
-      .replaceAll('iDorgham/Software-Factory', 'OWNER/REPO')
-      .replaceAll('https://github.com/iDorgham/Software-Factory', 'https://github.com/OWNER/REPO')
-      .replaceAll('https://github.com/iDorgham', 'https://github.com/<owner-login>')
-      .replaceAll('iDorgham', '<owner-login>')
-      .replaceAll('https://linear.app/mediabubble/project/software-factory-977570ff23e7/', 'https://linear.app/<workspace>/project/<project>')
-      .replaceAll('developers-DEV', 'TEAM-KEY')
-      .replace(/PR #\d+/g, 'your PR')
-      .replaceAll('`kit-check` (matches the PR check name observed on this repo\'s PR checks).', '`TODO_REQUIRED_CHECK_NAME` (use the exact PR check-run name from your repo).')
-      .replaceAll('`kit-check` (matches the PR check name observed on PR #9).', '`TODO_REQUIRED_CHECK_NAME` (use the exact PR check-run name from your repo).')
-      .replaceAll('`kit-check`', '`TODO_REQUIRED_CHECK_NAME`')
-      .replace(/\bkit-check\b(?!\.ya?ml)/g, 'TODO_REQUIRED_CHECK_NAME')
-      // "Kit check" is both the kit workflow's top-level name: and the kit job's check-run name.
-      // Trigger wording refers to the workflow name, so it gets its own placeholder; everything
-      // else (policy required_checks, PR checks, §1.7) refers to the check-run name.
-      .replaceAll('(currently `Kit check`)', '(currently `TODO_REQUIRED_CI_WORKFLOW_NAME`)')
-      .replaceAll('trigger for `Kit check`', 'trigger for `TODO_REQUIRED_CI_WORKFLOW_NAME`')
-      .replaceAll('no `Kit check` trigger', 'no `TODO_REQUIRED_CI_WORKFLOW_NAME` trigger')
-      .replaceAll('`Kit check`', '`TODO_REQUIRED_CHECK_NAME`')
-      .replaceAll('Kit check', 'TODO_REQUIRED_CHECK_NAME')
-      .replaceAll(' (this repo)', '')
-      .replaceAll('(solo/report-only for this repo)', '(solo/report-only)')
-      .replaceAll('| Configured | `owner` = human owner GitHub login (final decision maker) |', '| TODO | `owner` = human owner GitHub login (final decision maker) |')
-      .replaceAll('| Configured | `linear_team` = Linear team key/name |', '| TODO | `linear_team` = Linear team key/name |')
-      .replaceAll('| Configured | `linear_project` = Linear project URL |', '| TODO | `linear_project` = Linear project URL |')
-      .replaceAll('| Configured (solo/report-only) | `developer` identity; must be separate before publish mode |', '| TODO | `developer` identity; must be separate before publish mode |')
-      .replaceAll('| Configured (solo/report-only) | `reviewer` identity; must be separate before publish mode |', '| TODO | `reviewer` identity; must be separate before publish mode |')
-      .replaceAll('| Configured | `required_checks[0].name` = exact PR check-run name |', '| TODO | `required_checks[0].name` = exact PR check-run name |')
-      .replaceAll('| Configured | `workflows` = exact workflow name(s) that publish required checks |', '| TODO | `workflows` = exact workflow name(s) that publish required checks |')
-      .replaceAll('- [x] Set `owner` in `.factory/policy.yaml`', '- [ ] Set `owner` in `.factory/policy.yaml`')
-      .replaceAll('- [x] Set `linear_team` in `.factory/policy.yaml`', '- [ ] Set `linear_team` in `.factory/policy.yaml`')
-      .replaceAll('- [x] Set `linear_project` in `.factory/policy.yaml`', '- [ ] Set `linear_project` in `.factory/policy.yaml`')
-      .replaceAll('- [x] Set `identities.developer` in `.factory/policy.yaml`', '- [ ] Set `identities.developer` in `.factory/policy.yaml`')
-      .replaceAll('- [x] Set `identities.reviewer` in `.factory/policy.yaml`', '- [ ] Set `identities.reviewer` in `.factory/policy.yaml`')
-      .replaceAll('- [x] Set `required_checks[0].name` in `.factory/policy.yaml`', '- [ ] Set `required_checks[0].name` in `.factory/policy.yaml`')
-      .replaceAll('- [x] Set workflow name in `.github/workflows/factory-decision.yml`', '- [ ] Set workflow name in `.github/workflows/factory-decision.yml`');
+  if (relNorm === 'docs/automation/WIRING-GUIDE.md') {
+    return content.replaceAll('iDorgham/Software-Factory', 'OWNER/REPO');
   }
   return content;
 }
@@ -194,7 +156,7 @@ for (const rel of unique) {
     continue;
   }
   mkdirSync(dirname(dest), { recursive: true });
-  if (relNorm === '.factory/policy.yaml' || relNorm === '.github/workflows/factory-decision.yml' || relNorm === 'docs/automation/TODO-SETUP-GUIDE.md') {
+  if (relNorm === '.factory/policy.yaml' || relNorm === '.github/workflows/factory-decision.yml' || relNorm === 'docs/automation/WIRING-GUIDE.md') {
     writeFileSync(dest, sanitizeExportContent(relNorm, readFileSync(src, 'utf8')));
   } else {
     cpSync(src, dest, { force: true });

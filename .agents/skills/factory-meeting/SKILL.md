@@ -25,6 +25,8 @@ description: Run a plain-language brainstorming or planning meeting, collecting 
 4. **Handoff**: Hand off the approved summary to [factory-plan](../factory-plan/SKILL.md) to create the spec, design, and task files.
 
 ## Outputs
+
+Follow [the factory response standard](../../../docs/start/RESPONSE-STANDARD.md) in the user-facing reply.
 - Single-batch plain-language questionnaire (if answers are needed).
 - 3-Line Executive Summary + agreed scope ready for `factory-plan`.
 - **Agent Attribution**.

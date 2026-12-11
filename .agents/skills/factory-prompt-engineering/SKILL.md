@@ -25,6 +25,8 @@ Writing, revising, shortening, or evaluating a prompt in this kit: a shared skil
 
 ## Outputs
 
+Follow [the factory response standard](../../../docs/start/RESPONSE-STANDARD.md) in the user-facing reply.
+
 - For writing, revising, or shortening: the prompt and a short record of the comparison or baseline on the representative requests.
 - For evaluation-only requests: findings and recommendations on the representative requests, with no prompt edit.
 

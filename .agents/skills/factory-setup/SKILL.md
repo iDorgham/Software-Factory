@@ -8,7 +8,7 @@ description: Guide a user through Software Factory setup (GitHub, Linear, T3 Cod
 ## When to use
 
 - User asks to set up Software Factory, configure GitHub/Linear/T3 Code, fill TODOs, or prepare automation.
-- Before first pilot run when `.factory/policy.yaml`, `.github/workflows/factory-decision.yml`, or `docs/automation/TODO-SETUP-GUIDE.md` still has placeholders.
+- Before first pilot run when `.factory/policy.yaml`, or `.github/workflows/factory-decision.yml` still has placeholders.
 - When creating a new repo and wiring the development loop.
 
 ## Inputs
@@ -16,11 +16,11 @@ description: Guide a user through Software Factory setup (GitHub, Linear, T3 Cod
 - Target repo path and whether it is new or existing.
 - Owner GitHub login, Linear team/project, and intended mode (`report-only` first).
 - Available tools/credentials in this session (gh auth, git remote, Linear MCP, T3 Code MCP, filesystem).
-- `.factory/policy.yaml`, `docs/automation/factory.policy.yaml`, `.github/workflows/factory-decision.yml`, `docs/automation/TODO-SETUP-GUIDE.md`, `docs/automation/WIRING-GUIDE.md`.
+- `.factory/policy.yaml`, `docs/automation/factory.policy.yaml`, `.github/workflows/factory-decision.yml`, `docs/automation/WIRING-GUIDE.md`.
 
 ## Steps
 
-1. **Inventory (read-only first).** Read policy/workflow/TODO guide and list every missing value as `TODO | value needed | where to set | who can set it | can automate?`.
+1. **Inventory (read-only first).** Read the policy, workflow and wiring guide and list every missing value as `TODO | value needed | where to set | who can set it | can automate?`.
 2. **Confirm scope (Yes/No).** Before any write, show the exact actions you can automate now (files to edit, gh commands to run) and ask for confirmation.
 3. **Collect missing info.** Ask only for values that cannot be discovered. Never ask user to paste secrets into chat; secrets go to GitHub Actions secrets/vars or local secure store.
 4. **Fill repo files automatically when safe.** Update `.factory/policy.yaml` and `.github/workflows/factory-decision.yml` placeholders with confirmed values. Keep `mode: report-only` unless owner explicitly authorizes publish mode after proof.
@@ -36,6 +36,8 @@ description: Guide a user through Software Factory setup (GitHub, Linear, T3 Cod
 8. **Evidence checklist.** Output a filled checklist with what was automated, what remains manual, and the next proof run (PR URL, check-run URL, Linear/GitHub links).
 
 ## Outputs
+
+Follow [the factory response standard](../../../docs/start/RESPONSE-STANDARD.md) in the user-facing reply.
 
 - Updated policy/workflow files (only confirmed values).
 - A TODO/status table with remaining manual/external items.

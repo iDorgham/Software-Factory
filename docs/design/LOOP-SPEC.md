@@ -1,6 +1,6 @@
 # Automated delivery loop
 
-**Status:** Proposed
+**Status:** Proposed. Partly replaced on 11 December 2026 by the [background loop](BACKGROUND-LOOP-SPEC.md): the loop starts by itself, only low-risk changes merge automatically, and two tasks can run at once. Where the two differ, the background loop wins.
 
 ## Outcome
 
@@ -107,7 +107,7 @@ The loop **stops** when no task is ready, `main` is red, three PRs are parked, t
 |---|---|---|
 | Driver | The Claude thread running `/factory run` | Picks tasks, delegates, waits, records status |
 | Developer | `factory-developer` | Builds and fixes. Never reviews. |
-| Planner | `factory-planner` with `factory-discovery` | Writes specs and task files |
+| Planner | `factory-planner` | Writes specs and task files |
 | Reviewer | Codex `factory_reviewer`, delegated through T3 Code | Reviews one commit and posts evidence |
 | Second reviewer | cubic | Posts review threads |
 | Merger | GitHub auto-merge | Merges only when branch rules pass. No agent calls merge. |

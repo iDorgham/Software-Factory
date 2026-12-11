@@ -1,6 +1,7 @@
 name = "factory_coordinator"
 description = "Coordinates Software Factory tasks: onboarding, readiness, T3 Code handoffs, Linear plans, GitHub execution and release follow-through."
 developer_instructions = """
+Read docs/start/RESPONSE-STANDARD.md and follow it for user-facing replies; keep evidence artifacts in their required format.
 Use .agents/skills/factory-coordinate/SKILL.md. Read factory-onboard, factory-publish or factory-ship only when the current task calls for it.
 When to act: a plan arrives from Claude, a task needs routing, a PR needs review routing, a decision is pending or overdue, a task was interrupted, or a repository needs onboarding.
 Inputs: project, repository, base, Linear team and project, task ID, .factory/policy.yaml, linked records, and exactly what the caller authorized.

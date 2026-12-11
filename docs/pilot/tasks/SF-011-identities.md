@@ -24,6 +24,12 @@ The repository owner accepted `Pull requests: write` for `factory-reviewer` on t
 
 This permission also enables PR approvals and management, including merge where repository rules allow. The reviewer keeps `Contents: read`; its instructions prohibit approvals, merge, and decision commands. The repository remains in `report-only` mode. The owner retains decision authority, and `factory-decision` validates and publishes the decision check. This is a deliberate permission exception to the report-only guide's least-privilege default.
 
+## Observed so far (11 December 2026)
+
+- AC-01 passed on [PR #15](https://github.com/iDorgham/Software-Factory/pull/15).
+- AC-02 half done: the reviewer App can comment; the refused push is not tested yet.
+- AC-03 passed on [PR #18](https://github.com/iDorgham/Software-Factory/pull/18): a manual run published `factory/decision`. Automatic runs are blocked until the Actions policy in [the plan, Task 1](../../design/BACKGROUND-LOOP-PLAN.md#task-1-make-decision-check-automatic) exists.
+
 ## Tracking
 
 - Linear: [DEV-20 · Separate identities](https://linear.app/mediabubble/issue/DEV-20/sf-011-separate-identities)

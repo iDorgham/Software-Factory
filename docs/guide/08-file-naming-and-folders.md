@@ -16,23 +16,19 @@ docs/
   automation/    # policy, wiring, TODO setup, decision-check docs/templates
   pilot/         # pilot inventory, acceptance matrix, task files
   report/        # historical audits/reviews/reports
-  tasks/         # task indexes (dashboard/SDD)
-  archive/       # superseded/legacy docs kept for reference
 ```
 
 ## Rule 2: Put every new doc in the right category
 
 | If the doc is... | Put it in | Naming style | Example |
 |---|---|---|---|
-| Guide/how-to/index | `docs/guide/` | `NN-kebab-case.md` (numbered section) or `UPPER-CASE.md` for special index | `06-sample-project.md`, `INDEX.md` |
+| Guide/how-to/index | `docs/guide/` | `NN-kebab-case.md` (numbered section) or `README.md` for the index | `06-sample-project.md`, `README.md` |
 | Setup/prompt/agent-kit reference | `docs/start/` | `UPPER-KEBAB.md` | `SETUP.md`, `PROMPTS.md` |
 | Product/spec/design/plan | `docs/design/` | `UPPER-KEBAB.md` | `SPEC.md`, `DASHBOARD-SPEC.md` |
-| Automation/policy/wiring/TODO/evidence | `docs/automation/` | `UPPER-KEBAB.md` (or existing template name) | `WIRING-GUIDE.md`, `TODO-SETUP-GUIDE.md` |
+| Automation/policy/wiring/evidence | `docs/automation/` | `UPPER-KEBAB.md` (or existing template name) | `WIRING-GUIDE.md`, `POLICY.md` |
 | Pilot task | `docs/pilot/tasks/` | `SF-NNN-kebab-case.md` | `SF-022-release-notes.md` |
 | Pilot record/matrix | `docs/pilot/` | `UPPER-KEBAB.md` | `PILOT-INVENTORY.md` |
-| Task index (dashboard/SDD index) | `docs/tasks/` | `UPPER-KEBAB.md` / README | `README.md` (task files stay in `docs/pilot/tasks/`) |
 | Historical report/audit/review | `docs/report/` | descriptive kebab-case, include date when useful | `software-factory-audit-2026-12-06.md` |
-| Old/superseded doc (kept for history) | `docs/archive/` | keep original name or clear kebab-case | `FACTORY-COMPLETE-GUIDE.md` |
 
 ## Rule 3: Use consistent naming
 
@@ -46,7 +42,7 @@ docs/
 
 When you add/move a doc:
 1. Put it in the correct category folder.
-2. Add a link in the nearest index (`docs/guide/INDEX.md`, `docs/guide/README.md`, or the folder README).
+2. Add a link in the nearest index (`docs/guide/README.md` or the folder README).
 3. Run `node scripts/check-kit.mjs`.
 
 ## Task file template
@@ -104,9 +100,8 @@ Backlog | Ready | In progress | In review | Waiting for owner | Shipped | Verifi
 - Is it setup/prompt/agent reference? -> `docs/start/`
 - Is it spec/design/plan? -> `docs/design/`
 - Is it policy/wiring/automation/TODO? -> `docs/automation/`
-- Is it a task index? -> `docs/tasks/` (task files stay in `docs/pilot/tasks/`)
 - Is it pilot task/record? -> `docs/pilot/` or `docs/pilot/tasks/`
 - Is it historical audit/report? -> `docs/report/`
-- Is it obsolete but worth keeping? -> `docs/archive/`
+- Is it obsolete? -> delete it; Git keeps the history
 
-If none fit, add a new category folder (not a root file) and update `docs/guide/INDEX.md`.
+If none fit, add a new category folder (not a root file) and update `docs/guide/README.md`.
