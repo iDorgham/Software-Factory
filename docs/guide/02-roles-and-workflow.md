@@ -54,7 +54,7 @@ The task ID (for example `SF-001`) is the stable key that connects task files an
 
 - After a task is planned: coordinator previews publish, then publishes only with authorization.
 - After implementation: reviewer posts evidence for the current head SHA.
-- After merge/review: run or suggest `/factory status` (and the reconciler when records drift) so Linear/GitHub/task files match reality.
+- After merge/review: run `/factory status` to confirm records match. If they drift, route authorized updates to the Codex coordinator and diagnosis to the reconciler.
 - If a blocker happens twice, route to `factory-reconciler` (state/links) or `factory-planner` (unclear requirements).
 
 ## The background loop (planned)

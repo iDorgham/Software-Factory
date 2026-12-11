@@ -49,7 +49,7 @@ A spec-driven, evidence-first workflow kit: versioned plans/tasks, canonical tas
 | PRD-07 | The kit exposes clear commands/skills/agents with role boundaries and misuse guards. |
 | PRD-08 | Docs provide a comprehensive guide, naming templates, and a fast sample project for onboarding. |
 | PRD-09 | *(Planned)* After a plan is approved, tasks are built, checked, reviewed and fixed without the owner starting each step. |
-| PRD-10 | *(Planned)* A low-risk change with green checks and an independent review merges without the owner. Everything else waits for the owner. |
+| PRD-10 | *(Planned, Phase 1)* A low-risk change with green checks and an independent review merges without the owner. Higher-risk/escalation changes wait for the owner (medium-risk auto-merge is a later policy decision after proof). |
 | PRD-11 | *(Planned)* The factory stops only for serious checkups, asks for one clear action, and keeps working on independent tasks meanwhile. |
 | PRD-12 | *(Planned)* Up to two independent tasks run at once, each in its own worktree named after its branch. |
 | PRD-13 | *(Planned)* The loop and the dashboard read one derived state. A missing fact shows as Unknown. |

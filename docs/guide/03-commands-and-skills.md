@@ -14,7 +14,7 @@ There is one command, `/factory`. The first word says what you want.
 | `/factory check` | Runs tests, security and docs checks on your own work | this thread, writes nothing |
 | `/factory status` | Done, blocked, next, and any records that disagree | read-only |
 | `/factory review <PR>` | Official review of the current commit | Codex reviewer only |
-| `/factory ship <PR> <SHA>` | Merges and releases, with your authorization | Codex coordinator only |
+| `/factory ship <PR> <SHA> <release target>` | Merges and releases, with your authorization | Codex coordinator only |
 
 If your client does not list the command, say `Read .claude/commands/factory.md and run: <action>`. Codex threads use the skill names below instead.
 

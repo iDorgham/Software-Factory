@@ -9,7 +9,7 @@
 |---|---|---|---|
 | 1. Decision check runs by itself | [SF-011](../pilot/tasks/SF-011-identities.md) | Works by hand; automatic runs blocked | **You** |
 | 2. Close the self-merge hole | planning PR | Task files updated, waiting for a PR; policy edit not made | **You** (policy) |
-| 3. Bot identities on this computer | [SF-011](../pilot/tasks/SF-011-identities.md) | Apps exist; token script not written | Claude, then you |
+| 3. Bot identities on this computer | [SF-011](../pilot/tasks/SF-011-identities.md) + token script (add to SF-011 or a follow-up task before build) | Apps exist; token script not written | Claude, then you |
 | 4. Automatic review | [SF-014](../pilot/tasks/SF-014-codex-review-handoff.md) | Not started | Claude |
 | 5. Automatic fixing | [SF-013](../pilot/tasks/SF-013-fix-skill.md) | Not started; can start now | Claude |
 | 6. State script and run loop | [SF-018](../pilot/tasks/SF-018-factory-state.md), [SF-016](../pilot/tasks/SF-016-run-loop.md) | Not started; the state script can start now | Claude |
@@ -89,7 +89,7 @@ Accuracy comes from separate checks at the points where an unattended run goes w
 | New agent [factory_task_checker](../../.codex/agents/factory-task-checker.toml) | A vague task gets built wrong with nobody watching | File added; wired into the loop in Task 6 |
 | Stronger [factory-verify](../../.claude/agents/factory-verify.md) | Passing tests is not the same as meeting the criteria | Changed; wired into the loop in Task 6 |
 | New skill `factory-fix` | Fixes red checks without the owner | Task 5 |
-| New skill `factory-run` | Takes one action per wake | Task 6 |
+| New skill `factory-run` | Takes one action per wake with lease/dedupe | Task 6 |
 
 Not added: a `factory-next` skill (the next task comes from the snapshot, so a second picker could disagree), or agents for state, routing, merging or the dashboard.
 
@@ -104,7 +104,7 @@ Not added: a `factory-next` skill (the next task comes from the snapshot, so a s
 | Routine review | Codex small/medium | risky paths or unclear evidence |
 | Risky review / second opinion | Codex high + Claude Opus (independent) | disagreement => owner checkup |
 
-Rules: Claude never reviews Claude-written work. Every run records model, reason, result, and cost signal.
+Rules: Claude never reviews Claude-written work. A Claude second opinion is independent risk/design analysis only, not a code review record. Every run records model, reason, result, and cost signal.
 
 ## Safety / prerequisites
 
@@ -113,7 +113,7 @@ Rules: Claude never reviews Claude-written work. Every run records model, reason
 - Factory runs under bot identities; owner `gh` auth not used by loop (Task 3).
 - `factory/decision` required before auto-merge is enabled (Task 7).
 - No agent merges directly; GitHub auto-merge enforces rules.
-- At most two tasks in progress, each with its own worktree and PR; dedupe by task ID.
+- At most two tasks in progress, each with its own worktree and PR; exclusive lease + atomic task claim, dedupe by task ID/PR.
 
 ## Implementation steps
 
@@ -158,7 +158,7 @@ Rules: Claude never reviews Claude-written work. Every run records model, reason
 ```
 
 - Tests: one per step; a missing or conflicting fact gives `Unknown`, never `Done`; the activity log never changes a step; `next` is never a task with an open PR or an unfinished dependency; `next` never holds more than two minus the tasks in progress, never two tasks with overlapping `touches`, and a task without `touches` only on its own.
-- Add `factory-run`: refresh the snapshot, advance each task in progress by one action, then start the tasks in `next`, each in its own thread and worktree named as in [parallel work](BACKGROUND-LOOP-SPEC.md#parallel-work). Update, review and merge only one PR at a time. Dedupe by task ID; 30-min schedule + PR watch wake. Before build it runs `factory_task_checker`; a `not ready` task gets the `factory:needs-owner` label in Linear with the question, so the snapshot shows `Needs you`. After build it runs `factory-verify` and puts the per-criterion results in the PR description; any `fail` or `not tested` blocks review.
+- Add `factory-run`: refresh the snapshot, advance each task in progress by one action, then start the tasks in `next`, each in its own thread and worktree named as in [parallel work](BACKGROUND-LOOP-SPEC.md#parallel-work). Update, review and merge only one PR at a time. Claim an exclusive loop lease and atomic task/PR claim before starting work (stale-lease recovery); dedupe by task ID/PR; 30-min schedule + PR watch wake. Before build it runs `factory_task_checker`; a `not ready` task gets the `factory:needs-owner` label in Linear with the question, so the snapshot shows `Needs you`. After build it runs `factory-verify` and puts the per-criterion results in the PR description; any `fail` or `not tested` blocks review.
 - Write `.factory/runtime/activity.jsonl` events (start/step/result).
 - Exit: two dependent tasks progress in order across interrupted wakes with no duplicate work; two independent tasks build at the same time and merge one after the other; a deliberately vague task is parked before any code is written.
 

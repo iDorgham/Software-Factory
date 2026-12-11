@@ -14,7 +14,7 @@ Prepare the plan in the assigned T3 Code project. Read the repository's instruct
 
 - **Rough idea:** run `factory-meeting` first. Use plain language, ask all questions in one batch and end with a three-line summary.
 - **Existing code:** use `factory-discover`. Trace the requested behavior and the closest existing check, cite files and name what is unknown.
-- **New Linear or GitHub issue:** check for duplicates and suggest labels and priority. Change an issue only when authorized.
+- **New Linear or GitHub issue:** check for duplicates and suggest labels and priority. Do not create/edit/close Linear or GitHub issues/PRs by default; if a change is needed, hand the exact change to Codex coordinator for authorized execution.
 
 When revising a plan, identify which criteria changed, retain existing task IDs and flag any published task whose scope needs updating. Hand Codex the first independent task, its verification method and any product choice that blocks it.
 

@@ -84,7 +84,7 @@ For solo practice without GitHub PR automation, do a manual self-check using `/f
 
 ### Step 5 — Ship / Sync
 
-For practice: merge manually (or simulate), then run `/factory status` so records match.
+For practice: merge manually (or simulate), then run `/factory status` to verify records match. If records drift, route updates to the Codex coordinator (authorized) or diagnosis to the reconciler.
 
 ## Starter data (copy into `notes.json`)
 

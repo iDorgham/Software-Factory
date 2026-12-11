@@ -16,7 +16,7 @@ release_target: none authorized yet
 2. Give each task one step: Ready, Build, PR, CI, Fix, Review, Merge, Done, Needs you, or Unknown, with the reason and links. Ready and Done use the Linear status and priority, and the task file's dependencies.
 3. Print JSON, or a short table with `--text`.
 4. Keep the step rules in a pure function, so they can be tested without GitHub or Linear.
-5. List in `next` the tasks that can start now: at most two minus those in progress, never two with overlapping `touches`, and a task without `touches` only on its own.
+5. List in `next` the tasks that can start now: at most two minus those in progress. Compare each candidate against the full in-progress/running set and against other candidates selected into `next`; never allow overlapping `touches`, and a task without `touches` runs only on its own.
 6. Write the snapshot to `.factory/runtime/state.json` (a temporary file, then rename), and add `.factory/runtime/` to `.gitignore`.
 
 **Criteria:**

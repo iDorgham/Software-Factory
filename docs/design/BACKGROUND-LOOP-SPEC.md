@@ -18,7 +18,7 @@ You think and plan the product. The factory does the execution loop: plan -> bui
 
 ## How it runs
 
-A T3 Code scheduled task runs every 30 minutes in a fresh session. A PR watch also wakes the loop when checks finish or a PR merges. Each wake reads GitHub and the task files, takes the next action from [the loop table](LOOP-SPEC.md#one-loop-with-state-read-from-github), writes status, and ends. The computer must be on with T3 Code running.
+A T3 Code scheduled task runs every 30 minutes in a fresh session. A PR watch also wakes the loop when checks finish or a PR merges. Each wake claims an exclusive loop lease (with stale-lease recovery), reads GitHub and the task files, takes the next action from [the loop table](LOOP-SPEC.md#one-loop-with-state-read-from-github), writes status, releases the lease, and ends. The computer must be on with T3 Code running.
 
 The loop continues work already in progress before it starts more. Parked work does not block unrelated ready tasks.
 
@@ -30,7 +30,7 @@ Each task gets its own T3 Code thread, worktree and branch, so up to two tasks r
 |---|---|
 | Two tasks run together only if neither depends on the other and their `touches` paths do not overlap. A task without `touches` runs alone. | Avoids merge conflicts and building on unfinished work |
 | Build in parallel, merge one at a time. Only the PR next in line is updated from `main`, reviewed and merged. | `main` requires up-to-date branches, and updating a branch voids its review |
-| One lead session decides what starts. | Two leads would start the same task twice |
+| One lead session decides what starts; task start requires an atomic "not started" claim recorded in state before launch. | Two leads/wakes would start the same task twice |
 | No second task starts while T3 Code reports severe disk pressure. | Each worktree installs its own packages |
 | A finished task's worktree is removed if it has no unsaved changes. | Stops folders piling up |
 
@@ -71,7 +71,7 @@ The lead session picks per job. Starting values (tune from results):
 | Review low-risk | Codex `gpt-6-luna` | medium |
 | Review anything else/risky | Codex `gpt-6.2-sol` | high |
 
-**Two opinions:** for design, login, secrets, payments, data, or risky architecture, get independent Claude Opus and Codex answers. Agreement continues only when policy allows auto-merge. Disagreement parks for owner. Claude never reviews Claude work.
+**Two opinions:** for design, login, secrets, payments, data, or risky architecture, get an independent Codex review plus an independent Claude Opus risk/design opinion (not a review of Claude-built code). Agreement continues only when policy allows auto-merge. Disagreement parks for owner. Claude never reviews Claude work and never posts the review record.
 
 ## What merges by itself
 
@@ -80,7 +80,7 @@ Safe change + required checks green + confirmed independent review + decision ch
 **Phase 1 (now):** low-risk only.  
 **Phase 2 (after proof + policy change):** medium-risk safe changes may auto-merge; high-risk and escalation paths still park.
 
-Everything parked gets a GitHub mention with the exact owner action. The loop moves to the next independent task.
+Everything parked gets a notification with the exact owner action (GitHub PR/issue mention when a PR/issue exists; otherwise a local dashboard "Needs you" item + activity-log entry). The loop moves to the next independent task.
 
 ## One derived state
 

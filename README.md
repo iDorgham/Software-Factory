@@ -82,7 +82,7 @@ A failing test with an obvious fix, a review nit or an outdated branch does not 
 | Piece | Status |
 |---|---|
 | Plan, build and review by prompting agents | ✅ Works today |
-| Automatic tests and a protected `main` branch | ✅ Works today |
+| Automatic tests on PRs/push | ? Works today. `main` protection still needs owner verification in GitHub settings |
 | Separate bot accounts for developer, reviewer and decision | 🟡 Created; sign-in on the factory computer is not finished |
 | Decision check (says whether a change may merge) | 🟡 Report-only. Works when run by hand; automatic runs need one GitHub setting |
 | Agents that check a task before building and each requirement after | 🟡 Added, not yet tried on a real task |

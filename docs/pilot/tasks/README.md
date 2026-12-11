@@ -21,7 +21,7 @@
 | [SF-017](SF-017-prove-and-enable.md) | Prove the loop, then enable auto-merge | SF-016 |
 | [SF-018](SF-018-factory-state.md) | One reader for factory state | SF-009 |
 | [SF-019](SF-019-live-dashboard.md) | Live dashboard | SF-004, SF-018 |
-| [SF-020](SF-020-notify-owner.md) | Notify the owner | SF-011, SF-012, SF-019 |
+| [SF-020](SF-020-notify-owner.md) | Notify the owner | SF-011, SF-019 |
 | [SF-021](SF-021-browser-tests.md) | Browser tests that replace manual testing | SF-010, SF-019 |
 
 SF-009 to SF-021 implement the [background loop](../../design/BACKGROUND-LOOP-SPEC.md), which builds on the earlier [delivery loop spec](../../design/LOOP-SPEC.md), in the order given by the [background loop plan](../../design/BACKGROUND-LOOP-PLAN.md). Acceptance criteria for SF-009 to SF-021 are in each task file; they are not rows in the [acceptance and evidence matrix](../ACCEPTANCE-MATRIX.md), which covers SF-001 to SF-008.

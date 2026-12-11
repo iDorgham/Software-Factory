@@ -2,7 +2,7 @@
 id: SF-020
 risk: medium
 change_type: integration
-depends_on: [SF-011, SF-012, SF-019]
+depends_on: [SF-011, SF-019]
 release_target: none authorized yet
 manual_test: Trigger a waiting PR and check that the pop-up appears and tells you what to do.
 ---

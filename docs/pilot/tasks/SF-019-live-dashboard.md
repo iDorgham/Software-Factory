@@ -31,4 +31,4 @@ manual_test: Run the dashboard, open a test PR, and check that its step changes 
 - AC-07: With the Linear connector disconnected, the Linear fields show unavailable, and the Linear refresh shows a stale label after two intervals. Both are visible on screen.
 - AC-08: The response from `/state` equals `.factory/runtime/state.json`.
 
-**Verification:** Build; run with a test PR; call the log helper; sign the CLI out; `curl -H "Host: example.com" http://127.0.0.1:5180/`, which must return a refusal; open the page from another origin and confirm the upgrade is refused.
+**Verification:** Build; run with a test PR; call the log helper; sign the CLI out; `curl -H "Host: example.com" http://127.0.0.1:5180/`, which must return a refusal; open the page from another origin and confirm the upgrade is refused; request `GET /state` and confirm the response body equals `.factory/runtime/state.json` for the same snapshot.

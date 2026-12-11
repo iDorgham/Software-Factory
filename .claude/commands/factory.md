@@ -1,6 +1,6 @@
 ---
-description: "Software Factory: one command for help, setup, plan, build, check, status, review and ship."
-argument-hint: "[help|setup|plan|build|check|status|review|ship] [details]"
+description: "Software Factory: one command for help, setup, plan, build, check, status, fix, review and ship."
+argument-hint: "[help|setup|plan|build|check|status|fix|review|ship] [details]"
 ---
 
 # /factory
@@ -14,9 +14,10 @@ The first word picks the action. No words means `help`. Plain language works too
 | `help` | Menu, walkthrough or an answer | this thread | nothing |
 | `setup` | Connect GitHub, Linear, T3 Code and the policy | this thread; publishing goes to Codex | setup values the owner confirmed |
 | `plan` | Turn an idea into a spec, plan and ready tasks | Claude `factory-planner` | planning files |
-| `build` | Build or fix one ready task | Claude `factory-developer` | that task's branch and scope |
+| `build` | Build one ready task | Claude `factory-developer` | that task's branch and scope |
 | `check` | Run your own tests, security and docs checks | this thread | nothing |
 | `status` | What is done, blocked and next | this thread or Codex `factory_coordinator` | nothing |
+| `fix` | Fix failing checks or trusted review comments on a PR | Claude `factory-developer` | that PR's existing branch only |
 | `review` | Official review of a pull request | Codex `factory_reviewer` | the evidence comment |
 | `ship` | Merge and release | Codex `factory_coordinator` | the authorized merge or release |
 
@@ -51,6 +52,10 @@ Run only the checks the repository already has (here: `node scripts/check-kit.mj
 ## status
 
 Say what is done, what is blocked, what you could not read and the one next action with its owner. Link each source and name the revision; no percentages. This covers `git status`, `log` and `diff`, and drift between files, Linear and GitHub. Missing, duplicate or conflicting records go to the Codex `factory_reconciler` with [factory-reconcile](../../.agents/skills/factory-reconcile/SKILL.md).
+
+## fix
+
+Follow `factory-fix` (SF-013, when that skill exists) for the fix flow. Needs the PR URL/number and its current head SHA. Fix only failing checks and trusted review comments on that PR's existing branch; never widen scope, never delete/skip tests to go green, never force-push, and never merge/approve. If the fix skill is not installed yet, report that SF-013 is still pending and hand the owner the next action.
 
 ## review
 

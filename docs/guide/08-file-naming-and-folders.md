@@ -25,7 +25,7 @@ docs/
 | Guide/how-to/index | `docs/guide/` | `NN-kebab-case.md` (numbered section) or `README.md` for the index | `06-sample-project.md`, `README.md` |
 | Setup/prompt/agent-kit reference | `docs/start/` | `UPPER-KEBAB.md` | `SETUP.md`, `PROMPTS.md` |
 | Product/spec/design/plan | `docs/design/` | `UPPER-KEBAB.md` | `SPEC.md`, `DASHBOARD-SPEC.md` |
-| Automation/policy/wiring/evidence | `docs/automation/` | `UPPER-KEBAB.md` (or existing template name) | `WIRING-GUIDE.md`, `POLICY.md` |
+| Automation/policy/wiring/TODO/evidence | `docs/automation/` | `UPPER-KEBAB.md` (or existing template name) | `WIRING-GUIDE.md`, `POLICY.md` |
 | Pilot task | `docs/pilot/tasks/` | `SF-NNN-kebab-case.md` | `SF-022-release-notes.md` |
 | Pilot record/matrix | `docs/pilot/` | `UPPER-KEBAB.md` | `PILOT-INVENTORY.md` |
 | Historical report/audit/review | `docs/report/` | descriptive kebab-case, include date when useful | `software-factory-audit-2026-12-06.md` |

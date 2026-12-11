@@ -20,7 +20,7 @@ release_target: none authorized yet
 2. Validate the returned record before posting: schema, repository, PR number, task ID, policy version, and `head_sha` must match a fresh read of the PR. A mismatch posts nothing.
 3. Post the record as the reviewer identity, rechecking the head commit immediately before.
 4. A resolved thread counts as addressed only if it has a fix commit or a stated reason. A resolved thread with neither returns `changes_requested`.
-5. Pick the review model by risk, and ask for an independent second opinion on design, login, secrets, payments or data, as in [which model does what](../../design/BACKGROUND-LOOP-SPEC.md#which-model-does-what). A disagreement goes to the owner. The second opinion is never posted as evidence.
+5. Pick the review model by risk, and ask for an independent second opinion on design, login, secrets, payments, data, or risky architecture, as in [which model does what](../../design/BACKGROUND-LOOP-SPEC.md#which-model-does-what). A disagreement goes to the owner. The second opinion is independent analysis only (never a review of Claude-built code) and is never posted as evidence.
 
 **Criteria:**
 - AC-01: The evidence comment is authored by the reviewer App and names the current head (AL-07).

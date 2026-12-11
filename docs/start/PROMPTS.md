@@ -85,7 +85,7 @@ Use factory-reconcile for [task ID] in [repository + Linear project].
 Find matching records, verify links and propose the smallest repair. Read-only.
 ```
 
-For an existing codebase you don't know yet:
+For an existing codebase you don't know yet (Claude planner thread):
 
 ```text
 Use factory-discover for [requested change] in [repository].
