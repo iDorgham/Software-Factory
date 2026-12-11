@@ -72,9 +72,17 @@ Order matters. Run status first, every time. Steps 3 to 5 are blocked until the 
    .\.agents\skills\factory-bot-auth\scripts\New-FactoryGitHubApp.ps1 -Preset <reviewer|decision|developer> -Owner <owner> -KeyLocation <Repo|User|Actions> [-Repo <owner>/<repo>]
    ```
 
+   `-Repo <owner>/<repo>` is **required** with `-KeyLocation Actions` (the decision App). Use `-KeyLocation Actions` only with `-Preset decision`.
+
    Tell the user: *"A browser page opens. Click **Create GitHub App** once. Then come back here."* If it does not open, give the printed link. When the script reports the App, give the install link and say: *"Choose **Only select repositories**, pick the repository, and click Install."* Wait for the user's confirmation before the next step.
 
-   **An App the user already created in the web UI** has no metadata yet. Its key must already be stored for the role (import it first, with `-ImportKeyFrom`). Then record it, which also confirms the install on the repository:
+   **An App the user already created in the web UI** has no metadata yet. Import its downloaded key first. An existing key can go only to **Repo** or **User**, never **Actions**:
+
+   ```powershell
+   .\.agents\skills\factory-bot-auth\scripts\Find-FactoryAppIds.ps1 -ImportKeyFrom <path to downloaded .pem> -Role <role> -KeyLocation <Repo|User>
+   ```
+
+   For the decision App, upload the imported key afterwards with `Set-FactoryDecisionSecrets.ps1 -WhatIf` and then without it, and only then delete the local copy. Then record the App, which also confirms the install on the repository:
 
    ```powershell
    .\.agents\skills\factory-bot-auth\scripts\Find-FactoryAppIds.ps1 -RecordApp -Role <role> -Owner <owner> -AppId <App ID> -AppSlug <slug> -Repo <repo>

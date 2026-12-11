@@ -35,7 +35,7 @@ Read [the command reference](../../docs/guide/03-commands-and-skills.md). With n
 
 ## setup
 
-Run it through the `factory-setup` agent ([agent](../agents/factory-setup.md), [skill](../../.agents/skills/factory-setup/SKILL.md)). The second word picks a subcommand; none means `status`:
+Run it through the `factory-setup` agent ([agent](../agents/factory-setup.md), [skill](../../.agents/skills/factory-setup/SKILL.md)). The second word picks a subcommand; none means `status`. Bare `/factory setup` is read-only. Drafting the policy from the repository's TODOs and confirmed values is onboarding (the `factory-onboard` skill), which opens the policy as an owner PR:
 
 | Subcommand | Does | Needs the owner's yes |
 |---|---|---|

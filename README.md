@@ -14,7 +14,7 @@
 [![Decision check](https://github.com/iDorgham/Software-Factory/actions/workflows/factory-decision.yml/badge.svg)](https://github.com/iDorgham/Software-Factory/actions/workflows/factory-decision.yml)
 ![Last commit](https://img.shields.io/github/last-commit/iDorgham/Software-Factory?style=flat-square&color=5e6ad2)
 ![Status: building the background loop](https://img.shields.io/badge/status-building%20the%20background%20loop-5e6ad2?style=flat-square)
-![Node 18+](https://img.shields.io/badge/node-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Node 20.19+](https://img.shields.io/badge/node-20.19%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![PowerShell 7.2+](https://img.shields.io/badge/PowerShell-7.2%2B-5391FE?style=flat-square&logo=powershell&logoColor=white)
 ![Dashboard: local prototype](https://img.shields.io/badge/dashboard-local%20prototype-64748b?style=flat-square)
 ![Languages: English and Arabic](https://img.shields.io/badge/languages-English%20%7C%20Arabic-64748b?style=flat-square)
@@ -54,7 +54,7 @@ Each step below has one owner, and the loop moves from one to the next:
 
 </p>
 
-The loop wakes every 30 minutes, and whenever checks finish. It reads where each task stands, takes the next step, and sleeps again. It needs your computer on with T3 Code running.
+The loop is planned and not running yet. Once built, it will wake every 30 minutes, and whenever checks finish. It will read where each task stands, take the next step, and sleep again. It will need your computer on with T3 Code running.
 
 ### When it stops for you
 
@@ -96,7 +96,7 @@ The full design is in the [background loop spec](docs/design/BACKGROUND-LOOP-SPE
 
 ## Quick start
 
-You need **Claude Code** and **Codex** running in [T3 Code](https://t3.codes), plus the **GitHub CLI** (`gh`) signed in. The setup helpers need **PowerShell 7.2+** on Windows, and the checks need **Node 18+**.
+You need **Claude Code** and **Codex** running in [T3 Code](https://t3.codes), plus the **GitHub CLI** (`gh`) signed in. The setup helpers need **PowerShell 7.2+** on Windows, and the checks and dashboard need **Node 20.19+** (the dashboard uses Vite 8; CI runs Node 22).
 
 ### 1. Check where the repository stands
 
@@ -108,7 +108,7 @@ It prints one row per item (policy, GitHub Apps, keys, the decision environment,
 
 ### 2. Set up the GitHub Apps
 
-Each App is created with one click. The helper stores the App ID and key on your machine, and never prints them.
+Each App is created with one click. The helper stores the App's metadata (ID, slug, client ID) on your machine. The private key goes to the location you choose, and is never printed.
 
 ```text
 /factory setup apps
@@ -192,12 +192,14 @@ More in the [dashboard guide](docs/guide/04-dashboard.md).
 
 ## Checks
 
-These run on every pull request. You can run them locally too:
+The kit check and the dashboard build run on every pull request. You can run them locally too:
 
 ```bash
 node scripts/check-kit.mjs                                   # links, anchors and skills
 node --test docs/automation/action/decision-core.test.mjs    # decision check rules
 ```
+
+The App setup suite is not run in CI. It runs locally, offline:
 
 ```powershell
 .\.agents\skills\factory-bot-auth\scripts\Test-FactoryBotAuth.ps1   # App setup, offline

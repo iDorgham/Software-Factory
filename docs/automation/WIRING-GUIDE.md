@@ -49,7 +49,7 @@ Create the decision App with the one-click helper, owned by the repo owner. The 
 
 Its permissions are Checks = Read & write; Contents, Pull requests and Issues = Read-only. No webhook. Install it on `iDorgham/Software-Factory` only. The full steps, with links, are in the [GitHub Apps guide](../guide/09-github-apps.md).
 
-The helper stores the credentials in the environment `factory-decision`, limited to the default branch `main`:
+The helper stores the credentials in the environment `factory-decision`. For a new environment it limits the environment to the repository's default branch, because the workflow runs from `pull_request_target` and `workflow_run`. An existing environment must already allow only the default branch, or the helper stops:
 - Actions variable: `FACTORY_DECISION_APP_CLIENT_ID` = the App client ID
 - Actions secret: `FACTORY_DECISION_APP_PRIVATE_KEY` = the App private key
 

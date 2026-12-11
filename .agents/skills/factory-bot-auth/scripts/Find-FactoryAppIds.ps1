@@ -286,9 +286,11 @@ if ($Scaffold) {
     # Only the four permission names the policy allows, each read or write.
     $permissions = $null
     try { $permissions = $PermissionsJson | ConvertFrom-Json -AsHashtable } catch { }
-    if (-not $permissions) { $problems += '-PermissionsJson (valid JSON object)' }
+    # Must be a JSON object. An array or a scalar would be written into the login script unchecked.
+    if ($permissions -isnot [System.Collections.IDictionary]) { $problems += '-PermissionsJson (valid JSON object)' }
     else {
-        $allowed = @('contents', 'checks', 'issues', 'pull_requests', 'metadata')
+        # metadata is not requested here: GitHub grants metadata read to every App and it is read-only.
+        $allowed = @('contents', 'checks', 'issues', 'pull_requests')
         foreach ($name in $permissions.Keys) {
             if ($name -notin $allowed -or $permissions[$name] -notin @('read', 'write')) {
                 $problems += "-PermissionsJson ($name must be one of the allowed permissions, read or write)"
@@ -343,8 +345,9 @@ if ($Scaffold) {
     }
     else { Write-Host 'Policy: no .factory/policy.yaml here, so the policy check was skipped.' }
 
+    # The same key root as the check above: FACTORY_BOT_KEY_ROOT when set, otherwise the default folder.
     $keyExpression = if ($KeyLocation -eq 'User') {
-        "(Join-Path `$env:USERPROFILE '.factory\bot-keys\$Role\$Role-auth-key.pem')"
+        "(if (`$env:FACTORY_BOT_KEY_ROOT) { Join-Path `$env:FACTORY_BOT_KEY_ROOT '$Role\$Role-auth-key.pem' } else { Join-Path `$env:USERPROFILE '.factory\bot-keys\$Role\$Role-auth-key.pem' })"
     }
     else {
         "(Join-Path `$PSScriptRoot '$Role-auth-key.pem')"
@@ -370,6 +373,17 @@ if ($Scaffold) {
     if ($parseErrors.Count -gt 0) {
         Remove-Item -LiteralPath $absoluteTarget -Force
         throw 'The generated script did not parse, so it was removed.'
+    }
+
+    # The key check above confirmed this App is installed on $Repo. Save that, so setup status does not stay open.
+    if ((Test-Path -LiteralPath $savedApp -PathType Leaf) -and $keyFile -and (Test-Path -LiteralPath $keyFile -PathType Leaf)) {
+        $record = Get-Content -LiteralPath $savedApp -Raw | ConvertFrom-Json
+        if ([string]$record.app_id -eq $AppId -and -not $record.installation_id) {
+            $record | Add-Member -NotePropertyName installation_id -NotePropertyValue $InstallationId -Force
+            $record | Add-Member -NotePropertyName installed_repo -NotePropertyValue $Repo -Force
+            $record | ConvertTo-Json | Set-Content -LiteralPath $savedApp -Encoding UTF8
+            Write-Host "Recorded the installation (ID $InstallationId) on $Owner/$Repo in $savedApp."
+        }
     }
 
     Write-Host "Login script written to $absoluteTarget"

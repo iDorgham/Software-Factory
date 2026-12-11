@@ -100,12 +100,17 @@ try {
     Write-Host 'GH_TOKEN is set in this PowerShell session only. Nothing was posted.'
 }
 catch {
+    # A failed login must not leave an earlier bot identity active.
+    Remove-Item Env:GH_TOKEN -ErrorAction SilentlyContinue
     # Do not echo HTTP details or credential-bearing objects.
-    throw "Bot authentication failed while $stage. No token was assigned."
+    throw "Bot authentication failed while $stage. No token was assigned, and any earlier GH_TOKEN was cleared."
 }
 finally {
     if ($null -ne $rsa) { $rsa.Dispose() }
     $pem = $null
     $jwt = $null
     $tokenResponse = $null
+    # Dot-sourcing keeps variables in the caller's scope; drop credential-bearing headers.
+    $appHeaders = $null
+    $tokenHeaders = $null
 }

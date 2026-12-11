@@ -19,7 +19,13 @@ $botArgs = @{
 }
 
 # Refuse to run while a value is still a template token, so nothing reaches GitHub unfilled.
-$unfilled = @($botArgs.Values | Where-Object { "$_" -match '__[A-Z_]+__' })
+# Match only the exact tokens. A pattern would also reject valid names such as __FOO__.
+# Each token is split in two so the helper's replacement cannot fill in this list itself.
+$templateTokens = @(
+    ('__APP_' + 'ID__'), ('__INSTALLATION_' + 'ID__'), ('__APP_' + 'SLUG__'), ('__OW' + 'NER__'),
+    ('__RE' + 'PO__'), ('__KEY_' + 'PATH__'), ('__PERMISSIONS_' + 'JSON__')
+)
+$unfilled = @($botArgs.Values | Where-Object { $templateTokens -contains "$_" })
 if ($unfilled.Count -gt 0) {
     throw 'Fill in every __PLACEHOLDER__ in this script before logging in. Nothing was sent to GitHub.'
 }

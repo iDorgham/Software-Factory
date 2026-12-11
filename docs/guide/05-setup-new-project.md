@@ -11,7 +11,7 @@ This guide gets a new project ready to use the Software Factory kit.
 
 ## 0) Preferred: run `/factory setup`
 
-In T3 Code, run `/factory setup` and tell it whether this is a new or existing repo. It will scan TODOs, fill confirmed policy/workflow values, and automate safe gh/file steps (with Yes/No confirmation). Use the manual steps below as fallback.
+In T3 Code, ask for onboarding (the `factory-onboard` skill) and tell it whether this is a new or existing repo. It scans TODOs, drafts the policy and workflow values as an owner PR, and checks the GitHub Apps with `/factory setup status`. The GitHub Apps are created with `/factory setup apps`, which asks before each write. Use the manual steps below as fallback.
 
 ## 1) Create the project folder/repo
 

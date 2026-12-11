@@ -93,6 +93,6 @@ Each role uses a separate identity. The trust boundary exists because Codex read
 2. Is its identity different from every other identity in `.factory/policy.yaml`?
 3. Does it need read only, or one named write scope for one task? Remember that PR write allows approvals.
 4. Is it installed on the one repository it needs?
-5. Is its key in `.secrets/<role>/<role>-auth-key.pem`, and its script in the same folder?
+5. Is its key where its key location says: `.secrets/<role>/<role>-auth-key.pem` for Repo, `%USERPROFILE%\.factory\bot-keys\<role>\` for User, or only in the `factory-decision` environment for the decision App (Actions, no local copy)? A bot that logs in from this machine (reviewer, developer, or a custom one) needs its login script in `.secrets/<role>/`. The decision App is never logged in locally, so it needs no login script.
 6. Does the script request only the scopes the role's table allows?
 7. Does `git status` stay free of `.secrets/`?

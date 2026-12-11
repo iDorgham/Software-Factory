@@ -27,10 +27,12 @@ Before the first task in a repository: when SF-001 starts, when a new repository
    | Decision App and its key location | `decision App (...)`, `Decision private key (secret)` |
    | Decision environment and client ID | `Actions environment factory-decision`, `Decision client ID (variable)` |
    | Policy identities and mode | `Policy file`, `reviewer App`, `decision App`, `developer App` |
-   | Reviewer identity (needed before any review) | `reviewer App`, `reviewer key`, `reviewer login script` |
+   | Reviewer identity and PR scope (both required before any review) | `reviewer App`, `reviewer key`, `reviewer login script`, `Reviewer PR scope` |
    | Actions allowed for the decision workflow | `Actions enabled` |
 
-   Every row with `done: false` is an owner step, and its `link` opens the page. Do the setup itself with [factory-setup](../factory-setup/SKILL.md), which creates the Apps with one click and stores their keys, or ask the owner to run `/factory setup`. The gate can pass with the reviewer identity still open only if the pilot has no review yet, and the gate says so in its evidence. The one-time setup guide is [the gate guide](../../../docs/automation/REPORT-ONLY-GATE.md#1-one-time-setup-in-the-target-repository).
+   The status rows do not check the policy `owner` field. Verify it separately against the repository owner before marking the identity field complete.
+
+   Every row with `done: false` is an open setup step for the owner. Its `link` is present only when the step has a page to open. Do the setup itself with [factory-setup](../factory-setup/SKILL.md), which creates the Apps with one click and stores their keys, or ask the owner to run `/factory setup`. No review may start until the reviewer identity and its PR scope are done. The gate can pass while the reviewer identity is still open only if the pilot has no review yet, and the gate says so in its evidence. The one-time setup guide is [the gate guide](../../../docs/automation/REPORT-ONLY-GATE.md#1-one-time-setup-in-the-target-repository).
 5. Fill the [Pilot Ready gate](../../../docs/pilot/ACCEPTANCE-MATRIX.md#pilot-ready-gate) with each field's value, state (documented, configured or observed) and evidence link.
 
 ## Outputs

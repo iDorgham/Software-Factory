@@ -84,7 +84,7 @@ GitHub's confirmation expires after one hour. If the browser does not open, use 
 The helper prints the install link, which looks like this:
 
 ```text
-https://github.com/apps/factory-reviewer-iDorgham/installations/new
+https://github.com/apps/factory-reviewer-idorgham/installations/new
 ```
 
 Choose **Only select repositories**, pick this repository, and click **Install**. Choosing all repositories gives each App more reach than the factory needs, so do not do it.
@@ -92,7 +92,7 @@ Choose **Only select repositories**, pick this repository, and click **Install**
 ## Step 4: Confirm the installation
 
 ```powershell
-.\.agents\skills\factory-bot-auth\scripts\Find-FactoryAppIds.ps1 -RecordApp -Role reviewer -Owner iDorgham -AppId <App ID> -AppSlug factory-reviewer-iDorgham -Repo Software-Factory
+.\.agents\skills\factory-bot-auth\scripts\Find-FactoryAppIds.ps1 -RecordApp -Role reviewer -Owner iDorgham -AppId <App ID> -AppSlug factory-reviewer-idorgham -Repo Software-Factory
 ```
 
 The record step checks that the stored key belongs to that App, and that the App is installed on the repository. It stores the installation ID, and it writes no secret. If it says "Not installed", finish step 3 and run it again.
@@ -101,14 +101,14 @@ The status table then shows the App as **installed on Software-Factory**.
 
 ## Step 5: Set the decision App's secrets
 
-The decision App's client ID and key go into the `factory-decision` environment. Check first, then store:
+**Skip this step if you created the decision App with `-KeyLocation Actions`.** The helper already stored the client ID and key, and deleted the local copy. Use this step only for an existing decision App whose key you hold locally. Check first, then store:
 
 ```powershell
 .\.agents\skills\factory-bot-auth\scripts\Set-FactoryDecisionSecrets.ps1 -Repo iDorgham/Software-Factory -ClientId <client ID> -KeyPath <key file> -WhatIf
 .\.agents\skills\factory-bot-auth\scripts\Set-FactoryDecisionSecrets.ps1 -Repo iDorgham/Software-Factory -ClientId <client ID> -KeyPath <key file>
 ```
 
-The first command only shows what would change. The second writes the client ID as a variable and the key as a secret. It never prints the key, and it leaves an existing environment's protection rules alone.
+The first command only shows what would change. The second writes the client ID as a variable and the key as a secret. The script never prints the key. If the `factory-decision` environment already exists, it must allow only the default branch, or the script stops before uploading anything. Delete the local key file after the upload.
 
 ## Step 6: Prepare the login scripts
 
@@ -147,8 +147,8 @@ If you already created an App in GitHub's settings, or you have a key from earli
 | Command | What it does | Changes anything? |
 |---|---|---|
 | `/factory setup status` | The status table, with the next step for each open item | No |
-| `Get-FactorySetupStatus.ps1 -Repo iDorgham/Software-Factory -Json` | The same rows, one JSON object each. Other skills read this. | No |
-| `Test-FactoryBotAuth.ps1` | The offline test suite. It uses a temporary folder. | No |
+| `.\.agents\skills\factory-bot-auth\scripts\Get-FactorySetupStatus.ps1 -Repo iDorgham/Software-Factory -Json` | The same rows, one JSON object each. Other skills read this. | No |
+| `.\.agents\skills\factory-bot-auth\scripts\Test-FactoryBotAuth.ps1` | The offline test suite. It uses a temporary folder. | No |
 | `/factory setup verify` | The tests, the kit check, the decision tests and the final status | No |
 
 ## Troubleshooting

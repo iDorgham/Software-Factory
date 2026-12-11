@@ -41,7 +41,7 @@ The command loads these. Each lives in `.agents/skills/<name>/SKILL.md`.
 | `factory-docs` | Claude | Find and fix outdated docs |
 | `factory-security` | Claude | Check for secrets and risky permissions |
 | `factory-prompt-engineering` | Claude | Improve prompts without weakening rules |
-| `factory-bot-auth` | Claude (setup and login only) | Authenticate a GitHub App bot without exposing its key |
+| `factory-bot-auth` | Claude (setup and login only); Codex reviewer login for `factory-review` | Authenticate a GitHub App bot without exposing its key |
 | `factory-onboard` | Codex coordinator | Prepare a repository for a pilot |
 | `factory-coordinate` | Codex coordinator | Check readiness and route work |
 | `factory-publish` | Codex coordinator | Create or reuse the Linear item and GitHub issue |

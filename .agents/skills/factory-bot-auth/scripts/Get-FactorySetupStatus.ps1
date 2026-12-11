@@ -16,7 +16,8 @@ $ErrorActionPreference = 'Stop'
 
 if (-not $Repo) {
     $remote = git config --get remote.origin.url 2>$null
-    if ($remote -match 'github\.com[:/]([^/]+/[^/.]+)') { $Repo = $Matches[1] }
+    # Keep the whole name; strip only a terminal .git and a trailing slash.
+    if ($remote -match 'github\.com[:/]([^/]+/[^/]+?)(?:\.git)?/?\s*$') { $Repo = $Matches[1] }
 }
 if (-not $Repo) { throw 'Give -Repo owner/name (no GitHub remote was found).' }
 
@@ -46,12 +47,18 @@ function Add-Line([string]$Item, [string]$State, [string]$Next, [string]$Link = 
     $lines.Add(("{0,-36} {1}`n{2,-36}   next: {3}{4}" -f $Item, $State, '', $Next, $tail))
 }
 
-# GitHub-side state, read once. Without gh, these rows say so.
+# GitHub-side state, read once. Without an authenticated gh, these rows say so.
 $hasGh = [bool](Get-Command gh -ErrorAction SilentlyContinue)
-$envExists = $false; $clientSet = $false; $keySet = $false; $actionsEnabled = $null
 if ($hasGh) {
-    gh api "repos/$Repo/environments/factory-decision" --silent 2>$null
+    gh auth status *> $null
+    if ($LASTEXITCODE -ne 0) { $hasGh = $false; $ghNotLoggedIn = $true }
+}
+$envExists = $false; $envUnreadable = $false; $clientSet = $false; $keySet = $false; $actionsEnabled = $null
+if ($hasGh) {
+    $envProbe = gh api "repos/$Repo/environments/factory-decision" 2>&1
     $envExists = $LASTEXITCODE -eq 0
+    # Only a 404 means missing. Anything else (permissions, network) is unknown, not missing.
+    if (-not $envExists -and "$envProbe" -notmatch 'HTTP 404') { $envUnreadable = $true }
     if ($envExists) {
         $varNames = @(gh variable list --env factory-decision --repo $Repo --json name --jq '.[].name' 2>$null)
         $secretNames = @(gh secret list --env factory-decision --repo $Repo --json name --jq '.[].name' 2>$null)
@@ -67,8 +74,12 @@ if (-not $Json) {
 }
 
 # Policy
+$requiredPolicyKeys = @('developer', 'reviewer', 'decision_publisher', 'mode')
+$missingPolicyKeys = @($requiredPolicyKeys | Where-Object { -not $policy[$_] })
 if ($policy.Count -eq 0) {
     Add-Line 'Policy file (.factory/policy.yaml)' 'missing' 'Create it from the template through an owner PR' "https://github.com/$Repo/blob/main/docs/automation/factory.policy.yaml"
+} elseif ($missingPolicyKeys.Count -gt 0) {
+    Add-Line 'Policy file' "incomplete; missing $($missingPolicyKeys -join ', ')" 'Complete the identity and mode fields through an owner PR' "https://github.com/$Repo/blob/main/.factory/policy.yaml"
 } else {
     Add-Line 'Policy file' "found, mode $($policy['mode'])" 'None'
 }
@@ -98,8 +109,14 @@ foreach ($role in $roles.Keys) {
     $keyWhere = if (Test-Path -LiteralPath $repoKey -PathType Leaf) { 'Repo' } elseif (Test-Path -LiteralPath $userKey -PathType Leaf) { 'User' } else { '' }
     if (Test-Path -LiteralPath $metaFile -PathType Leaf) {
         $meta = Get-Content -LiteralPath $metaFile -Raw | ConvertFrom-Json
-        if ($meta.installation_id) {
+        # A copied or stale record must not count as done for this policy and repository.
+        # The record stores the repository name without the owner.
+        $recordMatches = ([string]$meta.slug -ceq [string]$slug) -and ([string]$meta.installed_repo -ieq $Repo.Split('/')[-1])
+        if ($meta.installation_id -and $recordMatches) {
             Add-Line "$role App ($slug)" "created, App ID $($meta.app_id), installed on $($meta.installed_repo)" 'None'
+        }
+        elseif ($meta.installation_id) {
+            Add-Line "$role App ($slug)" "recorded for $($meta.slug) on $($meta.installed_repo), not $slug on $Repo" "Record the App for this policy and repository: Find-FactoryAppIds -RecordApp -Role $role -Owner $($Repo.Split('/')[0]) -AppId $($meta.app_id) -AppSlug $slug -Repo $($Repo.Split('/')[-1])" "https://github.com/apps/$slug/installations/new"
         }
         else {
             Add-Line "$role App ($slug)" "created, App ID $($meta.app_id); install not confirmed" "Install it on $Repo (only that repository), then Find-FactoryAppIds -RecordApp -Repo $($Repo.Split('/')[-1]) to confirm" "https://github.com/apps/$($meta.slug)/installations/new"
@@ -127,14 +144,23 @@ foreach ($role in $roles.Keys) {
 
 # Decision workflow
 if ($hasGh) {
-    Add-Line 'Actions environment factory-decision' $(if ($envExists) { 'exists' } else { 'missing' }) $(if ($envExists) { 'None' } else { 'Set-FactoryDecisionSecrets creates it' }) "https://github.com/$Repo/settings/environments"
-    Add-Line 'Decision client ID (variable)' $(if ($clientSet) { 'set' } else { 'missing' }) $(if ($clientSet) { 'None' } else { 'Set-FactoryDecisionSecrets' }) "https://github.com/$Repo/settings/environments"
-    Add-Line 'Decision private key (secret)' $(if ($keySet) { 'set' } else { 'missing' }) $(if ($keySet) { 'None' } else { 'New-FactoryGitHubApp -Preset decision -KeyLocation Actions' }) "https://github.com/$Repo/settings/environments"
+    if ($envUnreadable) {
+        Add-Line 'Actions environment factory-decision' 'could not be read' 'Check gh authentication and admin rights on the repository' "https://github.com/$Repo/settings/environments"
+        Add-Line 'Decision client ID (variable)' 'unknown' 'Fix the environment read first' "https://github.com/$Repo/settings/environments"
+        Add-Line 'Decision private key (secret)' 'unknown' 'Fix the environment read first' "https://github.com/$Repo/settings/environments"
+    }
+    else {
+        Add-Line 'Actions environment factory-decision' $(if ($envExists) { 'exists' } else { 'missing' }) $(if ($envExists) { 'None' } else { 'Set-FactoryDecisionSecrets creates it' }) "https://github.com/$Repo/settings/environments"
+        Add-Line 'Decision client ID (variable)' $(if ($clientSet) { 'set' } else { 'missing' }) $(if ($clientSet) { 'None' } else { 'Set-FactoryDecisionSecrets' }) "https://github.com/$Repo/settings/environments"
+        Add-Line 'Decision private key (secret)' $(if ($keySet) { 'set' } else { 'missing' }) $(if ($keySet) { 'None' } else { 'New-FactoryGitHubApp -Preset decision -KeyLocation Actions' }) "https://github.com/$Repo/settings/environments"
+    }
     $enabledText = if ($actionsEnabled -eq 'true') { 'yes' } else { "not confirmed ($actionsEnabled)" }
-    Add-Line 'Actions enabled' $enabledText 'If the decision workflow does not start, allow it in Actions settings' "https://github.com/$Repo/settings/actions"
+    $enabledNext = if ($actionsEnabled -eq 'true') { 'None' } else { 'If the decision workflow does not start, allow it in Actions settings' }
+    Add-Line 'Actions enabled' $enabledText $enabledNext "https://github.com/$Repo/settings/actions"
 }
 else {
-    Add-Line 'GitHub CLI (gh)' 'not installed or not logged in' 'Install from https://cli.github.com and run gh auth login; GitHub-side checks are skipped' 'https://cli.github.com'
+    $ghText = if ($ghNotLoggedIn) { 'installed but not logged in' } else { 'not installed' }
+    Add-Line 'GitHub CLI (gh)' $ghText 'Install from https://cli.github.com and run gh auth login; GitHub-side checks are skipped' 'https://cli.github.com'
 }
 
 # Reviewer scope: the policy's accepted deviation must match the script the reviewer uses.

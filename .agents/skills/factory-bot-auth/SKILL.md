@@ -154,8 +154,8 @@ The App must be installed on the repository before the login can work. The helpe
 
 The decision workflow (`.github/workflows/factory-decision.yml`) reads its client ID from the `factory-decision` environment variable `FACTORY_DECISION_APP_CLIENT_ID` and its key from the secret `FACTORY_DECISION_APP_PRIVATE_KEY`.
 
-- **New App:** `New-FactoryGitHubApp -Preset decision -KeyLocation Actions`. It creates the environment if needed, stores the client ID and key, and deletes the local copy.
-- **Existing App** whose key the user already has (the key file must stay on this machine until the upload): run `Set-FactoryDecisionSecrets.ps1 -Repo <owner>/<repo> -ClientId <client-id> -KeyPath <key> -WhatIf` first, then again without `-WhatIf`. It never prints the key and leaves an existing environment's protection rules alone.
+- **New App:** `.\.agents\skills\factory-bot-auth\scripts\New-FactoryGitHubApp.ps1 -Preset decision -Owner <owner> -KeyLocation Actions -Repo <owner>/<repo>`. The `-Repo` is required for Actions. The script creates the environment if needed, limits it to the default branch, stores the client ID and key, and deletes the local copy.
+- **Existing App** whose key the user already has (the key file must stay on this machine until the upload): run `Set-FactoryDecisionSecrets.ps1 -Repo <owner>/<repo> -ClientId <client-id> -KeyPath <key> -WhatIf` first, then again without `-WhatIf`. It never prints the key. It stops, before uploading anything, if an existing environment does not allow only the default branch, so the owner must fix that first.
 - **Check:** the status table shows the environment, the variable and the secret. Names only, never values.
 
 Link for the owner to check the environment and its protection rules: `https://github.com/<owner>/<repo>/settings/environments`.
@@ -176,7 +176,7 @@ Run it only when the user asks. Tokens expire in about an hour. A live login nee
 
 1. Choose the role name (lowercase, hyphens), for example `docs`. Decide whether the bot is a new identity in the factory. If it is, it must be added to `identities` in `.factory/policy.yaml` through an owner PR.
 2. Ask the user the key-location question: **Repo** or **User**.
-3. Create the App: `New-FactoryGitHubApp -Preset <preset> -KeyLocation <choice>`. Use a custom `-AppName` only if the policy names a different one.
+3. Create the App: `.\.agents\skills\factory-bot-auth\scripts\New-FactoryGitHubApp.ps1 -Preset <reviewer|decision|developer> -Role <role> -Owner <owner> -KeyLocation <Repo|User>`. A custom bot takes the permissions of one of the three presets, so pick the one that matches its job. Use a custom `-AppName` only if the policy names a different one.
 4. Install it on the repository (the link is printed).
 5. Write the login script. The helper reads the App ID and slug from the saved metadata, and the installation from the key:
 
@@ -207,8 +207,10 @@ When the App already exists and the user did not create it with this skill:
 5. Record the App's IDs, so setup and onboarding can read them. An App made in the web UI has no metadata file until this runs:
 
    ```powershell
-   .\.agents\skills\factory-bot-auth\scripts\Find-FactoryAppIds.ps1 -RecordApp -Role <role> -Owner <owner> -AppId <id> -AppSlug <slug>
+   .\.agents\skills\factory-bot-auth\scripts\Find-FactoryAppIds.ps1 -RecordApp -Role <role> -Owner <owner> -AppId <id> -AppSlug <slug> -Repo <repo>
    ```
+
+   With `-Repo` (the repository name, without the owner), the helper also confirms the install and stores the installation ID. Without it, setup stays open until you run the command again with `-Repo`.
 
    It refuses unless the key for this role is stored and belongs to this App ID. It writes the App ID, slug and owner to `.secrets\<role>\<role>-app.json`, and no secret.
 

@@ -24,6 +24,8 @@ param(
     [string]$AppName,
     [ValidateSet('Repo', 'User', 'Actions')][string]$KeyLocation,
     [string]$Repo,
+    # Set this when the account lookup cannot be reached: the owner decides, the script does not guess.
+    [ValidateSet('User', 'Organization')][string]$AccountType,
     [int]$Port = 8765,
     [int]$TimeoutSeconds = 900,
     [switch]$NoBrowser
@@ -61,13 +63,31 @@ if ($Role -notmatch '^[a-z0-9]+(-[a-z0-9]+)*$') { throw '-Role must be lowercase
 if (-not $AppName) { $AppName = "factory-$Preset-$($Owner.ToLower())" }
 if ($AppName -notmatch '^[A-Za-z0-9][A-Za-z0-9 _.-]{0,33}$') { throw '-AppName must be 1 to 34 letters, digits, spaces, dots, dashes or underscores.' }
 
-# Personal or organization App, from the account type. Falls back to a personal App.
-$isOrg = $false
-try {
-    $account = Invoke-RestMethod -Uri "https://api.github.com/users/$Owner" -Headers $apiHeaders
-    $isOrg = $account.type -eq 'Organization'
+# Refuse to replace an existing role. Replacing it would disconnect its login script and could destroy its only key.
+$existingMetadata = Join-Path (Join-Path '.secrets' $Role) "$Role-app.json"
+$existingKey = switch ($KeyLocation) {
+    'Repo' { Join-Path (Join-Path '.secrets' $Role) "$Role-auth-key.pem" }
+    'User' { Join-Path (Join-Path $keyRoot $Role) "$Role-auth-key.pem" }
+    default { $null }
 }
-catch { Write-Host "Account type not checked; a personal App is assumed for $Owner." }
+if ((Test-Path -LiteralPath $existingMetadata) -or ($existingKey -and (Test-Path -LiteralPath $existingKey))) {
+    throw "The role '$Role' already has an App or a key. Use another -Role, or remove its files first (see the App guide)."
+}
+
+# Personal or organization App. The account type comes from GitHub, or from -AccountType.
+# A failed lookup stops the run: a silent guess could send an organization to the personal App page.
+if ($AccountType) {
+    $isOrg = $AccountType -eq 'Organization'
+}
+else {
+    try {
+        $account = Invoke-RestMethod -Uri "https://api.github.com/users/$Owner" -Headers $apiHeaders
+        $isOrg = $account.type -eq 'Organization'
+    }
+    catch {
+        throw "Could not read the account type of $Owner. Run again, or pass -AccountType User or -AccountType Organization."
+    }
+}
 
 $settingsBase = if ($isOrg) { "https://github.com/organizations/$Owner/settings" } else { 'https://github.com/settings' }
 $createUrl = "$settingsBase/apps/new"
@@ -189,6 +209,11 @@ function Write-FactoryKeyFile([string]$Path, [string]$Pem) {
     New-Item -ItemType Directory -Path (Split-Path -Parent $Path) -Force | Out-Null
     [IO.File]::WriteAllText($Path, $Pem, [Text.UTF8Encoding]::new($false))
     icacls $Path /inheritance:r /grant:r "${env:USERNAME}:(R)" | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        # An unprotected key must not stay on disk. The App keeps its key list, so a new key can be generated.
+        Remove-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue
+        throw "Could not restrict permissions on $Path, so the key was removed. Generate a new key for the App on GitHub."
+    }
 }
 
 switch ($KeyLocation) {

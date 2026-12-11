@@ -176,7 +176,11 @@ try {
     Assert-Check ($fromMeta.Code -eq 0 -and (Get-Content -LiteralPath $metaScript -Raw) -match "AppSlug\s+= 'meta-app'") 'App slug comes from the saved metadata'
 
     Write-Host '--- One-click App creation: local listener only (no real code is exchanged)'
-    $port = 8799
+    # An ephemeral loopback port, so parallel runs or another local process cannot take it.
+    $portProbe = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, 0)
+    $portProbe.Start()
+    $port = ([System.Net.IPEndPoint]$portProbe.LocalEndpoint).Port
+    $portProbe.Stop()
     $createScript = Join-Path $scripts 'New-FactoryGitHubApp.ps1'
     $createDir = Join-Path $work 'create'
     New-Item -ItemType Directory -Path $createDir -Force | Out-Null
@@ -269,11 +273,13 @@ try {
         Write-Host '--- Network: a throwaway key reaches GitHub and fails at the App identity step'
         $netRole = Join-Path $repo '.secrets\nettest'
         New-Item -ItemType Directory -Path $netRole -Force | Out-Null
-        New-TestKey (Join-Path $netRole 'nettest-auth-key.pem')
+        # Scaffold first: without a key in place the script is written, so the login script must exist.
         $net = Invoke-Child $helper @('-Scaffold', '-Role', 'nettest', '-Owner', 'iDorgham', '-Repo', 'Software-Factory', '-AppSlug', 'net-test', '-AppId', '1', '-InstallationId', '2', '-KeyLocation', 'Repo')
-        Assert-Check ($net.Code -ne 0) 'scaffold refuses a key GitHub rejects'
-        $netLogin = Invoke-Child (Join-Path $netRole 'nettest-auth.ps1') @()
-        Assert-Check (-not (Test-Path -LiteralPath (Join-Path $netRole 'nettest-auth.ps1')) -or $netLogin.Output -match 'verifying the App identity') 'login reaches the App identity step with a wrong key'
+        $netScript = Join-Path $netRole 'nettest-auth.ps1'
+        Assert-Check ($net.Code -eq 0 -and (Test-Path -LiteralPath $netScript -PathType Leaf)) 'scaffold writes the login script before the key is in place'
+        New-TestKey (Join-Path $netRole 'nettest-auth-key.pem')
+        $netLogin = Invoke-Child $netScript @()
+        Assert-Check ($netLogin.Code -ne 0 -and $netLogin.Output -match 'verifying the App identity') 'login reaches the App identity step with a wrong key'
     }
 }
 finally {

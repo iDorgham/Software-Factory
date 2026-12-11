@@ -7,9 +7,11 @@ Fill in the brackets. Claude and Codex threads should use the same repository an
 ### 1) Set up (once)
 
 ```text
-/factory setup
+/factory setup status
 Repo: [path/URL]. Owner: [GitHub login]. Linear: [team/project]. Mode: report-only.
 ```
+
+`/factory setup` on its own only shows status. The repository details above go to onboarding, which drafts the policy as an owner PR.
 
 To see what is still missing, without changing anything:
 
