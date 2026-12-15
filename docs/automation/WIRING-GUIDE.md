@@ -73,9 +73,9 @@ In the SAME T3 Code project (same repo + base branch `main`):
 2. **Confirm CI check name**: open the PR and copy the exact check-run name; make it match `required_checks.name` and the workflow trigger name.
 3. **Install/verify the decision App**: after the wiring is merged to `main`, trigger `factory-decision` (PR event or manual dispatch). Capture the Actions run URL and the `factory/decision` check-run on the PR head SHA.
 4. **Linear dry-run (preview, no writes yet)**: in Codex coordinator say
-   - “Use factory-coordinate to review this plan and PREVIEW publishing one ready task (SF-xxx) to Linear/GitHub. No writes.”
+   - “/prompts:factory-coordinate Review this plan and PREVIEW publishing one ready task (SF-xxx) to Linear/GitHub. No writes.”
    Capture the preview (destinations + payload).
-5. **Authorized publish (real Linear write)**: after you explicitly authorize, run factory-publish.
+5. **Authorized publish (real Linear write)**: after you explicitly authorize, run `/prompts:factory-publish`.
    Capture: Linear plan/item URL + GitHub issue URL + both cross-links + task ID. Re-run once to confirm **reuse/no duplicate**.
 6. **Dev + review evidence**: Claude implements one small ready task; Codex `factory_reviewer` posts the evidence comment for the current head SHA.
    Capture: PR URL + head SHA + evidence comment URL + `factory/decision` check-run result.

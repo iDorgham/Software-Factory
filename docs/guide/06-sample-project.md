@@ -44,7 +44,7 @@ sample/release-notes/
 Prompt:
 
 ```text
-Use factory-plan for SAMPLE-001 "Add a release notes page".
+/factory plan SAMPLE-001 "Add a release notes page".
 Goal: add a tiny static release notes page under sample/release-notes/ with notes.json, index.html, render.mjs, and render.test.mjs.
 Keep it one small task. Risk low. change_type feature.
 Acceptance: JSON has version/date/items; page shows them; node --test passes; no secrets/external APIs.
@@ -57,7 +57,7 @@ Expected output: a small task/spec note (or task file) with IDs, scope, and acce
 Prompt:
 
 ```text
-Use factory-develop for SAMPLE-001 on branch sample/release-notes-page.
+/factory build SAMPLE-001 on branch sample/release-notes-page.
 Only this task scope. Create sample/release-notes/ files.
 Run: node --test sample/release-notes/render.test.mjs
 Return evidence (commands/results) and head SHA.
@@ -77,7 +77,7 @@ node scripts/check-kit.mjs
 Prompt:
 
 ```text
-Use factory-review for PR <PR-URL> at head <SHA>. Post the evidence record comment only.
+/prompts:factory-review <PR-URL> at head <SHA>. Post the evidence record comment only.
 ```
 
 For solo practice without GitHub PR automation, do a manual self-check using `/factory check` and record results in your notes.

@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 // Stop hook for this project. Every reply must end with the Next Prompt section
 // defined in docs/start/RESPONSE-STANDARD.md. If it is missing or malformed,
-// block the stop (at most MAX_BLOCKS times per turn) and ask Claude to add it
-// through the factory-next-step agent.
+// block the stop (at most MAX_BLOCKS times per turn) and ask Claude to add it.
 import { readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -72,24 +71,28 @@ const COMMAND = new RegExp(
   '^/(?:' +
     'factory(?: (?:help|setup|plan|build|check|status|fix|review|ship)\\b|\\s*$)' +
     '|prompts:factory-(?:onboard|coordinate|publish|review|ship|reconcile)\\b' +
-    '|(?:clear|init|simplify|code-review|security-review)\\b' +
+    '|(?:clear|compact|init|review|simplify|code-review|security-review)(?=\\s|$)' +
     '|(?!prompts:|factory)[a-z][\\w-]*:[a-z][\\w-]*' +
     ')'
 );
 
+// "Claude Opus 5.5", "claude-opus-5-5" and "GPT-6.2 Sol", "gpt-6.2-sol" compare equal.
+const slug = (text) => text.toLowerCase().replace(/[ .]+/g, '-');
+
 // Returns the list of problems with the Next Prompt section; empty means valid.
 function problems(reply) {
-  const at = reply.lastIndexOf('**Next Prompt**');
+  // The colon may sit inside the bold ("**Next Prompt:**") or after it.
+  const at = [...reply.matchAll(/\*\*Next Prompt:?\*\*/g)].at(-1)?.index ?? -1;
   if (at < 0) return ['no **Next Prompt** section'];
   const section = reply.slice(at);
   const found = [];
-  if (!/^\*\*Next Prompt\*\*\s*(?:—|–|-|:)\s*(Claude|Codex|Owner)\b/.test(section)) {
+  if (!/^\*\*Next Prompt(?::\*\*\s*(?:—|–|-)?|\*\*\s*(?:—|–|-|:))\s*(Claude|Codex|Owner)\b/.test(section)) {
     found.push('the heading does not name an owner (Claude, Codex or Owner)');
   }
   const model = section.match(/\*\*Model:\*\*\s*(.+)/)?.[1] ?? '';
   const known = guideModels();
   if (!model) found.push('no **Model:** line');
-  else if (!/^`?none\b/i.test(model) && known.length && !known.some((n) => model.includes(n))) {
+  else if (!/^`?none\b/i.test(model) && known.length && !known.some((n) => slug(model).includes(slug(n)))) {
     found.push('the model is not one listed in docs/start/MODELS.md');
   }
   const blocks = [...section.matchAll(/```[^\n]*\n([\s\S]*?)```/g)];
@@ -124,10 +127,11 @@ writeFileSync(counterFile, String(count + 1));
 
 const reason = [
   `The Next Prompt section is not complete: ${found.join('; ')}.`,
-  'Delegate it to the factory-next-step agent (Agent tool, subagent_type "factory-next-step"),',
-  'giving it the user\'s last request and your answer in one paragraph.',
-  'End your reply with what it returns: the owner, a Model line and a code block',
-  'starting with a slash command. Follow docs/start/RESPONSE-STANDARD.md.'
+  'Write the section yourself now and end your reply with it: the owner, a Model line',
+  'and a code block starting with a slash command. Follow docs/start/RESPONSE-STANDARD.md.',
+  'This project rule also applies when the user asked for a short or exact reply.',
+  'Use the factory-next-step agent only if it returns its result within this turn;',
+  'never end the turn while waiting for it.'
 ].join(' ');
 
 process.stdout.write(JSON.stringify({ decision: 'block', reason }));

@@ -34,7 +34,7 @@ Options:
   --target <path>  Destination project folder (or pass path as first argument)
   --dry-run        Show what would be copied (default when --apply is not set)
   --apply          Actually copy files
-  --force          Overwrite existing destination files
+  --force          Overwrite existing destination files (.claude/settings.json is merged, not replaced)
 `);
   process.exit(targetArg ? 0 : 1);
 }
@@ -99,6 +99,32 @@ function listFiles(src, relBase = '') {
   return out;
 }
 
+// Adds the kit's hooks to a target settings file without replacing anything in it.
+// Returns the new text, '' when nothing is missing, or null when it cannot merge.
+function mergeSettings(kitText, targetText) {
+  let kit;
+  let settings;
+  try {
+    kit = JSON.parse(kitText);
+    settings = JSON.parse(targetText);
+  } catch {
+    return null;
+  }
+  const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+  if (!isObject(settings) || (settings.hooks !== undefined && !isObject(settings.hooks))) return null;
+  let added = false;
+  for (const [event, groups] of Object.entries(kit.hooks ?? {})) {
+    const current = settings.hooks?.[event] ?? [];
+    if (!Array.isArray(current)) return null;
+    const have = new Set(current.flatMap((g) => g?.hooks ?? []).map((h) => h?.command));
+    const missing = groups.filter((g) => !g.hooks.every((h) => have.has(h.command)));
+    if (!missing.length) continue;
+    settings.hooks = { ...settings.hooks, [event]: [...current, ...missing] };
+    added = true;
+  }
+  return added ? `${JSON.stringify(settings, null, 2)}\n` : '';
+}
+
 function sanitizeExportContent(relNorm, content) {
   if (relNorm === '.factory/policy.yaml') {
     return content
@@ -145,6 +171,21 @@ for (const rel of unique) {
   const dest = join(target, rel);
   const relNorm = rel.replace(/\\/g, '/');
   const exists = existsSync(dest);
+  // The target's Claude settings are merged, never replaced, with or without --force.
+  if (exists && relNorm === '.claude/settings.json') {
+    const merged = mergeSettings(readFileSync(src, 'utf8'), readFileSync(dest, 'utf8'));
+    if (merged === null) {
+      conflicts++;
+      console.log(`${dryRun ? 'CONFLICT' : 'SKIP'}: ${rel} (cannot merge; add the Stop hook by hand)`);
+    } else if (merged === '') {
+      console.log(`OK: ${rel} (hooks already present)`);
+    } else {
+      if (!dryRun) writeFileSync(dest, merged);
+      console.log(`${dryRun ? 'PLAN MERGE' : 'MERGE'}: ${rel}`);
+      copied++;
+    }
+    continue;
+  }
   if (exists && !force) {
     conflicts++;
     console.log(`${dryRun ? 'CONFLICT' : 'SKIP'}: ${rel} (already exists; use --force to overwrite)`);

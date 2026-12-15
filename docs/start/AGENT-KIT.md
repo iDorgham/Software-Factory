@@ -66,16 +66,16 @@ OpenAI now prefers skills to custom prompts, and prompts can disappear after a C
 ## First run in T3 Code
 
 1. Open the T3 Code MCP project at the folder that contains the kit. For another project, add the kit to that project's checkout while preserving its existing instructions. Confirm both the Claude and Codex threads use the same project, repository, Linear MCP workspace/team and base branch.
-2. Start a Claude thread and say “Use factory-plan to prepare this change.” In an interactive Claude Code client, type `/factory plan`.
+2. Start a Claude thread and run `/factory plan` to prepare this change.
 3. In a Codex thread, run `/prompts:factory-coordinate` with the plan link and ask for a publishing preview of one ready task. The T3 Code MCP thread should load the shared skill and use its connected GitHub and Linear MCP tools. Claude may read the Linear project and attach planning context. Codex owns readiness, publishing and reconciliation writes. If a skill or custom agent is not listed in T3 Code, ask the thread to read its file by path. Use the same project links in both threads.
-4. After you authorize the handoff, use factory-publish to connect the Linear item and GitHub issue. Give Claude the task and branch with factory-develop.
+4. After you authorize the handoff, run `/prompts:factory-publish` to connect the Linear item and GitHub issue. Give Claude the task and branch with `/factory build`.
 5. Run `/prompts:factory-review <PR-URL>` in the Codex `factory_reviewer` thread, which applies factory-review in report-only mode. The report should identify the current commit, criteria evidence, check runs, verdict and next action. See [the automation guide](../automation/AUTOMATION.md) for enabling an eligible check or approval and [the evidence template](../automation/PR-EVIDENCE-TEMPLATE.md) for its record.
 
 These files do not grant credentials, configure MCP tools, or schedule any work. The reviewer's read-only role is an instruction until the runtime enforces it. Give the reviewer a read-only sandbox and a credential that can comment on issues and PRs but cannot push, publish checks, approve, or merge. With a fine-grained token that is Issues read and write, and Contents, Pull requests, Checks and Metadata read only; Pull requests write is excluded because it allows approvals. Automatic confirmation, merge and deployment remain repository settings and separate decisions.
 
 ## If T3 Code is unavailable
 
-Use the same checkout and task records in native Claude Code and Codex sessions. Run `factory-plan` and `factory-develop` from Claude Code. Run `factory-coordinate`, `factory-publish`, and `factory-ship` from the Codex coordinator; run `factory-review` only from the separate Codex reviewer with read-only credentials. Open the skill file by path when a client does not discover it. Pass the Git task ID, Linear and GitHub links, branch, PR URL, and head commit between sessions explicitly. Check GitHub and Linear directly for current state before each handoff; a chat transcript is not the system of record. Resume in T3 Code with those same links when available.
+Use the same checkout and task records in native Claude Code and Codex sessions. Run `/factory plan` and `/factory build` from Claude Code. Run `factory-coordinate`, `factory-publish`, and `factory-ship` from the Codex coordinator; run `factory-review` only from the separate Codex reviewer with read-only credentials. Open the skill file by path when a client does not discover it. Pass the Git task ID, Linear and GitHub links, branch, PR URL, and head commit between sessions explicitly. Check GitHub and Linear directly for current state before each handoff; a chat transcript is not the system of record. Resume in T3 Code with those same links when available.
 
 ## Planning aids
 
