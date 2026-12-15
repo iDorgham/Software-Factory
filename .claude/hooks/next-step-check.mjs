@@ -64,7 +64,9 @@ function guideModels() {
       .map((m) => m[1]);
     return names.flatMap((n) => {
       const agent = n.startsWith('Claude ') ? 'Claude' : 'Codex';
-      return [{ name: n, agent }, { name: n.replace(/^Claude /, ''), agent }];
+      // The guide notes the vendor also writes gpt-6-sol for GPT-6.2 Sol: accept the major-only form.
+      const aliases = [n, n.replace(/^Claude /, ''), n.replace(/^(GPT-\d+)\.\d+/, '$1')];
+      return [...new Set(aliases)].map((name) => ({ name, agent }));
     });
   } catch {
     return [];

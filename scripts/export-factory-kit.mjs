@@ -102,8 +102,9 @@ function listFiles(src, relBase = '') {
 
 // Adds the kit's hooks to a target settings file without replacing anything in it.
 // Returns the new text, '' when nothing is missing, or null when it cannot merge.
-// The script file a hook command runs, such as "next-step-check.mjs".
-const hookScript = (command) => String(command ?? '').match(/[\w.-]+\.[cm]?js\b/g)?.at(-1);
+// Every script file a hook command names, such as "next-step-check.mjs"; a command may
+// also pass other scripts as arguments.
+const hookScripts = (command) => String(command ?? '').match(/[\w.-]+\.[cm]?js\b/g) ?? [];
 
 // Hooks a target already registers in a settings file, by event.
 function registeredHooks(settings) {
@@ -146,7 +147,8 @@ function mergeSettings(kitText, targetText, localText = '') {
       let absent = false;
       for (const kitHook of group.hooks) {
         // Any hook that runs the same script counts, whatever its path or quoting.
-        const same = registered.filter((r) => hookScript(r.hook?.command) === hookScript(kitHook.command));
+        const kitScripts = hookScripts(kitHook.command);
+        const same = registered.filter((r) => hookScripts(r.hook?.command).some((s) => kitScripts.includes(s)));
         if (!same.length) absent = true;
         // The script registered another way (another path, async, a matcher) would run
         // twice or might not block, so leave the file alone and report it.
