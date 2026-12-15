@@ -102,7 +102,21 @@ function listFiles(src, relBase = '') {
 
 // Adds the kit's hooks to a target settings file without replacing anything in it.
 // Returns the new text, '' when nothing is missing, or null when it cannot merge.
-function mergeSettings(kitText, targetText) {
+// The script file a hook command runs, such as "next-step-check.mjs".
+const hookScript = (command) => String(command ?? '').match(/[\w.-]+\.[cm]?js\b/g)?.at(-1);
+
+// Hooks a target already registers in a settings file, by event.
+function registeredHooks(settings) {
+  const byEvent = {};
+  for (const [event, groups] of Object.entries(settings?.hooks ?? {})) {
+    if (!Array.isArray(groups)) continue;
+    byEvent[event] = groups.flatMap((g) =>
+      (Array.isArray(g?.hooks) ? g.hooks : []).map((hook) => ({ matcher: g.matcher ?? '', hook })));
+  }
+  return byEvent;
+}
+
+function mergeSettings(kitText, targetText, localText = '') {
   let kit;
   let settings;
   try {
@@ -113,20 +127,29 @@ function mergeSettings(kitText, targetText) {
   }
   const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
   if (!isObject(settings) || (settings.hooks !== undefined && !isObject(settings.hooks))) return null;
+  // settings.local.json hooks run too, so a kit hook there counts as registered.
+  let local = {};
+  if (localText) {
+    try {
+      local = registeredHooks(JSON.parse(localText));
+    } catch {
+      return null;
+    }
+  }
   let added = false;
   for (const [event, groups] of Object.entries(kit.hooks ?? {})) {
     const current = settings.hooks?.[event] ?? [];
     if (!Array.isArray(current)) return null;
-    const registered = current.flatMap((g) =>
-      (Array.isArray(g?.hooks) ? g.hooks : []).map((hook) => ({ matcher: g.matcher ?? '', hook })));
+    const registered = [...(registeredHooks(settings)[event] ?? []), ...(local[event] ?? [])];
     const missing = [];
     for (const group of groups) {
       let absent = false;
       for (const kitHook of group.hooks) {
-        const same = registered.filter((r) => r.hook?.command === kitHook.command);
+        // Any hook that runs the same script counts, whatever its path or quoting.
+        const same = registered.filter((r) => hookScript(r.hook?.command) === hookScript(kitHook.command));
         if (!same.length) absent = true;
-        // The same command set up differently (for example async) may not block, so
-        // leave the file alone and report it.
+        // The script registered another way (another path, async, a matcher) would run
+        // twice or might not block, so leave the file alone and report it.
         else if (!same.some((r) => r.matcher === (group.matcher ?? '') && isDeepStrictEqual(r.hook, kitHook))) return null;
       }
       if (absent) missing.push(group);
@@ -185,15 +208,19 @@ for (const rel of unique) {
   const relNorm = rel.replace(/\\/g, '/');
   const exists = existsSync(dest);
   // The target's Claude settings are merged, never replaced, with or without --force.
-  if (exists && relNorm === '.claude/settings.json') {
-    const merged = mergeSettings(readFileSync(src, 'utf8'), readFileSync(dest, 'utf8'));
+  const localPath = join(target, '.claude', 'settings.local.json');
+  if (relNorm === '.claude/settings.json' && (exists || existsSync(localPath))) {
+    const merged = mergeSettings(readFileSync(src, 'utf8'), exists ? readFileSync(dest, 'utf8') : '{}', existsSync(localPath) ? readFileSync(localPath, 'utf8') : '');
     if (merged === null) {
       conflicts++;
       console.log(`${dryRun ? 'CONFLICT' : 'SKIP'}: ${rel} (cannot merge; check the Stop hook by hand)`);
     } else if (merged === '') {
       console.log(`OK: ${rel} (hooks already present)`);
     } else {
-      if (!dryRun) writeFileSync(dest, merged);
+      if (!dryRun) {
+        mkdirSync(dirname(dest), { recursive: true });
+        writeFileSync(dest, merged);
+      }
       console.log(`${dryRun ? 'PLAN MERGE' : 'MERGE'}: ${rel}`);
       copied++;
     }

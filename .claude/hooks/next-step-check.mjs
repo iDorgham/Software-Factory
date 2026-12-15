@@ -55,13 +55,17 @@ function replyText() {
   return text;
 }
 
-// Model names listed in the model guide, with and without the "Claude " prefix.
+// Model names listed in the model guide, with and without the "Claude " prefix,
+// each tagged with the agent that runs it.
 function guideModels() {
   const guide = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'docs', 'start', 'MODELS.md');
   try {
     const names = [...readFileSync(guide, 'utf8').matchAll(/^\| (Claude [A-Z]\w+ [\d.]+|GPT-[\d.]+ \w+) \|/gm)]
       .map((m) => m[1]);
-    return names.flatMap((n) => [n, n.replace(/^Claude /, '')]);
+    return names.flatMap((n) => {
+      const agent = n.startsWith('Claude ') ? 'Claude' : 'Codex';
+      return [{ name: n, agent }, { name: n.replace(/^Claude /, ''), agent }];
+    });
   } catch {
     return [];
   }
@@ -86,22 +90,33 @@ function problems(reply) {
   if (at < 0) return ['no **Next Prompt** section'];
   const section = reply.slice(at);
   const found = [];
-  if (!/^\*\*Next Prompt(?::\*\*\s*(?:—|–|-)?|\*\*\s*(?:—|–|-|:))\s*(Claude|Codex|Owner)\b/.test(section)) {
-    found.push('the heading does not name an owner (Claude, Codex or Owner)');
-  }
+  const owner = section.match(/^\*\*Next Prompt(?::\*\*\s*(?:—|–|-)?|\*\*\s*(?:—|–|-|:))\s*(Claude|Codex|Owner)\b/)?.[1];
+  if (!owner) found.push('the heading does not name an owner (Claude, Codex or Owner)');
   const model = section.match(/\*\*Model:\*\*\s*(.+)/)?.[1] ?? '';
+  const none = /^`?none\b/i.test(model);
   const known = guideModels();
+  const match = known.find((m) => slug(model).includes(slug(m.name)));
   if (!model) found.push('no **Model:** line');
-  else if (!/^`?none\b/i.test(model) && known.length && !known.some((n) => slug(model).includes(slug(n)))) {
-    found.push('the model is not one listed in docs/start/MODELS.md');
+  else if (owner === 'Owner' && !none) found.push('an Owner prompt takes the model none');
+  else if (owner && owner !== 'Owner' && none) found.push(`a ${owner} prompt needs a ${owner} model from docs/start/MODELS.md, not none`);
+  else if (!none && known.length && !match) found.push('the model is not one listed in docs/start/MODELS.md');
+  else if (owner && owner !== 'Owner' && match && match.agent !== owner) {
+    found.push(`${match.name} is not a ${owner} model`);
   }
   const blocks = [...section.matchAll(/```[^\n]*\n([\s\S]*?)```/g)];
   const last = blocks.at(-1);
   if (!last) {
     found.push('no prompt in a code block');
   } else {
-    if (!COMMAND.test(last[1].trimStart().split('\n')[0].trim())) {
+    const first = last[1].trimStart().split('\n')[0].trim();
+    if (!COMMAND.test(first)) {
       found.push('the prompt does not start with an allowed slash command');
+    } else if (owner === 'Owner' && !/^\/factory status\b/.test(first)) {
+      found.push('an Owner prompt is /factory status');
+    } else if (owner === 'Codex' && !/^\/prompts:factory-/.test(first)) {
+      found.push('a Codex prompt starts with a /prompts:factory-* command');
+    } else if (owner === 'Claude' && /^\/prompts:/.test(first)) {
+      found.push('a Claude prompt cannot start with a Codex /prompts: command');
     }
     const after = section.slice(last.index + last[0].length).trim();
     if (after && !/^\*\*Agent:\*\*[^\n]*$/.test(after)) {
