@@ -28,7 +28,7 @@ Set up one pilot through the T3 Code MCP connection. Claude plans and develops. 
 
 ## 3. Run a task in T3 Code
 
-Use the [factory agent kit](AGENT-KIT.md) for the Claude and Codex roles. Copy the prompt for each stage from [PROMPTS.md](PROMPTS.md), beginning with Claude’s planning prompt. Pass the same task ID and links between threads.
+Use the [factory agent kit](AGENT-KIT.md) for the Claude and Codex roles. Copy the prompt for each stage from [PROMPTS.md](PROMPTS.md), beginning with Claude’s planning prompt. Each step names its recommended model, and [MODELS.md](MODELS.md) explains the picks by role and risk. Pass the same task ID and links between threads.
 
 **First successful run:** one task, one linked issue, one reviewed PR, and one evidence record. If the release target is authorized, include the released version and a check run on that target.
 

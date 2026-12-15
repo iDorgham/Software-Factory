@@ -1,14 +1,16 @@
 # Copyable prompts for T3 Code
 
-Fill in the brackets. Claude and Codex threads should use the same repository and base branch. Claude threads use [`/factory`](../guide/03-commands-and-skills.md); Codex threads use skill names.
+Fill in the brackets. Claude and Codex threads should use the same repository and base branch. Claude threads use [`/factory`](../guide/03-commands-and-skills.md); Codex threads use [`/prompts:factory-*` commands](AGENT-KIT.md#codex-slash-commands). Each step names its recommended model from [MODELS.md](MODELS.md).
 
 ## The normal path
 
 ### 1) Set up (once)
 
+**Model:** GPT-6.3 Astra at Medium for onboarding (Codex); Claude Sonnet 5.5 at High for `/factory setup`. See [model picks](MODELS.md).
+
 ```text
-Run factory-onboard for this repository. Repo: [owner/name]. Owner: [GitHub login]. Linear: [team/project]. Mode: report-only.
-Then run /factory setup status and report the open rows with their links.
+/prompts:factory-onboard Repo: [owner/name]. Owner: [GitHub login]. Linear: [team/project]. Mode: report-only.
+Then ask a Claude thread to run /factory setup status and report the open rows with their links.
 ```
 
 `/factory setup` on its own only shows status. Onboarding drafts the policy as an owner PR, and status checks the GitHub Apps afterward.
@@ -32,6 +34,8 @@ When every row is done, check the setup with `/factory setup verify`.
 
 ### 2) Plan (Claude)
 
+**Model:** Claude Opus 5.5 at Medium; Fable 5.2 for long or high-risk outcomes. See [model picks](MODELS.md).
+
 ```text
 /factory plan
 Outcome: [what someone should be able to do].
@@ -41,21 +45,25 @@ Tell me the decisions I must make and the first ready task.
 
 ### 3) Publish (Codex)
 
+**Model:** GPT-6.2 Sol at Medium; GPT-6.3 Astra for medium or high-risk tasks. See [model picks](MODELS.md).
+
 Preview first:
 
 ```text
-Use factory-coordinate and factory-publish for [task ID] in [repository]. Linear project: [link].
+/prompts:factory-publish [task ID] in [repository]. Linear project: [link].
 PREVIEW the Linear item and GitHub issue, check for an existing issue with this ID, and list blockers. No writes.
 ```
 
 Then authorize:
 
 ```text
-Use factory-publish for [task ID]. I authorize this publish.
+/prompts:factory-publish [task ID] I authorize this publish.
 Create or reuse the Linear item and GitHub issue and return both links.
 ```
 
 ### 4) Build (Claude)
+
+**Model:** Claude Sonnet 5.5 at High for low risk; Claude Opus 5.5 at Medium for medium or high risk. See [model picks](MODELS.md).
 
 ```text
 /factory build [task ID]
@@ -64,8 +72,10 @@ Branch: [assigned branch]. Authorized: local edits, commit, push, draft PR.
 
 ### 5) Review (Codex reviewer)
 
+**Model:** GPT-6.3 Astra at High (Medium on Plus). See [model picks](MODELS.md).
+
 ```text
-Use factory-review for PR [URL] at head [SHA]. Post the evidence record comment only.
+/prompts:factory-review [URL] at head [SHA]. Post the evidence record comment only.
 ```
 
 ### 6) Decide (you)
@@ -79,8 +89,10 @@ Post on the pull request, with the full current head SHA:
 
 ### 7) Ship (Codex coordinator)
 
+**Model:** GPT-6.2 Sol at Medium. See [model picks](MODELS.md).
+
 ```text
-Use factory-ship for PR [URL] at approved head [SHA]. Release target: [target]. I authorize merge and release.
+/prompts:factory-ship [URL] at approved head [SHA]. Release target: [target]. I authorize merge and release.
 ```
 
 ## Any time
@@ -99,8 +111,10 @@ Use factory-ship for PR [URL] at approved head [SHA]. Release target: [target]. 
 
 ## When something is stuck
 
+**Model:** GPT-6.2 Sol at Medium. See [model picks](MODELS.md).
+
 ```text
-Use factory-reconcile for [task ID] in [repository + Linear project].
+/prompts:factory-reconcile [task ID] in [repository + Linear project].
 Find matching records, verify links and propose the smallest repair. Read-only.
 ```
 
