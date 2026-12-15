@@ -72,6 +72,18 @@ Codex runs these before the reviewer posts any comment. Claude does not run them
 
 If step 1 shows an open row, the review waits. The report names the open row and its link, and nothing is posted with another identity.
 
+## Sign in a bot, in simple steps
+
+Give a person these steps in the shape of [the response standard](../../../docs/start/RESPONSE-STANDARD.md#secrets-and-bot-sign-in), with real folder paths:
+
+1. Open PowerShell (version 7.2 or newer).
+2. Run the sign-in script. A worktree has no `.secrets` folder, so use the full path in the main project folder.
+3. Look for `Authenticated as <bot name>[bot]`. Red text means the sign-in failed and no token was set.
+4. Start Codex **in the same window**. The token is only in that window.
+5. Close the window when the work is done.
+
+Codex passes `GH_TOKEN` to its commands by default. If `~/.codex/config.toml` removes token variables (`ignore_default_excludes = false` or a `*_TOKEN` filter), GitHub commands would fail or use your own login instead of the bot. Check inside Codex with `gh api installation/repositories --jq .total_count`: it prints `1` for a signed-in bot and fails for a personal login.
+
 ## When to use
 
 - The user asks to create, install or log in as a GitHub App or bot.

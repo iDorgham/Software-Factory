@@ -5,4 +5,4 @@ argument-hint: "[repository-URL] [Linear project link]"
 
 Use the shared skill at `.agents/skills/factory-onboard/SKILL.md` and follow its owner and must-not-change rules. Arguments: $ARGUMENTS
 
-Follow `docs/start/RESPONSE-STANDARD.md`, ending with a Next Prompt.
+Follow `docs/start/RESPONSE-STANDARD.md`, ending with one Next step block.

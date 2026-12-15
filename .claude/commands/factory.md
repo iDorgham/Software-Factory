@@ -71,7 +71,7 @@ Follow `factory-fix` (SF-013, when that skill exists) for the fix flow. Needs th
 
 ## review
 
-Claude never runs [factory-review](../../.agents/skills/factory-review/SKILL.md) or approves a pull request. In a Claude thread, run `setup status` (or the status JSON), so the Codex reviewer knows whether its identity is ready, then hand the user a prompt for the Codex `factory_reviewer` with the PR URL, the head SHA and that status. The reviewer posts with its own App token, set up by [factory-bot-auth](../../.agents/skills/factory-bot-auth/SKILL.md).
+Claude never runs [factory-review](../../.agents/skills/factory-review/SKILL.md) or approves a pull request. In a Claude thread, run `setup status` (or the status JSON), so the Codex reviewer knows whether its identity is ready, then end with the [reviewer bot steps](../../docs/start/RESPONSE-STANDARD.md#example-the-reviewer-bot-reviews-a-pr): sign in, start Codex in the same window, and paste a `$factory-review` prompt with the PR URL, the head SHA and that status. The reviewer posts with its own App token, set up by [factory-bot-auth](../../.agents/skills/factory-bot-auth/SKILL.md).
 
 ## ship
 

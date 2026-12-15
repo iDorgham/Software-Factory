@@ -77,7 +77,7 @@ node scripts/check-kit.mjs
 Prompt:
 
 ```text
-/prompts:factory-review <PR-URL> at head <SHA>. Post the evidence record comment only.
+$factory-review <PR-URL> at head <SHA>. Post the evidence record comment only.
 ```
 
 For solo practice without GitHub PR automation, do a manual self-check using `/factory check` and record results in your notes.

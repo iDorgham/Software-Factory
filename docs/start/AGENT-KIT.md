@@ -43,33 +43,26 @@ Review has one owner: the factory-review skill, run only by the `factory_reviewe
 
 ## Codex slash commands
 
-Claude has one command, `/factory`. Codex commands are files in `.codex/prompts/`. Copy them once per machine, from the kit's root folder:
+Claude has one command, `/factory`. In Codex, start the prompt with the skill name. Codex reads the skills from `.agents/skills/` in the project folder, so there is nothing to copy or install.
 
-```powershell
-New-Item -ItemType Directory -Force "$HOME\.codex\prompts" | Out-Null
-Copy-Item ".codex\prompts\factory-*.md" "$HOME\.codex\prompts\"
-```
-
-Then restart Codex or start a new chat so it picks up the copied prompts.
-
-| Command | Codex role |
+| Type this in Codex | Codex role |
 |---|---|
-| `/prompts:factory-onboard` | factory_coordinator |
-| `/prompts:factory-coordinate` | factory_coordinator |
-| `/prompts:factory-publish` | factory_coordinator |
-| `/prompts:factory-review` | factory_reviewer only |
-| `/prompts:factory-ship` | factory_coordinator |
-| `/prompts:factory-reconcile` | factory_reconciler |
+| `$factory-onboard` | factory_coordinator |
+| `$factory-coordinate` | factory_coordinator |
+| `$factory-publish` | factory_coordinator |
+| `$factory-review` | factory_reviewer only |
+| `$factory-ship` | factory_coordinator |
+| `$factory-reconcile` | factory_reconciler |
 
-OpenAI now prefers skills to custom prompts, and prompts can disappear after a Codex update. If `/prompts:factory-*` is missing, invoke the skill by name (for example `$factory-ship`).
+Type a `$` prompt inside Codex, not in PowerShell. The older files in `.codex/prompts/` still exist for setups that use them, but OpenAI has deprecated custom prompts.
 
 ## First run in T3 Code
 
 1. Open the T3 Code MCP project at the folder that contains the kit. For another project, add the kit to that project's checkout while preserving its existing instructions. Confirm both the Claude and Codex threads use the same project, repository, Linear MCP workspace/team and base branch.
 2. Start a Claude thread and run `/factory plan` to prepare this change.
-3. In a Codex thread, run `/prompts:factory-coordinate` with the task ID, repository, Linear project link and plan link, and ask for a publishing preview of that ready task. The T3 Code MCP thread should load the shared skill and use its connected GitHub and Linear MCP tools. Claude may read the Linear project and attach planning context. Codex owns readiness, publishing and reconciliation writes. If a skill or custom agent is not listed in T3 Code, ask the thread to read its file by path. Use the same project links in both threads.
-4. After you authorize the handoff, run `/prompts:factory-publish <task ID> I authorize this publish.` to connect the Linear item and GitHub issue. Give Claude the task and branch with `/factory build`.
-5. Run `/prompts:factory-review <PR-URL> at head <SHA>` in the Codex `factory_reviewer` thread, which applies factory-review in report-only mode. The report should identify the current commit, criteria evidence, check runs, verdict and next action. See [the automation guide](../automation/AUTOMATION.md) for enabling an eligible check or approval and [the evidence template](../automation/PR-EVIDENCE-TEMPLATE.md) for its record.
+3. In a Codex thread, run `$factory-coordinate` with the task ID, repository, Linear project link and plan link, and ask for a publishing preview of that ready task. The T3 Code MCP thread should load the shared skill and use its connected GitHub and Linear MCP tools. Claude may read the Linear project and attach planning context. Codex owns readiness, publishing and reconciliation writes. If a skill or custom agent is not listed in T3 Code, ask the thread to read its file by path. Use the same project links in both threads.
+4. After you authorize the handoff, run `$factory-publish <task ID> I authorize this publish.` to connect the Linear item and GitHub issue. Give Claude the task and branch with `/factory build`.
+5. Run `$factory-review <PR-URL> at head <SHA>` in the Codex `factory_reviewer` thread, which applies factory-review in report-only mode. The report should identify the current commit, criteria evidence, check runs, verdict and next action. See [the automation guide](../automation/AUTOMATION.md) for enabling an eligible check or approval and [the evidence template](../automation/PR-EVIDENCE-TEMPLATE.md) for its record.
 
 These files do not grant credentials, configure MCP tools, or schedule any work. The reviewer's read-only role is an instruction until the runtime enforces it. Give the reviewer a read-only sandbox and a credential that can comment on issues and PRs but cannot push, publish checks, approve, or merge. With a fine-grained token that is Issues read and write, and Contents, Pull requests, Checks and Metadata read only; Pull requests write is excluded because it allows approvals. Automatic confirmation, merge and deployment remain repository settings and separate decisions.
 
