@@ -29,6 +29,8 @@ $rsa = $null
 $pem = $null
 $jwt = $null
 $tokenResponse = $null
+# A plain-words reason shown with a failure. It never holds a token, key or header.
+$hint = ''
 try {
     if (-not (Test-Path -LiteralPath $KeyPath -PathType Leaf)) {
         throw 'The private-key file was not found.'
@@ -69,10 +71,27 @@ try {
         throw 'Installation mismatch or suspension.'
     }
 
+    $requested = $PermissionsJson | ConvertFrom-Json -AsHashtable
+    if ($null -ne $installation.permissions) {
+        $stage = 'checking the permissions'
+        $rank = @{ read = 1; write = 2; admin = 3 }
+        $missing = @(foreach ($name in $requested.Keys | Sort-Object) {
+            $granted = [string]$installation.permissions.$name
+            if ([int]$rank[$granted] -lt [int]$rank[[string]$requested[$name]]) {
+                $has = if ($granted) { $granted } else { 'no access' }
+                "$name (needs $($requested[$name]), has $has)"
+            }
+        })
+        if ($missing.Count -gt 0) {
+            $hint = " The bot is missing permissions: $($missing -join ', '). The owner adds them at https://github.com/settings/apps/$AppSlug/permissions, saves, then accepts them at https://github.com/settings/installations/$InstallationId."
+            throw 'Missing permissions.'
+        }
+    }
+
     $stage = 'requesting the installation token'
     $body = @{
         repositories = @($Repo)
-        permissions = ($PermissionsJson | ConvertFrom-Json -AsHashtable)
+        permissions = $requested
     } | ConvertTo-Json -Depth 4 -Compress
     $tokenResponse = Invoke-RestMethod -Method Post `
         -Uri "https://api.github.com/app/installations/$InstallationId/access_tokens" `
@@ -102,8 +121,13 @@ try {
 catch {
     # A failed login must not leave an earlier bot identity active.
     Remove-Item Env:GH_TOKEN -ErrorAction SilentlyContinue
-    # Do not echo HTTP details or credential-bearing objects.
-    throw "Bot authentication failed while $stage. No token was assigned, and any earlier GH_TOKEN was cleared."
+    # Do not echo credential-bearing objects. Only GitHub's status number and short message are safe to show.
+    $status = [int]$_.Exception.Response.StatusCode
+    if (-not $hint -and $status) {
+        $said = try { [string]($_.ErrorDetails.Message | ConvertFrom-Json).message } catch { '' }
+        $hint = " GitHub answered $status. $said".TrimEnd()
+    }
+    throw "Bot authentication failed while $stage. No token was assigned, and any earlier GH_TOKEN was cleared.$hint"
 }
 finally {
     if ($null -ne $rsa) { $rsa.Dispose() }

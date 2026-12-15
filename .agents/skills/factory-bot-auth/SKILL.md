@@ -245,6 +245,7 @@ The scripts name the stage that failed, and they give no HTTP detail on purpose.
 | "...while requesting the installation token" (login) | The request asks for more permission than the App has | Lower `PermissionsJson`, or the owner grants it in the App settings |
 | "...while verifying repository scope" (login) | The installation covers more than one repository | On the Installations page, choose *Only select repositories* |
 | "Policy warning ... not in .factory/policy.yaml" | The App is not a listed identity | The owner adds it through an owner PR. Until then the bot must not act as an identity. |
+| `failed while checking the permissions` | The bot was never given a permission the login asks for | The message names it. The owner adds it on the App, saves, then accepts it on the installation |
 | `GH_TOKEN` is empty after login | The script ran in a child process | Dot-source it (`. .\...`), do not use `pwsh -File` |
 | Clock-related rejection | The machine clock is wrong | Sync the Windows clock. The token request already backdates the issued-at time by 60 seconds. |
 

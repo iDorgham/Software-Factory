@@ -235,6 +235,28 @@ try {
     $badKey = Invoke-Child (Join-Path $scripts 'Set-FactoryDecisionSecrets.ps1') @('-Repo', 'example/x', '-ClientId', 'Iv1', '-KeyPath', (Join-Path $work 'missing.pem'), '-WhatIf')
     Assert-Check ($badKey.Code -ne 0) 'a missing key file is refused before any GitHub call'
 
+    Write-Host '--- Login failure says why (GitHub replies are faked: nothing is sent)'
+    $fakeKey = Join-Path $work 'fake.pem'
+    New-TestKey $fakeKey
+    $fake = Join-Path $work 'fake-login.ps1'
+    Set-Content -LiteralPath $fake -Value @'
+param($Helper, $Key, $Issues)
+function Invoke-RestMethod {
+    param($Method, $Uri, $Headers, $ContentType, $Body)
+    if ($Uri -like '*/app') { return [pscustomobject]@{ id = '1'; slug = 'fake-bot' } }
+    if ($Uri -like '*/app/installations/2') {
+        return [pscustomobject]@{ app_id = '1'; account = [pscustomobject]@{ login = 'o' }; suspended_at = $null
+            permissions = [pscustomobject]@{ contents = 'read'; issues = $Issues } }
+    }
+    throw 'token request refused'
+}
+. $Helper -AppId 1 -InstallationId 2 -AppSlug fake-bot -Owner o -Repo r -KeyPath $Key -PermissionsJson '{"contents":"read","issues":"write"}'
+'@
+    $short = Invoke-Child $fake @($generic, $fakeKey, 'read')
+    Assert-Check ($short.Code -ne 0 -and $short.Output -match 'issues\s+\(needs\s+write,\s+has\s+read\)') 'login names the missing permission'
+    $enough = Invoke-Child $fake @($generic, $fakeKey, 'write')
+    Assert-Check ($enough.Code -ne 0 -and $enough.Output -match 'requesting the installation') 'login asks for a token when the permissions are there'
+
     Write-Host '--- Status: runs read-only and names the missing pieces'
     $statusDir = Join-Path $work 'status'
     New-Item -ItemType Directory -Path (Join-Path $statusDir '.factory') -Force | Out-Null
