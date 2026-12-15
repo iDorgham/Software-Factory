@@ -10,9 +10,9 @@ Lead with the result or decision. Use short paragraphs, blank lines, and plain l
 
 - **Progress:** State the scope (this task, kit readiness, or whole project), current stage, completed work, remaining work, and blockers. Cite evidence for completed claims and label unknown/unverified items. Use named steps or counts from an explicit checklist, never invented percentages or bars. For several apps, show overall scope and each affected app separately; do not infer whole-project completion from one app or task. Follow [status without invented progress](../design/WORKFLOW.md#status-without-invented-progress).
 - **Motivation & Learning:** Give one concrete reason the observed progress helps the user's goal and one useful lesson from this task, briefly defining unfamiliar terms. Avoid generic praise, fabricated wins, or claims that a blocker is success. If blocked, explain what has been clarified and what resolving it enables.
-- **Next Prompt:** Identify the next owner and give one copyable prompt for the immediate next action. Use known task IDs, paths, branch and record links; mark genuinely missing inputs explicitly. Keep the current task until complete or blocked before suggesting a new task. Preserve authorization limits: a prompt is a suggestion, not permission or an executed handoff. If nothing remains, say so; do not invent more work merely to fill this section.
+- **Next Prompt:** Required in every message that ends a turn, including short answers and clarifications, whether or not the user typed a command. Name the next owner (Claude, Codex with its role, or Owner) and the model from [the model guide](MODELS.md), then give one copyable prompt in its own code block that starts with a slash command: `/factory <action>` for Claude, or one specific Codex command such as `/prompts:factory-review` ([Codex commands](AGENT-KIT.md#codex-slash-commands)), never the `factory-*` wildcard. A Claude prompt pairs a Claude model with a Claude command; a Codex prompt pairs a GPT model with a `/prompts:factory-*` command; an Owner prompt has the model `none` and `/factory status`. Outside factory work, Claude may use `/clear`, `/compact`, `/init`, `/review`, `/simplify`, `/code-review`, `/security-review` or a plugin command written as `/plugin:command`. Put this section last; only an **Agent:** line may follow it. Use known task IDs, paths, branch and record links; mark genuinely missing inputs explicitly. For an owner decision on a pull request, name Owner, set the model to `none` and suggest `/factory status`; never write `/factory approve` or `/factory reject` in a suggestion. Keep the current task until complete or blocked before suggesting a new task. Preserve authorization limits: a prompt is a suggestion, not permission or an executed handoff. If nothing remains, say so and suggest `/factory status`; do not invent more work merely to fill this section.
 
-Include exact verification commands/results and material limitations when reporting changes. Suggestions are optional and must stay relevant. A progress update during work or a short clarification can be brief; the full sections belong in the substantive answer or handoff, not every tool update.
+Include exact verification commands/results and material limitations when reporting changes. Suggestions are optional and must stay relevant. A short clarification may leave out Progress and Motivation & Learning but still ends with Next Prompt. A progress update sent while tool work continues in the same turn needs none of them. A message that ends a turn, including one saying that work is still running in the background, always ends with Next Prompt.
 
 ## Evidence and handoffs
 
@@ -34,6 +34,7 @@ When asked to use earlier context, read relevant available project memory, saved
 
 **Motivation & Learning:** <specific benefit and useful lesson>.
 
-**Next Prompt** — <owner>
-<one copyable prompt in its own code block, or "None — requested work is complete.">
+**Next Prompt** — <Claude | Codex (role) | Owner>
+**Model:** <model, effort | none>
+<one copyable prompt starting with a slash command, in its own code block>
 ```

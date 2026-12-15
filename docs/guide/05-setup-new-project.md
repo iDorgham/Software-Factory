@@ -78,7 +78,7 @@ publishing:
 Use Claude:
 
 ```text
-Use factory-plan to prepare this change for <project>. Goal: <goal>. Keep the first release small and split into ready tasks with IDs, risk, change_type, and acceptance checks.
+/factory plan Prepare this change for <project>. Goal: <goal>. Keep the first release small and split into ready tasks with IDs, risk, change_type, and acceptance checks.
 ```
 
 Or use the facilitation flow first (`factory-meeting`) if the idea is still fuzzy.

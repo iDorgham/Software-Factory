@@ -1,7 +1,7 @@
 ---
 name: factory-planner
 description: Turns an idea or issue into a spec, plan and ready tasks. Runs the planning meeting, reads the existing code first, and triages new issues.
-model: inherit
+model: opus
 skills:
   - factory-plan
   - factory-meeting

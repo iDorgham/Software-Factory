@@ -10,6 +10,7 @@
 // Copies the AI kit + wiring/templates/scripts/docs needed to run Software Factory.
 // Excludes: .git, node_modules, backups, .t3, .manus, and local env/secret files.
 
+import { isDeepStrictEqual } from 'node:util';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 
@@ -34,7 +35,7 @@ Options:
   --target <path>  Destination project folder (or pass path as first argument)
   --dry-run        Show what would be copied (default when --apply is not set)
   --apply          Actually copy files
-  --force          Overwrite existing destination files
+  --force          Overwrite existing destination files (.claude/settings.json is merged, not replaced)
 `);
   process.exit(targetArg ? 0 : 1);
 }
@@ -99,6 +100,69 @@ function listFiles(src, relBase = '') {
   return out;
 }
 
+// Adds the kit's hooks to a target settings file without replacing anything in it.
+// Returns the new text, '' when nothing is missing, or null when it cannot merge.
+// Every script file a hook command names, such as "next-step-check.mjs"; a command may
+// also pass other scripts as arguments.
+const hookScripts = (command) => String(command ?? '').match(/[\w.-]+\.[cm]?js\b/g) ?? [];
+
+// Hooks a target already registers in a settings file, by event.
+function registeredHooks(settings) {
+  const byEvent = {};
+  for (const [event, groups] of Object.entries(settings?.hooks ?? {})) {
+    if (!Array.isArray(groups)) continue;
+    byEvent[event] = groups.flatMap((g) =>
+      (Array.isArray(g?.hooks) ? g.hooks : []).map((hook) => ({ matcher: g.matcher ?? '', hook })));
+  }
+  return byEvent;
+}
+
+function mergeSettings(kitText, targetText, localText = '') {
+  let kit;
+  let settings;
+  try {
+    kit = JSON.parse(kitText);
+    settings = JSON.parse(targetText);
+  } catch {
+    return null;
+  }
+  const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+  if (!isObject(settings) || (settings.hooks !== undefined && !isObject(settings.hooks))) return null;
+  // settings.local.json hooks run too, so a kit hook there counts as registered.
+  let local = {};
+  if (localText) {
+    try {
+      local = registeredHooks(JSON.parse(localText));
+    } catch {
+      return null;
+    }
+  }
+  let added = false;
+  for (const [event, groups] of Object.entries(kit.hooks ?? {})) {
+    const current = settings.hooks?.[event] ?? [];
+    if (!Array.isArray(current)) return null;
+    const registered = [...(registeredHooks(settings)[event] ?? []), ...(local[event] ?? [])];
+    const missing = [];
+    for (const group of groups) {
+      let absent = false;
+      for (const kitHook of group.hooks) {
+        // Any hook that runs the same script counts, whatever its path or quoting.
+        const kitScripts = hookScripts(kitHook.command);
+        const same = registered.filter((r) => hookScripts(r.hook?.command).some((s) => kitScripts.includes(s)));
+        if (!same.length) absent = true;
+        // The script registered another way (another path, async, a matcher) would run
+        // twice or might not block, so leave the file alone and report it.
+        else if (!same.some((r) => r.matcher === (group.matcher ?? '') && isDeepStrictEqual(r.hook, kitHook))) return null;
+      }
+      if (absent) missing.push(group);
+    }
+    if (!missing.length) continue;
+    settings.hooks = { ...settings.hooks, [event]: [...current, ...missing] };
+    added = true;
+  }
+  return added ? `${JSON.stringify(settings, null, 2)}\n` : '';
+}
+
 function sanitizeExportContent(relNorm, content) {
   if (relNorm === '.factory/policy.yaml') {
     return content
@@ -145,6 +209,25 @@ for (const rel of unique) {
   const dest = join(target, rel);
   const relNorm = rel.replace(/\\/g, '/');
   const exists = existsSync(dest);
+  // The target's Claude settings are merged, never replaced, with or without --force.
+  const localPath = join(target, '.claude', 'settings.local.json');
+  if (relNorm === '.claude/settings.json' && (exists || existsSync(localPath))) {
+    const merged = mergeSettings(readFileSync(src, 'utf8'), exists ? readFileSync(dest, 'utf8') : '{}', existsSync(localPath) ? readFileSync(localPath, 'utf8') : '');
+    if (merged === null) {
+      conflicts++;
+      console.log(`${dryRun ? 'CONFLICT' : 'SKIP'}: ${rel} (cannot merge; check the Stop hook by hand)`);
+    } else if (merged === '') {
+      console.log(`OK: ${rel} (hooks already present)`);
+    } else {
+      if (!dryRun) {
+        mkdirSync(dirname(dest), { recursive: true });
+        writeFileSync(dest, merged);
+      }
+      console.log(`${dryRun ? 'PLAN MERGE' : 'MERGE'}: ${rel}`);
+      copied++;
+    }
+    continue;
+  }
   if (exists && !force) {
     conflicts++;
     console.log(`${dryRun ? 'CONFLICT' : 'SKIP'}: ${rel} (already exists; use --force to overwrite)`);
