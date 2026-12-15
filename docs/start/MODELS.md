@@ -6,6 +6,8 @@ Sources: [OpenAI: models in ChatGPT and Codex](https://learn.chatgpt.com/docs/mo
 
 ## Pick by role and risk
 
+These picks are for sessions you start by hand. The background loop, once built, takes its models from the table in [its spec](../design/BACKGROUND-LOOP-SPEC.md#which-model-does-what), which is authoritative for unattended runs.
+
 1. Start from the command in the table below.
 2. Read the task's `risk` in its front matter ([task file format](../../.agents/skills/factory-plan/SKILL.md#task-file-format)). Low risk takes the lighter pick. Medium or high risk, or any change on the policy's escalation list ([POLICY.md](../automation/POLICY.md)), takes the stronger pick.
 3. Planning always uses the stronger pick, because the plan sets each task's risk.
@@ -17,7 +19,7 @@ Sources: [OpenAI: models in ChatGPT and Codex](https://learn.chatgpt.com/docs/mo
 | Command | Role | Recommended model | Effort | Move up or down when |
 |---|---|---|---|---|
 | `/factory plan` | factory-planner | Claude Opus 5.5 | Medium; High for escalation-list outcomes | Fable 5.2 for a long-horizon or high-risk outcome |
-| `/factory build`, `/factory fix` | factory-developer | Sonnet 5.5 for low risk; Opus 5.5 for medium or high risk | High for Sonnet; Medium for Opus, High for high risk | Fable 5.2 for multi-hour, high-risk work |
+| `/factory build` | factory-developer | Sonnet 5.5 for low risk; Opus 5.5 for medium or high risk | High for Sonnet; Medium for Opus, High for high risk | Fable 5.2 for multi-hour, high-risk work |
 | `/factory check` | this thread, factory-verify | Claude Haiku 5.5 | Medium | Sonnet 5.5 when failures need diagnosis |
 | `/factory status`, `/factory help` | this thread | Claude Haiku 5.5 | Medium | |
 | `/factory setup` | factory-setup | Claude Sonnet 5.5 | High | Opus 5.5 when policy or workflow files change |

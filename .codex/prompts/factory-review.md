@@ -1,6 +1,6 @@
 ---
-description: Review one Software Factory PR revision in report-only mode and post its evidence record. Reviewer only.
-argument-hint: [PR-URL]
+description: "Review one Software Factory PR revision in report-only mode and post its evidence record. Reviewer only."
+argument-hint: "[PR-URL]"
 ---
 
 Only the Codex `factory_reviewer` runs this. If you are the coordinator, the developer or Claude, stop and say so; the coordinator routes the PR here instead.

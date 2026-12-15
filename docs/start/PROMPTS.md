@@ -50,7 +50,8 @@ Tell me the decisions I must make and the first ready task.
 Preview first:
 
 ```text
-/prompts:factory-publish [task ID] in [repository]. Linear project: [link].
+/prompts:factory-coordinate [task ID] in [repository]. Linear project: [link].
+Check readiness, then run /prompts:factory-publish for the same task in preview mode:
 PREVIEW the Linear item and GitHub issue, check for an existing issue with this ID, and list blockers. No writes.
 ```
 
@@ -63,7 +64,7 @@ Create or reuse the Linear item and GitHub issue and return both links.
 
 ### 4) Build (Claude)
 
-**Model:** Claude Sonnet 5.5 at High for low risk; Claude Opus 5.5 at Medium for medium or high risk. See [model picks](MODELS.md).
+**Model:** Claude Sonnet 5.5 at High for low risk; Claude Opus 5.5 at Medium for medium risk and High for high risk. See [model picks](MODELS.md).
 
 ```text
 /factory build [task ID]
@@ -72,7 +73,7 @@ Branch: [assigned branch]. Authorized: local edits, commit, push, draft PR.
 
 ### 5) Review (Codex reviewer)
 
-**Model:** GPT-6.3 Astra at High (Medium on Plus). See [model picks](MODELS.md).
+**Model:** GPT-6.3 Astra at High, or Extra High for high-risk reviews where offered (Medium on Plus). See [model picks](MODELS.md).
 
 ```text
 /prompts:factory-review [URL] at head [SHA]. Post the evidence record comment only.

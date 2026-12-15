@@ -50,6 +50,8 @@ New-Item -ItemType Directory -Force "$HOME\.codex\prompts" | Out-Null
 Copy-Item ".codex\prompts\factory-*.md" "$HOME\.codex\prompts\"
 ```
 
+Then restart Codex or start a new chat so it picks up the copied prompts.
+
 | Command | Codex role |
 |---|---|
 | `/prompts:factory-onboard` | factory_coordinator |
