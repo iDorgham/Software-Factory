@@ -7,4 +7,4 @@ Only the Codex `factory_reviewer` runs this. If you are the coordinator, the dev
 
 Use the shared skill at `.agents/skills/factory-review/SKILL.md` in report-only mode. Do not publish a check, approve, merge, or post a `/factory` command. Arguments: $ARGUMENTS
 
-Follow `docs/start/RESPONSE-STANDARD.md`, ending with a Next Prompt.
+Follow `docs/start/RESPONSE-STANDARD.md`, ending with one Next step block.

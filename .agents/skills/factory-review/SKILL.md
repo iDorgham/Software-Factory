@@ -26,6 +26,7 @@ The record is posted by the reviewer App, not by a person and not by another bot
 - Run `.\.agents\skills\factory-bot-auth\scripts\Get-FactorySetupStatus.ps1 -Repo <owner>/<repo> -Json` from the repository root first. The helpers are not on `PATH`. The rows **reviewer App**, **reviewer key** and **reviewer login script** must be `done: true`. If any is open, stop before step 1 and report the open row with its link. Do not post with another identity.
 - Log in for the posting session only: `. .\.secrets\reviewer\reviewer-auth.ps1`. It sets `GH_TOKEN` for that session. Never print the token or write it to a file.
 - The reviewer scope is `pull_requests: write`, the owner's decision, and the policy matches it. If the status shows read, report it and wait for the owner. Do not post with a token that cannot write the comment.
+- Before posting, run `gh api installation/repositories --jq .total_count` in the shell that will post. It prints `1` for the bot and fails for a personal login. If it fails, post nothing and give the user the [sign-in steps](../../../docs/start/RESPONSE-STANDARD.md#secrets-and-bot-sign-in): a sign-in run inside one Codex command does not carry to the next, so the user signs in first and starts Codex in that window.
 - Clear the session when done. The token expires in about an hour.
 
 ## Steps

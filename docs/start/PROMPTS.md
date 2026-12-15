@@ -1,6 +1,6 @@
 # Copyable prompts for T3 Code
 
-Fill in the brackets. Claude and Codex threads should use the same repository and base branch. Claude threads use [`/factory`](../guide/03-commands-and-skills.md); Codex threads use [`/prompts:factory-*` commands](AGENT-KIT.md#codex-slash-commands). Each step names its recommended model from [MODELS.md](MODELS.md).
+Fill in the brackets. Claude and Codex threads should use the same repository and base branch. Claude threads use [`/factory`](../guide/03-commands-and-skills.md); Codex threads use [`$factory-*` commands](AGENT-KIT.md#codex-slash-commands). Each step names its recommended model from [MODELS.md](MODELS.md).
 
 ## The normal path
 
@@ -9,7 +9,7 @@ Fill in the brackets. Claude and Codex threads should use the same repository an
 **Model:** GPT-6.3 Astra at Medium for onboarding (Codex); Claude Sonnet 5.5 at High for `/factory setup`. See [model picks](MODELS.md).
 
 ```text
-/prompts:factory-onboard Repo: [owner/name]. Owner: [GitHub login]. Linear: [team/project]. Mode: report-only.
+$factory-onboard Repo: [owner/name]. Owner: [GitHub login]. Linear: [team/project]. Mode: report-only.
 Then ask a Claude thread to run /factory setup status and report the open rows with their links.
 ```
 
@@ -50,15 +50,15 @@ Tell me the decisions I must make and the first ready task.
 Preview first:
 
 ```text
-/prompts:factory-coordinate [task ID] in [repository]. Linear project: [link].
-Check readiness, then run /prompts:factory-publish for the same task in preview mode:
+$factory-coordinate [task ID] in [repository]. Linear project: [link].
+Check readiness, then run $factory-publish for the same task in preview mode:
 PREVIEW the Linear item and GitHub issue, check for an existing issue with this ID, and list blockers. No writes.
 ```
 
 Then authorize:
 
 ```text
-/prompts:factory-publish [task ID] I authorize this publish.
+$factory-publish [task ID] I authorize this publish.
 Create or reuse the Linear item and GitHub issue and return both links.
 ```
 
@@ -75,8 +75,21 @@ Branch: [assigned branch]. Authorized: local edits, commit, push, draft PR.
 
 **Model:** GPT-6.3 Astra at High, or Extra High for high-risk reviews where offered (Medium on Plus). See [model picks](MODELS.md).
 
+**Step 1.** Open PowerShell and sign in the reviewer bot. Use the folder that holds `.secrets` (the main project folder):
+
+```powershell
+Set-Location -LiteralPath '[main project folder]'
+. .\.secrets\reviewer\reviewer-auth.ps1
+```
+
+You should see `Authenticated as <bot name>[bot]`. If you see red text, stop. See [secrets and bot sign-in](RESPONSE-STANDARD.md#secrets-and-bot-sign-in).
+
+**Step 2.** In the same window, type `codex` and press Enter.
+
+**Step 3.** Paste this into Codex:
+
 ```text
-/prompts:factory-review [URL] at head [SHA]. Post the evidence record comment only.
+$factory-review [URL] at head [SHA]. Post the evidence record comment only.
 ```
 
 ### 6) Decide (you)
@@ -93,7 +106,7 @@ Post on the pull request, with the full current head SHA:
 **Model:** GPT-6.2 Sol at Medium. See [model picks](MODELS.md).
 
 ```text
-/prompts:factory-ship [URL] at approved head [SHA]. Release target: [target]. I authorize merge and release.
+$factory-ship [URL] at approved head [SHA]. Release target: [target]. I authorize merge and release.
 ```
 
 ## Any time
@@ -115,7 +128,7 @@ Post on the pull request, with the full current head SHA:
 **Model:** GPT-6.2 Sol at Medium. See [model picks](MODELS.md).
 
 ```text
-/prompts:factory-reconcile [task ID] in [repository + Linear project].
+$factory-reconcile [task ID] in [repository + Linear project].
 Find matching records, verify links and propose the smallest repair. Read-only.
 ```
 

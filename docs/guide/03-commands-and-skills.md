@@ -16,7 +16,7 @@ There is one command, `/factory`. The first word says what you want.
 | `/factory review <PR>` | Official review of the current commit | Codex reviewer only |
 | `/factory ship <PR> <SHA> <release target>` | Merges and releases, with your authorization | Codex coordinator only |
 
-If your client does not list the command, say `Read .claude/commands/factory.md and run: <action>`. Codex threads use `/prompts:factory-*` commands ([install them](../start/AGENT-KIT.md#codex-slash-commands)), or the skill names below if a command is missing.
+If your client does not list the command, say `Read .claude/commands/factory.md and run: <action>`. Codex threads use `$factory-*` commands ([install them](../start/AGENT-KIT.md#codex-slash-commands)), or the skill names below if a command is missing.
 
 `/factory approve <SHA> <reason>` and `/factory reject <SHA> <reason>` look similar but are different: they are comments **only the owner** posts on a GitHub pull request.
 

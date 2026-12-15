@@ -72,6 +72,18 @@ Codex runs these before the reviewer posts any comment. Claude does not run them
 
 If step 1 shows an open row, the review waits. The report names the open row and its link, and nothing is posted with another identity.
 
+## Sign in a bot, in simple steps
+
+Give a person these steps in the shape of [the response standard](../../../docs/start/RESPONSE-STANDARD.md#secrets-and-bot-sign-in), with real folder paths:
+
+1. Open PowerShell (version 7.2 or newer).
+2. Run the sign-in script. A worktree has no `.secrets` folder, so use the full path in the main project folder.
+3. Look for `Authenticated as <bot name>[bot]`. Red text means the sign-in failed and no token was set.
+4. Start Codex **in the same window**. The token is only in that window.
+5. Close the window when the work is done.
+
+Codex passes `GH_TOKEN` to its commands by default. If `~/.codex/config.toml` removes token variables (`ignore_default_excludes = false` or a `*_TOKEN` filter), GitHub commands would fail or use your own login instead of the bot. Check inside Codex with `gh api installation/repositories --jq .total_count`: it prints `1` for a signed-in bot and fails for a personal login.
+
 ## When to use
 
 - The user asks to create, install or log in as a GitHub App or bot.
@@ -233,6 +245,7 @@ The scripts name the stage that failed, and they give no HTTP detail on purpose.
 | "...while requesting the installation token" (login) | The request asks for more permission than the App has | Lower `PermissionsJson`, or the owner grants it in the App settings |
 | "...while verifying repository scope" (login) | The installation covers more than one repository | On the Installations page, choose *Only select repositories* |
 | "Policy warning ... not in .factory/policy.yaml" | The App is not a listed identity | The owner adds it through an owner PR. Until then the bot must not act as an identity. |
+| `failed while checking the permissions` | The bot was never given a permission the login asks for | The message names it. The owner adds it on the App, saves, then accepts it on the installation |
 | `GH_TOKEN` is empty after login | The script ran in a child process | Dot-source it (`. .\...`), do not use `pwsh -File` |
 | Clock-related rejection | The machine clock is wrong | Sync the Windows clock. The token request already backdates the issued-at time by 60 seconds. |
 

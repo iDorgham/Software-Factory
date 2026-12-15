@@ -23,12 +23,12 @@ These picks are for sessions you start by hand. The background loop, once built,
 | `/factory check` | this thread, factory-verify | Claude Haiku 5.5 | Medium | Sonnet 5.5 when failures need diagnosis |
 | `/factory status`, `/factory help` | this thread | Claude Haiku 5.5 | Medium | |
 | `/factory setup` | factory-setup | Claude Sonnet 5.5 | High | Opus 5.5 when policy or workflow files change |
-| `/prompts:factory-coordinate`, `/prompts:factory-publish` | factory_coordinator | GPT-6.2 Sol | Medium | GPT-6.3 Astra when tasks are medium or high risk |
+| `$factory-coordinate`, `$factory-publish` | factory_coordinator | GPT-6.2 Sol | Medium | GPT-6.3 Astra when tasks are medium or high risk |
 | Readiness check before unattended build | factory_task_checker | GPT-6.2 Sol | Medium | GPT-6.3 Astra for medium or high-risk tasks |
-| `/prompts:factory-review` | factory_reviewer | GPT-6.3 Astra | High; Extra High where offered for high risk | Never trade down. On Plus, Astra offers Light and Medium only, so use Medium |
-| `/prompts:factory-ship` | factory_coordinator | GPT-6.2 Sol | Medium | GPT-6.1 Terra when the release check depends on screenshots |
-| `/prompts:factory-onboard` | factory_coordinator | GPT-6.3 Astra | Medium | Keep Astra; onboarding sets permissions and the gate |
-| `/prompts:factory-reconcile` | factory_reconciler | GPT-6.2 Sol | Medium | GPT-6 Luna when the IDs are known and the job only matches records |
+| `$factory-review` | factory_reviewer | GPT-6.3 Astra | High; Extra High where offered for high risk | Never trade down. On Plus, Astra offers Light and Medium only, so use Medium |
+| `$factory-ship` | factory_coordinator | GPT-6.2 Sol | Medium | GPT-6.1 Terra when the release check depends on screenshots |
+| `$factory-onboard` | factory_coordinator | GPT-6.3 Astra | Medium | Keep Astra; onboarding sets permissions and the gate |
+| `$factory-reconcile` | factory_reconciler | GPT-6.2 Sol | Medium | GPT-6 Luna when the IDs are known and the job only matches records |
 
 The owner's decision on a PR uses no model.
 
@@ -54,7 +54,13 @@ Anthropic's effort guide sets the starting point: Fable 5.2, Opus 5 and Sonnet 5
 
 Effort labels in the Codex app: Light (Low in the CLI config) for a quick first pass; Medium for planning; High and Extra High for multi-step, multi-source or tradeoff work; Max for the hardest single problem; Ultra for work that splits into parts handled by subagents. Most factory tasks need neither Max nor Ultra.
 
-Set the model in `config.toml`. The desktop app, CLI and IDE extension share that file, so choose a model that every client you use can run. For a large review, raise `model_context_window` for Astra or Sol, up to 872,000 tokens.
+To pick the model for one session, start Codex like this in PowerShell, using the name your Codex shows:
+
+```powershell
+codex -m gpt-6.3-astra -c model_reasoning_effort=high
+```
+
+Set the default model in `config.toml`. The desktop app, CLI and IDE extension share that file, so choose a model that every client you use can run. For a large review, raise `model_context_window` for Astra or Sol, up to 872,000 tokens.
 
 **Retirements to check (as of 2026-12-15):**
 
