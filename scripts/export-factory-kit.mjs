@@ -10,6 +10,7 @@
 // Copies the AI kit + wiring/templates/scripts/docs needed to run Software Factory.
 // Excludes: .git, node_modules, backups, .t3, .manus, and local env/secret files.
 
+import { isDeepStrictEqual } from 'node:util';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 
@@ -116,8 +117,20 @@ function mergeSettings(kitText, targetText) {
   for (const [event, groups] of Object.entries(kit.hooks ?? {})) {
     const current = settings.hooks?.[event] ?? [];
     if (!Array.isArray(current)) return null;
-    const have = new Set(current.flatMap((g) => g?.hooks ?? []).map((h) => h?.command));
-    const missing = groups.filter((g) => !g.hooks.every((h) => have.has(h.command)));
+    const registered = current.flatMap((g) =>
+      (Array.isArray(g?.hooks) ? g.hooks : []).map((hook) => ({ matcher: g.matcher ?? '', hook })));
+    const missing = [];
+    for (const group of groups) {
+      let absent = false;
+      for (const kitHook of group.hooks) {
+        const same = registered.filter((r) => r.hook?.command === kitHook.command);
+        if (!same.length) absent = true;
+        // The same command set up differently (for example async) may not block, so
+        // leave the file alone and report it.
+        else if (!same.some((r) => r.matcher === (group.matcher ?? '') && isDeepStrictEqual(r.hook, kitHook))) return null;
+      }
+      if (absent) missing.push(group);
+    }
     if (!missing.length) continue;
     settings.hooks = { ...settings.hooks, [event]: [...current, ...missing] };
     added = true;
@@ -176,7 +189,7 @@ for (const rel of unique) {
     const merged = mergeSettings(readFileSync(src, 'utf8'), readFileSync(dest, 'utf8'));
     if (merged === null) {
       conflicts++;
-      console.log(`${dryRun ? 'CONFLICT' : 'SKIP'}: ${rel} (cannot merge; add the Stop hook by hand)`);
+      console.log(`${dryRun ? 'CONFLICT' : 'SKIP'}: ${rel} (cannot merge; check the Stop hook by hand)`);
     } else if (merged === '') {
       console.log(`OK: ${rel} (hooks already present)`);
     } else {

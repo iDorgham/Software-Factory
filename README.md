@@ -122,12 +122,12 @@ Apps you made in GitHub's own settings can be recorded with the same flow. The [
 | Step | Prompt or command |
 |---|---|
 | Plan the work | `/factory plan <your goal>` |
-| Publish one ready task (Codex) | `/prompts:factory-coordinate <plan link> and preview publishing one ready task` |
+| Publish one ready task (Codex) | `/prompts:factory-coordinate <task ID>. Plan: <plan link>. Preview publishing this ready task. No writes.` |
 | Build it | `/factory build <task ID>` |
 | Check it yourself | `/factory check` |
-| Independent review (Codex) | `/prompts:factory-review <PR URL>` |
+| Independent review (Codex) | `/prompts:factory-review <PR URL> at head <SHA>` |
 | See what is next | `/factory status` |
-| Release and verify (Codex) | `/prompts:factory-ship <PR URL> <approved SHA>` |
+| Release and verify (Codex) | `/prompts:factory-ship <PR URL> at approved head <SHA>. Release target: <target>. I authorize merge and release.` |
 
 Claude has one command, `/factory`. Run it with no words if you are not sure where to start. Codex uses `/prompts:factory-*` commands, which you [install once](docs/start/AGENT-KIT.md#codex-slash-commands). Every prompt is in [PROMPTS.md](docs/start/PROMPTS.md), and there is a [practice project](docs/guide/06-sample-project.md) to try the flow first.
 
