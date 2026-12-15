@@ -122,7 +122,7 @@ Apps you made in GitHub's own settings can be recorded with the same flow. The [
 | Step | Prompt or command |
 |---|---|
 | Plan the work | `/factory plan <your goal>` |
-| Publish one ready task (Codex) | `/prompts:factory-coordinate <task ID>. Plan: <plan link>. Preview publishing this ready task. No writes.` |
+| Publish one ready task (Codex) | `/prompts:factory-coordinate <task ID> in <repository>. Linear project: <link>. Plan: <plan link>. Preview publishing this ready task. No writes.` |
 | Build it | `/factory build <task ID>` |
 | Check it yourself | `/factory check` |
 | Independent review (Codex) | `/prompts:factory-review <PR URL> at head <SHA>` |
