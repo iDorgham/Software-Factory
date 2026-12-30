@@ -55,10 +55,8 @@ The helper stores the credentials in the environment `factory-decision`. For a n
 
 Then confirm `.github/workflows/factory-decision.yml` uses those names (it does).
 
-### C) Workflow placeholder (REQUIRED)
-In `.github/workflows/factory-decision.yml` replace:
-- `workflows: ["TODO_REQUIRED_CI_WORKFLOW_NAME"]` with the exact workflow name(s) that publish your required checks.
-  - If you use the included workflow, set this to `["Kit check"]` and also set `required_checks.name` to `Kit check`.
+### C) Workflow name (REQUIRED, already set in this repo)
+`.github/workflows/factory-decision.yml` sets `workflows: ["Kit check"]`, the name of the CI workflow in `.github/workflows/kit-check.yml` that publishes the required check. Keep it equal to the exact workflow name(s) that publish your required checks. For a different CI workflow, replace `"Kit check"` with that name and set `required_checks.name` in `.factory/policy.yaml` to match.
 
 ### D) Linear + T3 Code MCP wiring (REQUIRED for “Linear automatic”)
 In the SAME T3 Code project (same repo + base branch `main`):
